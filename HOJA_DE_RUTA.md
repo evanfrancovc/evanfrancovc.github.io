@@ -23,7 +23,8 @@ Actualizada el 28 de diciembre de 2026. "👨" significa que lo hace o lo decide
 | C1 | Examen corregido por el servidor | 🟡 Matemáticas 6.º. Falta que un adulto revise un ejemplo y que un alumno lo rinda |
 | C2 | Certificado para imprimir y zona de padres | ⬜ **Es lo siguiente** |
 | C3 | Más niveles (primero 1.º de secundaria) y cursos | ⬜ |
-| D1–D6 | Más contenido | ⬜ |
+| D1–D5 | Más contenido | ⬜ |
+| D6 | Lenguaje v1 | 🟡 Hecho y probado con un servidor simulado. Falta que un adulto revise las palabras, preguntas y lecturas |
 
 ## 2. 👨 Decisiones que faltan
 
@@ -128,7 +129,7 @@ El 6.º de primaria no la muestra como tema en su índice, así que los niveles 
 - **Nivel 2, 6.º de primaria:** comprensión de lectura, modos del verbo, paréntesis, onomatopeyas, autobiografía y planificar un texto.
 - **Nivel 3, 1.º de secundaria:** tipos de descripción, metáfora y símil, lectura literal, inferencial y crítica, y clases de palabras.
 
-**Primera versión (fase D6):** un juego de tildes con 40 palabras, usando las mismas 5 cajas del inglés, y una hoja con una lectura corta y 5 preguntas.
+**Primera versión (fase D6):** en cada nivel, 40 palabras para tildes y 20 de letras difíciles con las mismas 5 cajas del inglés, 45 preguntas (signos, gramática y tipos de texto), 2 lecturas propias con 5 preguntas y hojas para imprimir.
 
 **Cuidado con los textos:** escribe lecturas propias o usa obras con permiso. No copies páginas de libros escolares. Una computadora puede corregir tildes, pero una redacción necesita que la lea una persona.
 
