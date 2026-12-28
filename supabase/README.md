@@ -5,7 +5,7 @@ Copia de lo que está instalado en el proyecto de Supabase, para no perderlo. **
 | Carpeta o archivo | Qué es |
 |---|---|
 | `functions/cuentas/` | Crea alumnos y padres, cambia contraseñas y cursos, y guarda el nombre del certificado |
-| `functions/examen/` | Elige las preguntas, corrige y crea el certificado. Lleva su propia copia de `ejercicios.js` de Matemáticas; las demás preguntas están en la tabla `banco_examen` |
+| `functions/examen/` | Elige las preguntas, corrige y crea el certificado. `matematicas.js` es una copia de los generadores del curso de Matemáticas, armada con `armar-matematicas.sh`; las demás preguntas están en la tabla `banco_examen` |
 | `esquema.sql` | Tablas, reglas y los cambios aplicados, en orden. Sirve de registro: **no lo ejecutes en el proyecto real**, ya está aplicado |
 
 ## Qué hay instalado
@@ -27,8 +27,7 @@ Cambios aplicados a la base de datos, en orden:
 11. `nombre_certificado_permisos_y_empezar_examen`
 12. `mas_examenes_y_banco_de_preguntas`
 13. `dejar_solo_la_copia_mas_reciente`
-
-Falta aplicar `quitar_empezar_examen_anterior`: borra la función antigua `empezar_examen`, la que no recibe `p_examen`. Ya nadie la usa y el navegador no puede llamarla.
+14. `quitar_empezar_examen_anterior`
 
 Las preguntas de `banco_examen` **no se copian aquí**, porque este repositorio es público. Una pregunta mala no se cambia: se pone `activa = false` y se agrega otra.
 

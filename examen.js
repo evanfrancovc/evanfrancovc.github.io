@@ -18,6 +18,20 @@ async function servidor(body){
  try{mensaje=(await error.context.json()).error||mensaje}catch(e){}
  throw new Error(mensaje);
 }
+// Dibuja la figura de un ejercicio (igual que en el curso de Matemáticas; el formato está en su geometria.js).
+function dibujar(f){
+ const n=(t,a,txt)=>{const x=document.createElementNS("http://www.w3.org/2000/svg",t);for(const k in a)if(a[k]!==undefined&&a[k]!=="")x.setAttribute(k,a[k]);if(txt!=null)x.textContent=txt;return x};
+ const s=n("svg",{viewBox:`0 0 ${f.w} ${f.h}`,role:"img","aria-label":"Dibujo del ejercicio. Textos: "+f.p.filter(p=>p[0]==="t").map(p=>p[3]).join(", ")});
+ for(const [t,...v] of f.p){
+  if(t==="l")s.append(n("line",{x1:v[0],y1:v[1],x2:v[2],y2:v[3],class:v[4]}));
+  if(t==="p")s.append(n("polygon",{points:v[0].map(q=>q.join()).join(" "),class:v[1]}));
+  if(t==="c")s.append(n("circle",{cx:v[0],cy:v[1],r:v[2],class:v[3]}));
+  if(t==="e")s.append(n("ellipse",{cx:v[0],cy:v[1],rx:v[2],ry:v[3],class:v[4]}));
+  if(t==="a"){const [x,y,r,a,b]=v,p=g=>`${x+r*Math.cos(g*Math.PI/180)} ${y-r*Math.sin(g*Math.PI/180)}`;s.append(n("path",{d:`M${p(a)}A${r} ${r} 0 ${b-a>180?1:0} 0 ${p(b)}`}))}
+  if(t==="t")s.append(n("text",{x:v[0],y:v[1]},v[2]));
+ }
+ return s;
+}
 function certificado(c){
  return el("div",{className:"card ok"},el("b",{textContent:"🏅 "+c.titulo}),p(`${c.apodo||"Falta que el papá escriba tu nombre"} · ${c.nota} de ${c.total} · ${new Date(c.emitido).toLocaleDateString("es-BO")}`),
   enlace("certificado.html?codigo="+encodeURIComponent(c.codigo),"🖨️ Ver e imprimir"));
@@ -51,7 +65,7 @@ async function muestra(x,todas){
  try{
   const d=await servidor({accion:"muestra",examen:x.id,todas});
   pintar(el("h2",{textContent:d.titulo}),p(todas?`Las ${d.preguntas.length} preguntas del banco. Si una está mal, anota cuál es.`:"Cada examen sale distinto.","tip"),
-   el("ol",{},...d.preguntas.map(q=>el("li",{},`${q.t} → `,el("b",{textContent:q.respuesta}),...(q.falsas?[el("div",{className:"tip",textContent:`${q.tema} · falsas: ${q.falsas.join(" / ")}`})]:[])))),
+   el("ol",{},...d.preguntas.map(q=>el("li",{},`${q.t} → `,el("b",{textContent:q.respuesta}),...(q.fig?[dibujar(q.fig)]:[]),...(q.falsas?[el("div",{className:"tip",textContent:`${q.tema?q.tema+" · ":""}falsas: ${q.falsas.join(" / ")}`})]:[])))),
    ...(todas?[]:[btn("Otro ejemplo",()=>muestra(x,false))]),btn("Volver",inicio,"sec"));
  }catch(e){pintar(p(e.message),btn("Volver",inicio,"sec"))}
 }
@@ -66,12 +80,12 @@ async function empezar(x){
  let enviando=false,seguro=false;
  const anotar=(i,v)=>{dadas[i]=v;seguro=false;aviso.textContent="";try{localStorage.setItem(clave,JSON.stringify(dadas))}catch(e){}};
  const vacia=v=>v==null||v==="";
- const abierta=(t,i)=>{
+ const abierta=({t,fig},i)=>{
   const inp=el("input",{type:"text",autocomplete:"off",maxLength:40,value:dadas[i]||"",placeholder:"Tu respuesta",oninput:()=>anotar(i,inp.value.trim())});
   inp.setAttribute("aria-label",`Respuesta ${i+1}`);
-  return el("div",{className:"card"},p(`${i+1}) ${t}`),inp);
+  return el("div",{className:"card"},p(`${i+1}) ${t}`),...(fig?[dibujar(fig)]:[]),inp);
  };
- const elegir=(q,i)=>el("fieldset",{className:"card"},el("legend",{textContent:`${i+1}) ${q.t}`}),
+ const elegir=(q,i)=>el("fieldset",{className:"card"},el("legend",{textContent:`${i+1}) ${q.t}`}),...(q.fig?[dibujar(q.fig)]:[]),
   ...q.ops.map((o,k)=>el("label",{className:"op"},el("input",{type:"radio",name:"p"+i,checked:dadas[i]===k,onchange:()=>anotar(i,k)}),el("span",{textContent:o}))));
  const enviar=async porTiempo=>{
   if(enviando)return;
@@ -85,8 +99,8 @@ async function empezar(x){
   }catch(e){enviando=false;entregar.disabled=false;aviso.textContent=e.message+" Tus respuestas siguen aquí."}
  };
  const entregar=btn("✅ Entregar",()=>enviar(false));
- pintar(el("h2",{textContent:d.titulo}),tiempo,...(d.preguntas.some(q=>typeof q==="string")?[p("Puedes escribir −5, 3/4 o 0,75. No uses separador de miles.","tip")]:[]),
-  ...d.preguntas.map((q,i)=>typeof q==="string"?abierta(q,i):elegir(q,i)),aviso,entregar);
+ pintar(el("h2",{textContent:d.titulo}),tiempo,...(d.preguntas.some(q=>!q.ops)?[p("Puedes escribir −5, 3/4 o 0,75. No uses separador de miles. Resuelve con los números del dibujo, no midiéndolo.","tip")]:[]),
+  ...d.preguntas.map((q,i)=>q.ops?elegir(q,i):abierta(typeof q==="string"?{t:q}:q,i)),aviso,entregar);
  const marcar=()=>{
   const s=Math.max(0,Math.round((fin-Date.now())/1000));
   tiempo.textContent=`⏱️ ${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
@@ -98,7 +112,7 @@ function resultado(r){
  pintar(
   el("div",{className:"card "+(r.aprobado?"ok":"bad")},el("p",{className:"preg",textContent:`${r.nota} / ${r.total}`}),p(r.aprobado?"¡Aprobaste! 🎉":`Para aprobar necesitas ${r.minimo}. Repasa y vuelve a intentar.`),
    ...(r.aprobado?[enlace("certificado.html?codigo="+encodeURIComponent(r.codigo),"🏅 Ver mi certificado")]:[])),
-  ...(r.fallos.length?[el("h2",{textContent:"Para repasar"}),el("ul",{},...r.fallos.map(f=>el("li",{textContent:f.repasa?`${f.t} → Repasa: ${f.repasa}`:`${f.t} → ${f.respuesta}`})))]:[]),
+  ...(r.fallos.length?[el("h2",{textContent:"Para repasar"}),el("ul",{},...r.fallos.map(f=>el("li",{},f.repasa?`${f.t} → Repasa: ${f.repasa}`:`${f.t} → ${f.respuesta}`,...(f.fig?[dibujar(f.fig)]:[]))))]:[]),
   btn("Terminar",inicio));
 }
 inicio();
