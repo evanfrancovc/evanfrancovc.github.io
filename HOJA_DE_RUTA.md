@@ -198,7 +198,9 @@ Los temas salen del plan oficial (RM 1040/2022), leído en [Docentes App](https:
 
 **Propuesta propia:** el mapa, las fichas y las preguntas de departamentos salen en los cuatro cursos.
 
-👨 **Por leer:** las 43 lecciones necesitan la revisión de un adulto. Empieza por las delicadas: violencia y acoso escolar (6.º), economía (6.º), Litoral, Chaco y Estado Plurinacional (5.º), y el debate sobre la colonia (2.º de secundaria).
+**Para aprender antes de practicar:** cada lección tiene palabras clave, explicación más a fondo, un caso, una pregunta resuelta y enlaces en español; casi todas llevan línea del tiempo o mapa. Las fichas de los departamentos suman historia, gente, un truco y un reto. La hoja impresa trae una página "Para aprender más".
+
+👨 **Por leer:** las 43 lecciones y su material nuevo necesitan la revisión de un adulto. Empieza por las delicadas: violencia y acoso escolar (6.º), economía (6.º), Litoral, Chaco y Estado Plurinacional (5.º), y el debate sobre la colonia (2.º de secundaria).
 
 ### 🖨️ Cómo hacer las hojas imprimibles
 
