@@ -125,6 +125,14 @@ El 6.º de primaria no la muestra como tema en su índice, así que los niveles 
 
 **Las hojas:** el programa inventa los números y calcula las respuestas, que van en una página aparte. Muestra un "número de hoja" para volver a imprimir la misma.
 
+### 🔭 Física: `curso_de_fisica`
+
+🟡 Primera versión hecha y probada con un servidor simulado. Falta que un adulto revise las lecciones y preguntas, y que un alumno haga una ronda con su cuenta.
+
+- **Un solo nivel, abierto a todos:** temas de 1.º de secundaria explicados desde cero, para que también los siga un alumno de primaria.
+- **8 lecciones:** medir, unidades, cifras significativas, movimiento, fuerzas, energía, calor, y electricidad e imanes.
+- **De dónde salen:** el texto oficial de 1.º de secundaria de 2024 trae una parte de física y las cifras significativas. Movimiento y fuerzas son propuesta nuestra. El detalle, con enlaces, está en el `README.md` del curso.
+
 ### 📖 Lenguaje: `curso_de_lenguaje`
 
 - **Nivel 1:** tildes, uso de b/v, c/s/z y h, puntos y comas. Es una base que propongo yo.

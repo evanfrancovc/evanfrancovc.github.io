@@ -55,6 +55,7 @@ function cursos(){
  return el("div",{},el("div",{className:"cursos"},
   c("/curso_de_ingles/","🇬🇧 Inglés","Juegos, exámenes y repaso de palabras."),
   c("/curso_de_matematicas/","🔢 Matemáticas","Ejercicios en pantalla y hojas para imprimir."),
+  c("/curso_de_fisica/","🔭 Física","Lecciones con dibujos, ejercicios y hojas. Para todos los niveles."),
   c("/curso_de_caligrafia/","✍️ Caligrafía","Hojas para imprimir y practicar tu letra."),
   c("/curso_de_lenguaje/","📖 Lenguaje","Tildes, ortografía, gramática, lecturas y hojas."),
   c("/curso_de_sociales/","🌎 Ciencias Sociales","Mapa de Bolivia, historia y hojas. Desde 6.º de primaria.")),aprende());
@@ -109,6 +110,12 @@ function resumen(filas){
   const temas={enteros:"Enteros",operaciones:"4 operaciones",fracciones:"Fracciones",proporciones:"Regla de tres y %",mezclado:"Mezclado"},niv=Object.values(NIVELES);
   caja.append(el("ul",{},...rondas.slice(-5).reverse().map(r=>el("li",{className:"soft",textContent:`${fecha(r.f)} · ${niv[r.nivel]||""} · ${temas[r.tema]||r.tema}: ${r.bien}/${r.total}`}))));
  }else caja.append(p("🔢 Matemáticas: todavía sin rondas.","soft"));
+ const fi=filas.find(f=>f.course==="fisica"),fisicas=(fi&&fi.data&&fi.data.rondas)||[];
+ if(fisicas.length){
+  caja.append(p(`🔭 Física (${fecha(fi.updated_at)}): ${Object.keys(fi.data.leidas||{}).length}/8 lecciones leídas · ${fisicas.length} rondas. Últimas:`));
+  const temas={medir:"Medir",unidades:"Unidades",cifras:"Cifras significativas",movimiento:"Movimiento",fuerzas:"Fuerzas",energia:"Energía",calor:"Calor",electricidad:"Electricidad e imanes",mezclado:"Mezclado",repaso:"Repaso"};
+  caja.append(el("ul",{},...fisicas.slice(-5).reverse().map(r=>el("li",{className:"soft",textContent:`${fecha(r.f)} · ${temas[r.tema]||r.tema}: ${r.bien}/${r.total}`}))));
+ }else caja.append(p("🔭 Física: todavía sin rondas.","soft"));
  const le=filas.find(f=>f.course==="lenguaje"),leidas=(le&&le.data&&le.data.rondas)||[];
  if(leidas.length){
   caja.append(p(`📖 Lenguaje (${fecha(le.updated_at)}): ${leidas.length} rondas. Últimas:`));

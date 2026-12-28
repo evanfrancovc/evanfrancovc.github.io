@@ -12,6 +12,7 @@ Proyecto educativo familiar y gratuito: una página principal y varios cursos we
 | `curso_de_ingles` | Juego de inglés | Supabase y `localStorage` |
 | `curso_de_caligrafia` | Hojas para imprimir | Ninguno |
 | `curso_de_matematicas` | Pantalla y hojas | Supabase y `localStorage` |
+| `curso_de_fisica` | Lecciones, pantalla y hojas (un nivel para todos) | Supabase y `localStorage` |
 | `curso_de_lenguaje` | Pantalla, lecturas y hojas | Supabase y `localStorage` |
 | `curso_de_sociales` | Mapa, lecciones y hojas (desde 6.º de primaria) | Supabase y `localStorage` |
 
