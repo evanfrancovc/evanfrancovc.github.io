@@ -150,9 +150,9 @@ Los temas salen del plan oficial (RM 1040/2022), leído en Docentes App: [secund
 
 Estado: 🟡 primera versión hecha y probada con un servidor simulado. Falta que un adulto revise las lecciones, preguntas y experimentos, y que un alumno haga una ronda con su cuenta.
 
-El nivel es de 1.º de secundaria, explicado desde cero, y los alumnos de primaria ven todo. Tiene 9 lecciones del plan de Bolivia y 6 "para saber más" del currículo de España, todas con práctica, además de tabla periódica, 12 experimentos sin fuego y hojas.
+El nivel es de 1.º de secundaria, explicado desde cero, y los alumnos de primaria ven todo. Tiene 9 lecciones del plan de Bolivia y 6 "para saber más" del currículo de España, todas con práctica, además de tabla periódica, 12 experimentos sin fuego y hojas. Cada lección enseña antes de practicar: explicación ampliada, dibujo, ejemplos diarios, ejercicios resueltos paso a paso, errores comunes y enlaces comprobados.
 
-👨 **Por leer:** las lecciones 10 a 15 y, con más cuidado, la 15 (seguridad en casa, monóxido de carbono) y los 12 experimentos, antes de hacerlos. El `README.md` del curso compara los temas con los Planes y Programas 2023: en 1.º y 2.º están dentro de Ciencias Naturales, y Química es una materia aparte desde 3.º.
+👨 **Por leer:** el material nuevo de cada lección, las lecciones 10 a 15 y, con más cuidado, la 15 (seguridad en casa, monóxido de carbono) y los 12 experimentos, antes de hacerlos. El `README.md` del curso compara los temas con los Planes y Programas 2023: en 1.º y 2.º están dentro de Ciencias Naturales, y Química es una materia aparte desde 3.º.
 
 ### 🌱 Ciencias Naturales: `curso_de_naturales`
 
