@@ -26,7 +26,9 @@ Cambios aplicados a la base de datos, en orden:
 10. `respaldo_antes_de_nombre_certificado`
 11. `nombre_certificado_permisos_y_empezar_examen`
 12. `mas_examenes_y_banco_de_preguntas`
-13. `quitar_empezar_examen_anterior`
+13. `dejar_solo_la_copia_mas_reciente`
+
+Falta aplicar `quitar_empezar_examen_anterior`: borra la función antigua `empezar_examen`, la que no recibe `p_examen`. Ya nadie la usa y el navegador no puede llamarla.
 
 Las preguntas de `banco_examen` **no se copian aquí**, porque este repositorio es público. Una pregunta mala no se cambia: se pone `activa = false` y se agrega otra.
 

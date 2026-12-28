@@ -147,7 +147,7 @@ begin
 end $f$;
 revoke all on function public.empezar_examen(uuid, text, text, text, int, int, jsonb, jsonb) from public, anon, authenticated;
 grant execute on function public.empezar_examen(uuid, text, text, text, int, int, jsonb, jsonb) to service_role;
--- La función anterior, sin p_examen, se quitó cuando ya nadie la usaba.
+-- La función anterior, sin p_examen, ya no se usa. En el proyecto real falta aplicar este borrado (28-12-2026).
 drop function public.empezar_examen(uuid, text, text, int, int, jsonb, jsonb);
 
 -- 4. Lo que existe y no se crea arriba
