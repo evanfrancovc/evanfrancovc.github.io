@@ -18,12 +18,13 @@ Actualizada el 28 de diciembre de 2026. "👨" significa que lo hace o lo decide
 | B1 | Tres tipos de cuenta | ✅ |
 | B2 | Entrada en la página principal | ✅ |
 | B3 | Inglés por alumno | 🟡 Falta probar dos dispositivos a la vez |
-| B4 | Matemáticas por alumno | 🟡 Cada alumno ve solo su curso. Falta probarlo de verdad |
+| B4 | Matemáticas por alumno | 🟡 Cada alumno empieza en su curso y puede practicar en los demás. Falta probarlo de verdad |
 | B5 | Zona de padres | 🟡 Falta confirmarla en el celular |
 | C1 | Examen corregido por el servidor | 🟡 Matemáticas 6.º. Falta que un adulto revise un ejemplo y que un alumno lo rinda |
 | C2 | Certificado para imprimir y zona de padres | 🟡 La zona de padres muestra exámenes y certificados, y ahí el papá escribe el nombre de cada hijo (probado con un servidor simulado). Falta imprimir el certificado |
 | C3 | Más niveles (primero 1.º de secundaria) y cursos | ⬜ |
-| D1–D3 | Más contenido | ⬜ |
+| D1 | Comparar los temas con los del colegio | ⬜ |
+| D2, D3 | Matemáticas: geometría, potencias, álgebra y ecuaciones | 🟡 Hecho, con las respuestas comprobadas por otro programa. Falta que un adulto revise una hoja de cada tema |
 | D4 | Inglés: camino por curso y más frases | 🟡 Hecho y probado con un servidor simulado. Falta que un adulto que sepa inglés revise las frases nuevas |
 | D5 | Caligrafía: camino por curso | ✅ Eliges tu curso y te propone una hoja. Falta imprimir una y medirla (fase A3) |
 | D8 | Ciencias Naturales v1, ampliado a 47 lecciones | 🟡 Hecho y probado con un servidor simulado. Falta que un adulto revise las lecciones y preguntas, y probarlo de verdad |
@@ -36,7 +37,6 @@ Actualizada el 28 de diciembre de 2026. "👨" significa que lo hace o lo decide
 |---|---|
 | ¿Las cuentas de GitHub, Supabase y Claude están a nombre de un adulto? | A1 |
 | ¿Los términos de Supabase y GitHub Pages encajan con este uso? (sección 6) | A1 |
-| ¿Los alumnos pueden repasar en Matemáticas los cursos anteriores? Hoy ven solo el suyo | B4 |
 | ¿Qué temas pide el colegio? Una lista corta, sin datos del colegio | D1 |
 
 ## 3. Las fases
@@ -126,13 +126,11 @@ Los temas salen del plan oficial (RM 1040/2022), leído en Docentes App: [secund
 
 ### 🔢 Matemáticas: `curso_de_matematicas`
 
-- **Nivel 1, repaso:** las cuatro operaciones, fracciones y decimales. Es una base que propongo yo.
-- **Nivel 2, 6.º de primaria:** números enteros, operaciones combinadas, proporciones, regla de tres, porcentajes, ángulos, áreas y volumen.
-- **Nivel 3, 1.º de secundaria:** regla de tres compuesta, plano cartesiano, teorema de Pitágoras, polígonos y círculo.
+**Ya hecho:** 17 temas en cuatro grupos (números, geometría, álgebra, y medidas y datos), con dibujos, una ayuda corta con un ejemplo resuelto, rondas de 10 en pantalla y hojas de 20.
 
-- **2.º de secundaria (por confirmar):** potencias, expresiones algebraicas y ecuaciones de primer grado.
+**De dónde salen:** la base es el plan oficial de Bolivia (RM 1040/2022), leído en Docentes App para los cuatro cursos. Donde ayuda a tener más contenido, se amplía con el programa oficial de Singapur, y esos ejercicios llevan una marca. El `README.md` del curso tiene la tabla de temas por curso, los enlaces y lo que falta.
 
-**Ya hecho:** enteros, 4 operaciones, fracciones y decimales, regla de tres y porcentajes, en los cuatro niveles. 10 ejercicios en pantalla y hojas de 20.
+**Otros cursos:** por decisión de 👨, cada alumno empieza en su curso y puede practicar en los demás.
 
 **Mezcla los temas.** En un estudio con 63 estudiantes de séptimo grado, quienes practicaron mezclado sacaron 65 en promedio, contra 29 del otro grupo, en problemas de pendiente evaluados 30 días después ([What Works Clearinghouse](https://ies.ed.gov/ncee/wwc/Study/89950)).
 
@@ -310,7 +308,7 @@ Fuentes: [límites](https://docs.github.com/en/pages/getting-started-with-github
 
 ## 10. Lo que no se pudo verificar
 
-- El currículo boliviano definitivo para 2027 y si los textos usados siguen vigentes. Tampoco vimos el primer trimestre de Matemáticas de 1.º de secundaria.
+- El currículo boliviano definitivo para 2027 y si los textos usados siguen vigentes.
 - Un modelo oficial de letra para Bolivia.
 - Si COPPA se aplica a un proyecto familiar como este: no se pudo abrir la guía oficial de preguntas frecuentes.
 - La respuesta de GitHub y Supabase sobre un caso exacto como este, y la fecha de la última versión de los términos de Supabase.
