@@ -16,7 +16,7 @@ Proyecto educativo familiar y gratuito: una página principal y varios cursos we
 | `curso_de_quimica` | Lecciones, experimentos y hojas (nivel de 1.º de secundaria, abierto a primaria) | Supabase y `localStorage` (`quimica:`) |
 | `curso_de_naturales` | Lecciones, dibujos, juegos, experimentos y hojas | Supabase y `localStorage` (prefijo `naturales:`) |
 | `curso_de_lenguaje` | Pantalla, lecturas y hojas | Supabase y `localStorage` |
-| `curso_de_sociales` | Mapa, lecciones y hojas (desde 6.º de primaria) | Supabase y `localStorage` |
+| `curso_de_sociales` | Mapa, lecciones y hojas | Supabase y `localStorage` |
 
 - Son páginas de HTML, CSS y JavaScript simples: sin instalar paquetes y sin paso de compilación. Mantenlo así.
 - Todos los cursos comparten origen, o sea la misma cajita `localStorage`. Usa nombres con prefijo: `mate:`, `aventura-en:`, `lenguaje:`, `sociales:`, `fisica:`, `quimica:`, `naturales:`, `escuela:`.
