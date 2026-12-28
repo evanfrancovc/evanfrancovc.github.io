@@ -25,8 +25,8 @@ Actualizada el 28 de diciembre de 2026. "👨" significa que lo hace o lo decide
 | C3 | Más niveles (primero 1.º de secundaria) y cursos | 🟡 21 exámenes en `examen.html`, con las lecciones agregadas el 28 de diciembre y los 17 temas de Matemáticas. Falta que un adulto revise las 1.191 preguntas del banco |
 | D1 | Comparar los temas con los del colegio | ⬜ |
 | D2, D3 | Matemáticas: geometría, potencias, álgebra y ecuaciones | 🟡 Hecho, con las respuestas comprobadas por otro programa. Falta que un adulto revise una hoja de cada tema |
-| D4 | Inglés: camino por curso y más frases | 🟡 Hecho y probado con un servidor simulado. Falta que un adulto que sepa inglés revise las frases nuevas |
-| D5 | Caligrafía: camino por curso | ✅ Eliges tu curso y te propone una hoja. Falta imprimir una y medirla (fase A3) |
+| D4 | Inglés: camino por curso y más frases | 🟡 Hecho y probado con un servidor simulado. Desde el 28 de diciembre tiene 46 lecciones (35 por tema y 11 de gramática). Falta que un adulto que sepa inglés revise las frases y las lecciones |
+| D5 | Caligrafía: camino por curso | ✅ Eliges tu curso y te propone una hoja. También enseña la postura y el trazo de cada letra. Falta imprimir una y medirla (fase A3) |
 | D8 | Ciencias Naturales v1, ampliado a 47 lecciones | 🟡 Hecho y probado con un servidor simulado. Falta que un adulto revise las lecciones y preguntas, y probarlo de verdad |
 | D6 | Lenguaje, según el plan de Bolivia y ampliado con el de Argentina | 🟡 Publicado y probado con un servidor simulado. Falta que un adulto lea las preguntas, explicaciones y lecturas |
 | D7 | Ciencias Sociales: 43 lecciones, de 5.º de primaria a 2.º de secundaria | 🟡 Hecho y probado con un servidor simulado. Falta que un adulto revise las lecciones y preguntas, y probarlo de verdad |
