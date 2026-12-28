@@ -27,7 +27,7 @@ Actualizada el 28 de diciembre de 2026. "👨" significa que lo hace o lo decide
 | D2, D3 | Matemáticas: geometría, potencias, álgebra y ecuaciones | 🟡 Hecho, con las respuestas comprobadas por otro programa. Falta que un adulto revise una hoja de cada tema |
 | D4 | Inglés: camino por curso y más frases | 🟡 Hecho y probado con un servidor simulado. Desde el 28 de diciembre tiene 46 lecciones (35 por tema y 11 de gramática). Falta que un adulto que sepa inglés revise las frases y las lecciones |
 | D5 | Caligrafía: camino por curso | ✅ Eliges tu curso y te propone una hoja. También enseña la postura y el trazo de cada letra. Falta imprimir una y medirla (fase A3) |
-| D8 | Ciencias Naturales v1, ampliado a 47 lecciones | 🟡 Hecho y probado con un servidor simulado. Falta que un adulto revise las lecciones y preguntas, y probarlo de verdad |
+| D8 | Ciencias Naturales v1, ampliado a 47 lecciones con material para aprender | 🟡 Hecho y probado con un servidor simulado. Falta que un adulto revise las lecciones y preguntas, y probarlo de verdad |
 | D6 | Lenguaje, según el plan de Bolivia y ampliado con el de Argentina | 🟡 Publicado y probado con un servidor simulado. Falta que un adulto lea las preguntas, explicaciones y lecturas |
 | D7 | Ciencias Sociales: 43 lecciones, de 5.º de primaria a 2.º de secundaria | 🟡 Hecho y probado con un servidor simulado. Falta que un adulto revise las lecciones y preguntas, y probarlo de verdad |
 
@@ -167,7 +167,9 @@ Los temas de primaria salen de los textos escolares de [5.º](https://lapaz.bo/w
 
 **👨 Leer primero, antes de que las use un alumno:** en 5.º, sistema reproductor (el texto oficial lo trae; aquí no habla de relaciones sexuales), emergencias y medicina natural. En 6.º, nutrientes y drogas. En 1.º, adolescencia. En 2.º, reproducción humana, enfermedades y defensas, y sueño, pantallas y adicciones.
 
-**Propuesta propia:** los dibujos, los juegos de ordenar y los experimentos.
+**Material para aprender:** antes de las preguntas, cada lección trae una explicación a fondo, un dibujo o esquema, ejemplos, palabras clave, una pregunta razonada, una confusión común y enlaces gratuitos en español. Los 79 enlaces se abrieron el 28 de diciembre de 2026; conviene revisarlos cada cierto tiempo.
+
+**Propuesta propia:** el material para aprender, los dibujos, los juegos de ordenar y los experimentos.
 
 **Lectura opcional, fuera del curso y de los exámenes:** identidad de género, como cultura general. Así lo decidió 👨.
 
