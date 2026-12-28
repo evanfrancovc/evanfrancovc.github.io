@@ -8,10 +8,10 @@ Proyecto educativo familiar y gratuito: una página principal y varios cursos we
 
 | Repositorio | Qué es | Datos |
 |---|---|---|
-| `<usuario>.github.io` (este) | Página principal, reglas y documentos comunes | Ninguno |
-| `curso_de_ingles` | Juego de inglés. Aquí está `HOJA_DE_RUTA.md` | Supabase y `localStorage` |
+| `<usuario>.github.io` (este) | Página principal, reglas, `HOJA_DE_RUTA.md` y copia del servidor (`supabase/`) | Supabase |
+| `curso_de_ingles` | Juego de inglés | Supabase y `localStorage` |
 | `curso_de_caligrafia` | Hojas para imprimir | Ninguno |
-| `curso_de_matematicas` | Pantalla y hojas | Récords en `localStorage` |
+| `curso_de_matematicas` | Pantalla y hojas | Supabase y `localStorage` |
 
 - Son páginas de HTML, CSS y JavaScript simples: sin instalar paquetes y sin paso de compilación. Mantenlo así.
 - Todos los cursos comparten origen, o sea la misma cajita `localStorage`. Usa nombres con prefijo: `mate:`, `aventura-en:`, `escuela:`.
@@ -22,7 +22,7 @@ Proyecto educativo familiar y gratuito: una página principal y varios cursos we
 
 ## Antes de empezar
 
-1. Lee `HOJA_DE_RUTA.md` en `curso_de_ingles` y trabaja en **una sola fase**.
+1. Lee `docs/TRASPASO.md` y `HOJA_DE_RUTA.md` (ambos en este repositorio) y trabaja en **una sola fase**.
 2. Comprueba en el código lo que dicen los documentos. Si no coincide, avisa.
 3. Si falta una decisión con 👨, pregunta y no la supongas.
 
@@ -63,6 +63,7 @@ El 28 de diciembre de 2026, Claude pide 18 años y GitHub 13. 👨 El papá es e
 
 ## Documentos
 
+- `docs/TRASPASO.md`: cómo seguir en otra sesión.
 - `docs/REVISION_2026-12-28.md`: qué se comprobó y qué riesgos hay.
 - `docs/DISENO_CUENTAS.md` y `docs/sql/propuesta_cuentas.sql`: cuentas y certificados.
 - `docs/HERRAMIENTAS.md`: qué instalar y qué no.

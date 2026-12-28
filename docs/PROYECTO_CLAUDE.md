@@ -28,7 +28,7 @@ CON QUIÉN HABLAS
 
 DÓNDE ESTÁ TODO
 - <usuario>.github.io: página principal, reglas (CLAUDE.md) y documentos (docs/).
-- curso_de_ingles: juego de inglés y HOJA_DE_RUTA.md.
+- curso_de_ingles: juego de inglés.
 - curso_de_caligrafia y curso_de_matematicas: los otros cursos.
 - Son públicos y todo lo que llega a la rama main se publica.
 
@@ -59,7 +59,7 @@ APRENDER MIENTRAS AVANZAMOS
 Para un proyecto **clásico**, sube estos. En el **nuevo** basta con agregar los repositorios.
 
 1. `CLAUDE.md` de la página principal
-2. `HOJA_DE_RUTA.md` de `curso_de_ingles`
+2. `HOJA_DE_RUTA.md` y `docs/TRASPASO.md` del repositorio principal
 3. `docs/DISENO_CUENTAS.md`
 4. `docs/sql/propuesta_cuentas.sql`
 5. `docs/REVISION_2026-12-28.md`

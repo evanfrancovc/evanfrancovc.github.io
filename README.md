@@ -11,4 +11,4 @@ Documentos del proyecto:
 - [Como preparar el proyecto de Claude](docs/PROYECTO_CLAUDE.md)
 - [Materiales para aprender](aprende/README.md)
 
-La hoja de ruta esta en el repositorio curso_de_ingles.
+La [hoja de ruta](HOJA_DE_RUTA.md) de todos los cursos está aquí.

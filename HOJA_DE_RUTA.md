@@ -1,0 +1,251 @@
+# 🗺️ Hoja de ruta de la escuela de cursos
+
+Actualizada el 28 de diciembre de 2026. "👨" significa que lo hace o lo decide el papá.
+
+**Para seguir donde quedamos:** lee [docs/TRASPASO.md](docs/TRASPASO.md).
+
+**Niveles para todos los cursos:** de 5.º de primaria a 2.º de secundaria. Prioridad: 6.º de primaria y 1.º de secundaria.
+
+## 1. Dónde estamos
+
+✅ Página principal, cuentas de administrador, padre y alumno, Inglés con repaso, Matemáticas, Caligrafía y el primer examen con certificado.
+
+| Fase | Qué es | Estado |
+|---|---|---|
+| A1 | Proteger las cuentas | 🟡 Registro nuevo desactivado. Falta la privacidad del correo en GitHub y leer los términos |
+| A2 | Inglés: salir y abrir sin internet | 🟡 "Salir" ya cierra solo ese dispositivo. Falta abrir la cuenta sin internet |
+| A3 | Pruebas de verdad e impresión | ⬜ |
+| B1 | Tres tipos de cuenta | ✅ |
+| B2 | Entrada en la página principal | ✅ |
+| B3 | Inglés por alumno | 🟡 Falta probar dos dispositivos a la vez |
+| B4 | Matemáticas por alumno | 🟡 Cada alumno ve solo su curso. Falta probarlo de verdad |
+| B5 | Zona de padres | 🟡 Falta confirmarla en el celular |
+| C1 | Examen corregido por el servidor | 🟡 Matemáticas 6.º. Falta que un adulto revise un ejemplo y que un alumno lo rinda |
+| C2 | Certificado para imprimir y zona de padres | ⬜ **Es lo siguiente** |
+| C3 | Más niveles (primero 1.º de secundaria) y cursos | ⬜ |
+| D1–D6 | Más contenido | ⬜ |
+
+## 2. 👨 Decisiones que faltan
+
+| Decisión | Antes de |
+|---|---|
+| ¿Las cuentas de GitHub, Supabase y Claude están a nombre de un adulto? | A1 |
+| ¿Los términos de Supabase y GitHub Pages encajan con este uso? (sección 6) | A1 |
+| ¿Los alumnos pueden repasar en Matemáticas los cursos anteriores? Hoy ven solo el suyo | B4 |
+| ¿Qué temas pide el colegio? Una lista corta, sin datos del colegio | D1 |
+
+## 3. Las fases
+
+Se hacen de una en una. Tamaño: **P** pequeño, **M** mediano, **G** grande.
+
+| Fase | Está terminada cuando... |
+|---|---|
+| **A1** | Un intento de registro muestra "El registro está desactivado" y las cuentas de la familia siguen entrando |
+| **A2** | Abres sin internet, juegas, vuelve la conexión y el avance se guarda |
+| **A3** | Hay una lista de pruebas hechas en computadora y celular, y una hoja impresa y medida de cada curso |
+| **B3** | Con dos dispositivos a la vez no se pierde nada |
+| **B4** | Dos alumnos en la misma computadora tienen récords distintos y los ven en otro dispositivo |
+| **B5** | El papá ve los dos cursos de cada hijo en el celular |
+| **C1** | Un adulto revisó las preguntas y no se puede crear un certificado desde la consola |
+| **C2** | El código impreso coincide con el de la zona de padres |
+| **C3** | El examen existe para los otros niveles; en Inglés, con preguntas nuevas que no estén en GitHub |
+
+Caligrafía no tendrá examen automático: la letra la mira una persona.
+
+### D. Contenido para los cuatro niveles
+
+Se puede intercalar con B y C cuando apetezca cambiar de tema.
+
+| Fase | Qué se hace | Tamaño | Está terminada cuando... |
+|---|---|---|---|
+| **D1** | 👨 Comparar los temas actuales con los del colegio | P | Hay una tabla de temas por nivel: está, falta o no hace falta |
+| **D2** | Matemáticas: geometría (ángulos, áreas y volumen) | M | Los cuatro niveles tienen ejercicios con respuestas comprobadas |
+| **D3** | Matemáticas: potencias, álgebra y ecuaciones | M | Igual que D2, para 1.º y 2.º de secundaria |
+| **D4** | Inglés: camino sugerido por nivel, más frases y "aprendida" solo desde la caja 3 | M | Cada nivel dice por dónde empezar, y un adulto que sabe inglés revisó las frases nuevas |
+| **D5** | Caligrafía: camino sugerido por nivel | P | Eliges tu curso y te propone una hoja |
+| **D6** | Lenguaje v1: 40 palabras con tilde y una lectura. 👨 Crear el repositorio | M | Un adulto revisó las palabras y la lectura, y hay contenido para los cuatro niveles |
+
+### E. Más adelante
+
+- 👨 Recuperar la contraseña por correo. Necesita SMTP y probablemente un dominio, que cuesta dinero.
+- Cuentas propias para hijos que ya tengan la edad.
+
+### Aprender mientras avanzamos
+
+Cada fase puede dejar **un** material corto en `aprende/`, en la página principal. Allí está la lista de temas previstos.
+
+## 4. Lo pendiente de seguridad
+
+- 👨 Revisar y quitar los permisos que sobran en `profiles` y `progress` (vienen puestos por defecto; las reglas RLS ya protegen las filas).
+- 👨 Quitar el permiso público de la función `rls_auto_enable`, que señala el asesor de Supabase.
+- 👨 Borrar las copias del esquema `respaldo` cuando el examen funcione.
+- 👨 Recuperar la contraseña por correo necesita SMTP y probablemente un dominio, que cuesta dinero.
+
+## 5. Temas y consejos para cada curso
+
+### Sobre el currículo de Bolivia
+
+⚠️ Los temas de abajo cubren sobre todo 6.º de primaria y 1.º de secundaria. Los de 5.º de primaria y 2.º de secundaria son una propuesta por confirmar en la fase D1. Se apoyan en dos textos del Ministerio de Educación: [6.º de primaria, 2025](https://lapaz.bo/wp-content/uploads/2026/01/6to-ano-de-escolaridad-2025.pdf) y [1.º de secundaria, 2022, segundo y tercer trimestre](https://edumedia-depot.gei.de/bitstreams/406b8d16-3338-43b6-ad42-80124a3aa53d/download). Están copiados en otros sitios; no los comprobé en la web del Ministerio.
+
+⚠️ El Ministerio anunció [un currículo nuevo desde 2027](https://eldeber.com.bo/pais/ministra-educacion-este-2026-tenemos-ordenar-sistema-2027-empezar-nueva-curricula_1768947537). No encontré el documento final. Compara los temas con lo que pida tu colegio.
+
+### ✍️ Caligrafía: `curso_de_caligrafia`
+
+El 6.º de primaria no la muestra como tema en su índice, así que los niveles son una propuesta propia. En una revisión de estudios escolares, enseñar a escribir a mano mejoró la claridad y la rapidez; practicar solo movimientos no bastó ([resumen de Santangelo y Graham](https://www.readingrockets.org/research-by-topic/comprehensive-meta-analysis-handwriting-instruction)). Por eso conviene pasar pronto a palabras y frases.
+
+- **Nivel 1:** letras sueltas por familias (a, c, d, g, o...), con ñ y tildes.
+- **Nivel 2:** unir letras y escribir palabras.
+- **Nivel 3:** frases, números y signos.
+- **Nivel 4:** textos cortos, primero claros y luego más rápidos.
+
+**Ya hecho:** eliges una letra o escribes un texto, eliges el tamaño y presionas "Imprimir". Sin cuentas ni progreso.
+
+**La letra:** usa la familia **Playwrite**, hecha para aprender a escribir.
+
+- Tiene una versión "Guides" con las líneas ya dibujadas; el guion bajo `_` imprime solo las líneas.
+- Hay modelos de [España](https://fontsource.org/fonts/playwrite-es-guides/about) y [Perú](https://fontsource.org/fonts/playwrite-pe-guides/about), entre otros. No encontré uno de Bolivia: imprime dos o tres y elige el más parecido a tu cuaderno.
+- Su licencia es SIL Open Font 1.1, que permite usarla y publicarla gratis. Guarda el archivo de la letra y el de su licencia dentro del repositorio.
+
+**Cada hoja lleva:** un modelo oscuro, una línea en gris claro para repasar y varias líneas vacías.
+
+### 🔢 Matemáticas: `curso_de_matematicas`
+
+- **Nivel 1, repaso:** las cuatro operaciones, fracciones y decimales. Es una base que propongo yo.
+- **Nivel 2, 6.º de primaria:** números enteros, operaciones combinadas, proporciones, regla de tres, porcentajes, ángulos, áreas y volumen.
+- **Nivel 3, 1.º de secundaria:** regla de tres compuesta, plano cartesiano, teorema de Pitágoras, polígonos y círculo.
+
+- **2.º de secundaria (por confirmar):** potencias, expresiones algebraicas y ecuaciones de primer grado.
+
+**Ya hecho:** enteros, 4 operaciones, fracciones y decimales, regla de tres y porcentajes, en los cuatro niveles. 10 ejercicios en pantalla y hojas de 20.
+
+**Mezcla los temas.** En un estudio con 63 estudiantes de séptimo grado, quienes practicaron mezclado sacaron 65 en promedio, contra 29 del otro grupo, en problemas de pendiente evaluados 30 días después ([What Works Clearinghouse](https://ies.ed.gov/ncee/wwc/Study/89950)).
+
+**Las hojas:** el programa inventa los números y calcula las respuestas, que van en una página aparte. Muestra un "número de hoja" para volver a imprimir la misma.
+
+### 📖 Lenguaje: `curso_de_lenguaje`
+
+- **Nivel 1:** tildes, uso de b/v, c/s/z y h, puntos y comas. Es una base que propongo yo.
+- **Nivel 2, 6.º de primaria:** comprensión de lectura, modos del verbo, paréntesis, onomatopeyas, autobiografía y planificar un texto.
+- **Nivel 3, 1.º de secundaria:** tipos de descripción, metáfora y símil, lectura literal, inferencial y crítica, y clases de palabras.
+
+**Primera versión (fase D6):** un juego de tildes con 40 palabras, usando las mismas 5 cajas del inglés, y una hoja con una lectura corta y 5 preguntas.
+
+**Cuidado con los textos:** escribe lecturas propias o usa obras con permiso. No copies páginas de libros escolares. Una computadora puede corregir tildes, pero una redacción necesita que la lea una persona.
+
+### 🖨️ Cómo hacer las hojas imprimibles
+
+**Recomendación:** una página web con estilos de impresión y un botón que llama a `window.print()`. En la ventana de impresión también se puede elegir "Guardar como PDF". No hace falta ninguna librería.
+
+```css
+@page { size: A4; margin: 15mm; }
+@media print {
+  .no-imprimir { display: none; }
+  .hoja { break-after: page; }
+  .ejercicio { break-inside: avoid; }
+}
+```
+
+- `@page` funciona en los navegadores recientes desde diciembre de 2024; en los viejos puede fallar ([MDN](https://developer.mozilla.org/docs/Web/CSS/@page)).
+- Mira qué papel usa tu impresora: carta o A4. Mide en milímetros, no en píxeles.
+- Imprime al 100 %, sin "ajustar a la página", y comprueba una línea con una regla.
+- Haz las líneas con bordes o dibujos SVG, porque el navegador puede no imprimir los colores de fondo.
+- No pongas nombres reales en las hojas publicadas; deja una línea para escribirlo a mano.
+
+## 6. 👨 Cuentas, edad y privacidad
+
+Esto no es asesoría legal.
+
+### Edades mínimas
+
+| Servicio | Qué dice | Qué hacer |
+|---|---|---|
+| GitHub | [No permite usuarios menores de 13 años](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service), y una cuenta no se comparte entre personas. | 👨 Un adulto que cumpla la edad es el dueño y publica. |
+| Supabase | Su [política de privacidad](https://supabase.com/privacy) dice que sus servicios no son para menores de 13. Los datos de los usuarios de una aplicación quedan a cargo de quien la hizo. | 👨 La cuenta de administración es del papá. |
+| Claude, si lo usan | [Pide 18 años](https://support.claude.com/en/articles/13117299-minimum-age-requirement-access-restriction). | 👨 El papá maneja la cuenta. |
+
+Además, los [términos de Supabase](https://supabase.com/terms) describen un uso profesional, no de consumidor, y piden tener los permisos necesarios sobre los datos guardados. 👨 Hay que leerlos y decidir si este proyecto encaja.
+
+### Datos de otros niños
+
+- **Bolivia:** según la [prensa de septiembre de 2026](https://www.opinion.com.bo/tendencias/quien-queda-tus-datos-bolivia-todavia-tiene-ley-que-obligue-responder/20260916111314996213.html), no había una ley general de datos personales. El [Código Niña, Niño y Adolescente](https://www.lexivox.org/norms/BO-L-N548.xhtml) sí protege la privacidad y la imagen de los menores (artículos 143 y 144).
+- **Estados Unidos:** la norma COPPA protege a menores de 13 años y habla de sitios [con fines comerciales](https://www.law.cornell.edu/cfr/text/16/312.2). Un proyecto familiar gratis y sin anuncios podría quedar fuera, pero no lo pude confirmar. Si hubiera anuncios, ventas o usuarios de otros países, conviene consultar a un especialista.
+
+### Cómo está protegido
+
+1. Solo la familia tiene cuentas. El registro de usuarios nuevos está desactivado: el padre crea las de sus hijos.
+2. Los alumnos entran con usuario y contraseña, sin correo. Los demás visitantes juegan sin cuenta.
+3. Pedir lo mínimo: nada de nombre completo, colegio, fecha de nacimiento, foto o ubicación.
+4. 👨 Falta publicar una página corta de privacidad: qué se guarda, para qué, dónde y cómo pedir que se borre.
+5. Nunca poner en el código la clave secreta de Supabase (`secret` o `service_role`). La "publicable" sí puede verse.
+
+GitHub dice que Pages [no debe usarse para enviar contraseñas](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits). Aquí la contraseña va del navegador a Supabase, pero la página que la pide está en Pages. 👨 No encontré una aclaración oficial.
+
+## 7. Cómo ayuda el inglés a recordar
+
+1. **Repaso espaciado: volver a ver algo días después.** Una revisión de 48 experimentos encontró un efecto de mediano a grande al aprender otro idioma. Separar más los repasos ayudó más a largo plazo. Que los intervalos fueran iguales o crecientes dio lo mismo ([Kim y Webb, 2022](https://eld.bl.uk/catalog/100152978253_0x000001)).
+2. **Recuperación activa: sacar la respuesta de tu memoria.** Al comparar diez técnicas de estudio, solo dos recibieron la nota más alta: hacerse pruebas y repartir el estudio en el tiempo. Subrayar y releer quedaron abajo ([Dunlosky y otros, 2013](https://www.pubmed.gov/26173288/)).
+3. **Mezclar temas.** La misma revisión le da utilidad moderada. Sirve para mezclar palabras, frases y gramática.
+
+### El juego de las 5 cajas (ya funciona)
+
+Cada palabra vive en una caja. Si aciertas, sube; si fallas, vuelve a la caja 1.
+
+| Caja | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| Vuelve a salir en | 1 día | 3 días | 7 días | 14 días | 30 días |
+
+Estos números son una propuesta para empezar, no una regla científica. El repaso diario muestra hasta 20 palabras. La fecha usa la hora local, no la universal: a las 8 de la noche en Bolivia, la universal ya marca "mañana".
+
+## 8. Límites de los planes gratuitos
+
+| Supabase Free | Límite |
+|---|---|
+| Proyectos activos | 2 (usar **uno solo** para todos los cursos) |
+| Base de datos | 500 MB |
+| Usuarios activos al mes | 50.000 |
+| Datos enviados al mes | 5 GB, más 5 GB desde caché |
+| Archivos | 1 GB |
+| Copias de seguridad automáticas | No incluye |
+| Pausa | Tras 1 semana con poca actividad |
+| Correos del servicio incluido | 2 por hora y solo a miembros del equipo del proyecto |
+
+Fuentes: [precios](https://supabase.com/pricing.md), [pausa](https://supabase.com/docs/guides/platform/free-project-pausing) y [correo](https://supabase.com/docs/guides/auth/auth-smtp). El plan de pago empieza en 25 dólares al mes; hoy no hace falta. Si el proyecto se pausa, 👨 puede reactivarlo desde el panel.
+
+| GitHub Pages | Límite |
+|---|---|
+| Tamaño del sitio publicado | 1 GB |
+| Visitas (datos enviados) | 100 GB al mes, límite flexible |
+| Publicaciones | 10 por hora, límite flexible |
+| Uso | No es para tiendas ni negocios en línea |
+| Con cuenta gratuita | El repositorio debe ser público |
+
+Fuentes: [límites](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) y [tipos de sitio](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages).
+
+**En la práctica:** el espacio alcanza de sobra para una familia. Lo que más puede molestar es la pausa, la falta de copias y el correo.
+
+## 9. Cómo está armado
+
+- **Un repositorio por curso.** Si uno se rompe, los demás siguen.
+- **Todos comparten origen**, es decir, el comienzo de la dirección web. Por eso comparten la cajita `localStorage` y pueden compartir la sesión ([MDN](https://developer.mozilla.org/en-US/docs/Web/Security/Same-origin_policy?lang=en)). También por eso no se publica ahí código ajeno.
+- **Lo común irá en la página principal**, en `comun/v1/`. Un cambio que pueda romper algo va en `v2`, para pasar los cursos de uno en uno. Esas direcciones no funcionan al abrir un archivo con doble clic: hace falta un servidor de prueba.
+- **Tablas nuevas:** necesitan RLS y permisos `grant`. Desde el 30 de octubre de 2026 [no se abren solas](https://supabase.com/changelog/45329-breaking-change-tables-not-exposed-to-data-and-graphql-api-automatically.md) a las aplicaciones.
+
+| Palabra | Qué es |
+|---|---|
+| **Repositorio** | La carpeta de un proyecto en GitHub, con su historia de cambios |
+| **Commit** | Un cambio guardado en esa historia |
+| **GitHub Pages** | El servicio que convierte un repositorio en una página web |
+| **Supabase** | El servicio que guarda las cuentas y el avance en internet |
+| **Tabla / fila** | Una tabla es como una hoja de cálculo; una fila es una línea |
+| **RLS** | Reglas de la base de datos: "cada familia solo ve lo suyo" |
+| **localStorage** | Una cajita de datos del navegador, en ese dispositivo |
+| **SMTP** | El sistema que usa una aplicación para enviar correos |
+
+## 10. Lo que no se pudo verificar
+
+- El currículo boliviano definitivo para 2027 y si los textos usados siguen vigentes. Tampoco vimos el primer trimestre de Matemáticas de 1.º de secundaria.
+- Un modelo oficial de letra para Bolivia.
+- Si COPPA se aplica a un proyecto familiar como este: no se pudo abrir la guía oficial de preguntas frecuentes.
+- La respuesta de GitHub y Supabase sobre un caso exacto como este, y la fecha de la última versión de los términos de Supabase.
+- Hasta cuándo se puede recuperar un proyecto pausado. La página de Supabase dice 1 año, pero una parte de ella menciona 90 días.
+- El examen con certificado rendido por un alumno de verdad: solo se probó con un servidor simulado.
