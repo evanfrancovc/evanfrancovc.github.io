@@ -115,7 +115,7 @@ function resumen(filas){
  const curso=(titulo,f,corto,...dentro)=>({cuando:f.updated_at,nodo:el("details",{},el("summary",{textContent:`${titulo}: ${corto} · ${fecha(f.updated_at)}`}),...dentro)});
  const activos=[],en=filas.find(f=>f.course==="ingles");
  if(en){const d=en.data||{},n=o=>Object.keys(o||{}).length;
-  activos.push(curso("🇬🇧 Inglés",en,`⭐ ${cuantas(d.xp||0,"punto","puntos")}`,p(`${cuantas(n(d.learned),"palabra","palabras")} · niveles aprobados ${n(d.passed)}/3 · bloques Top 400 ${d.tpass||0}/8 · gramática ${Object.values(d.gram||{}).filter(g=>g.passed).length}/3 · prueba final ${d.final&&d.final.passed?"✅":"pendiente"}`,"soft")));
+  activos.push(curso("🇬🇧 Inglés",en,`⭐ ${cuantas(d.xp||0,"punto","puntos")}`,p(`${cuantas(Object.values(d.box||{}).filter(c=>c[0]>=3).length,"palabra aprendida","palabras aprendidas")} y ${cuantas(n(d.learned),"acertada","acertadas")} · ${cuantas(Object.entries(d.best||{}).filter(([k,v])=>k.startsWith("tema:")&&v>=5).length,"tema","temas")} de frases · niveles aprobados ${n(d.passed)}/3 · bloques Top 400 ${d.tpass||0}/8 · gramática ${Object.values(d.gram||{}).filter(g=>g.passed).length}/3 · prueba final ${d.final&&d.final.passed?"✅":"pendiente"}`,"soft")));
  }else sin.push("🇬🇧 Inglés");
  Object.entries(RONDAS).forEach(([id,[titulo,temas]])=>{
   const f=filas.find(x=>x.course===id),d=f&&f.data||{},rondas=d.rondas||[],leidas=Object.keys(d.leidas||{}).length;

@@ -23,7 +23,9 @@ Actualizada el 28 de diciembre de 2026. "👨" significa que lo hace o lo decide
 | C1 | Examen corregido por el servidor | 🟡 Matemáticas 6.º. Falta que un adulto revise un ejemplo y que un alumno lo rinda |
 | C2 | Certificado para imprimir y zona de padres | 🟡 La zona de padres muestra exámenes y certificados, y ahí el papá escribe el nombre de cada hijo (probado con un servidor simulado). Falta imprimir el certificado |
 | C3 | Más niveles (primero 1.º de secundaria) y cursos | ⬜ |
-| D1–D5 | Más contenido | ⬜ |
+| D1–D3 | Más contenido | ⬜ |
+| D4 | Inglés: camino por curso y más frases | 🟡 Hecho y probado con un servidor simulado. Falta que un adulto que sepa inglés revise las frases nuevas |
+| D5 | Caligrafía: camino por curso | ✅ Eliges tu curso y te propone una hoja. Falta imprimir una y medirla (fase A3) |
 | D8 | Ciencias Naturales v1, ampliado a 47 lecciones | 🟡 Hecho y probado con un servidor simulado. Falta que un adulto revise las lecciones y preguntas, y probarlo de verdad |
 | D6 | Lenguaje v1 | 🟡 Hecho y probado con un servidor simulado. Falta que un adulto revise las palabras, preguntas y lecturas |
 | D7 | Ciencias Sociales v1 | 🟡 Hecho y probado con un servidor simulado. Falta que un adulto revise las lecciones y preguntas, y probarlo de verdad |
@@ -106,6 +108,8 @@ El 6.º de primaria no la muestra como tema en su índice, así que los niveles 
 
 **Ya hecho:** eliges una letra o escribes un texto, eliges el tamaño y presionas "Imprimir". Sin cuentas ni progreso.
 
+**Camino por curso (fase D5):** eliges tu curso y te propone una hoja: 12 en 5.º, 10 en 6.º, 8 en 1.º de secundaria y 6 en 2.º. Hay mayúsculas, uniones de letras, lugares de Bolivia, fechas y textos nuevos.
+
 **La letra:** usa la familia **Playwrite**, hecha para aprender a escribir.
 
 - Tiene una versión "Guides" con las líneas ya dibujadas; el guion bajo `_` imprime solo las líneas.
@@ -113,6 +117,12 @@ El 6.º de primaria no la muestra como tema en su índice, así que los niveles 
 - Su licencia es SIL Open Font 1.1, que permite usarla y publicarla gratis. Guarda el archivo de la letra y el de su licencia dentro del repositorio.
 
 **Cada hoja lleva:** un modelo oscuro, una línea en gris claro para repasar y varias líneas vacías.
+
+### 🇬🇧 Inglés: `curso_de_ingles`
+
+Los temas salen del plan oficial (RM 1040/2022), leído en Docentes App: [secundaria](https://www.docentes.app/contenidos/secundaria/lengua-extranjera) y [primaria](https://www.docentes.app/contenidos/primaria/comunicacion-y-lenguajes), donde el inglés está dentro de Comunicación y Lenguajes. No pudimos abrir el plan en la web del Ministerio.
+
+**Fase D4:** 35 temas con 6 frases cada uno, un camino por curso y "aprendida" solo desde la caja 3. Tres temas de secundaria dicen "extra": no están en el plan y se agregaron con el Marco Común Europeo. La tabla de temas y lo que falta están en el `README.md` del curso.
 
 ### 🔢 Matemáticas: `curso_de_matematicas`
 
