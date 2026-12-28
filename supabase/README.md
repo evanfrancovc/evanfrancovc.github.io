@@ -38,6 +38,8 @@ También existen, y no se crean con esos cambios:
 - La función `rls_auto_enable()` y el aviso automático `ensure_rls`: encienden RLS en cada tabla nueva de `public`.
 - Una copia de seguridad: `respaldo.progress_antes_ciencias`. Ni los visitantes ni los usuarios tienen permiso para verla. El papá decidió dejar solo esa; las demás se borraron el 28 de diciembre de 2026 con el cambio `dejar_solo_la_copia_mas_reciente` (issue 21).
 
+La función `examen` desplegada tiene una sola línea: importa `functions/examen/index.ts` desde un commit fijo de este repositorio. Así el servidor usa justo lo que se probó. Para actualizarla, sube el cambio, pon el número del commit nuevo y vuelve a desplegarla.
+
 Las dos funciones usan la versión 2.120.1 de la librería de Supabase, la misma que `supabase.js`. Si se cambia una, se cambian las tres y se prueba.
 
 Aquí no hay claves. Las funciones leen la clave secreta desde el propio servidor.
