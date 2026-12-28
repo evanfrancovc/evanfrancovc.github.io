@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aprende: repositorio, commit y publicar</title>
+<style>body{font-family:system-ui,sans-serif;max-width:640px;margin:0 auto;padding:16px;line-height:1.5}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:6px;text-align:left}summary{cursor:pointer;font-weight:700;margin-top:8px}button,input,select{font:inherit;padding:8px 12px;margin:4px 4px 4px 0;max-width:100%;box-sizing:border-box}.caja{border:2px solid #bbb;border-radius:10px;padding:12px;margin:12px 0}code{overflow-wrap:break-word}@media print{@page{margin:15mm}.no-imprimir{display:none}.caja,table,details{break-inside:avoid}details::details-content{content-visibility:visible;block-size:auto}h2{break-after:avoid}}</style>
+</head>
+<body>
+<p class="no-imprimir"><a href="/">← Mis cursos</a></p>
+<h1>📦 Repositorio, commit y publicar (5 minutos)</h1>
+<h2>La idea</h2>
+<p>Un <b>repositorio</b> es la carpeta de un proyecto, con memoria: recuerda todos sus cambios. Un <b>commit</b> es un cambio guardado en esa memoria, con fecha y un mensaje que dice qué se hizo. <b>Publicar</b> es poner la versión nueva en internet para que todos la vean.</p>
+<p>Se parece a un cuaderno: el repositorio es el cuaderno, cada commit es una página con fecha, y publicar es pegar la página en la pared del aula.</p>
+<h2>En nuestro proyecto</h2>
+<table>
+<tr><th>Repositorio</th><th>Qué guarda</th></tr>
+<tr><td>El de la página principal</td><td>"Mis cursos" y estas páginas para aprender</td></tr>
+<tr><td><code>curso_de_ingles</code></td><td>El juego de inglés</td></tr>
+<tr><td><code>curso_de_matematicas</code></td><td>Los ejercicios, las hojas y el examen</td></tr>
+<tr><td><code>curso_de_caligrafia</code></td><td>Las hojas de letra</td></tr>
+</table>
+<p>Un cambio hace este camino:</p>
+<ol>
+<li>Se cambia un archivo y se prueba.</li>
+<li>Se guarda con un <b>commit</b>.</li>
+<li>Se une a <code>main</code>, que es la versión principal.</li>
+<li><b>GitHub Pages</b>, el servicio que muestra la página, la actualiza en unos minutos.</li>
+</ol>
+<p>Por eso a <code>main</code> solo llega lo que ya está probado. Mientras tanto, el cambio espera en una <b>rama</b>, que es una copia para trabajar. El pedido para unirla se llama <b>pull request</b>.</p>
+<h2>Pruébalo sin riesgo</h2>
+<p>Mira <a href="https://github.com/evanfrancovc/evanfrancovc.github.io/commits/main/">la lista de commits de esta página</a>. No necesitas cuenta, y mirar no cambia nada. Abre uno: las líneas con <b>+</b> se agregaron y las líneas con <b>−</b> se quitaron.</p>
+<p>¿Puedes encontrar el commit que activó la tarjeta de Matemáticas?</p>
+<h2>Preguntas</h2>
+<details><summary>1. ¿Hacer un commit es lo mismo que publicar?</summary><p>No. El commit guarda el cambio en la historia. Se publica cuando ese cambio llega a <code>main</code>.</p></details>
+<details><summary>2. Si un cambio sale mal, ¿se perdió lo anterior?</summary><p>No. La versión anterior sigue en la historia y se puede recuperar.</p></details>
+<details><summary>3. ¿Por qué no se guarda una contraseña en un repositorio?</summary><p>Porque los nuestros son públicos. Aunque después la borres, sigue en los commits antiguos. Si pasa, avisa a tu papá para cambiarla.</p></details>
+</body>
+</html>
