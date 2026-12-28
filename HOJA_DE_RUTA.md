@@ -133,6 +133,12 @@ El 6.º de primaria no la muestra como tema en su índice, así que los niveles 
 - **8 lecciones:** medir, unidades, cifras significativas, movimiento, fuerzas, energía, calor, y electricidad e imanes.
 - **De dónde salen:** el texto oficial de 1.º de secundaria de 2024 trae una parte de física y las cifras significativas. Movimiento y fuerzas son propuesta nuestra. El detalle, con enlaces, está en el `README.md` del curso.
 
+### 🧪 Química: `curso_de_quimica`
+
+Estado: 🟡 primera versión hecha y probada con un servidor simulado. Falta que un adulto revise las lecciones, preguntas y experimentos, y que un alumno haga una ronda con su cuenta.
+
+El nivel es de 1.º de secundaria, explicado desde cero, y los alumnos de primaria ven todo. Tiene 9 lecciones con práctica, tabla periódica, 6 experimentos sin fuego y hojas. El `README.md` del curso compara los temas con los Planes y Programas 2023: en 1.º y 2.º están dentro de Ciencias Naturales, y Química es una materia aparte desde 3.º.
+
 ### 📖 Lenguaje: `curso_de_lenguaje`
 
 - **Nivel 1:** tildes, uso de b/v, c/s/z y h, puntos y comas. Es una base que propongo yo.
