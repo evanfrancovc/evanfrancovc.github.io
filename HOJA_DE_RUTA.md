@@ -65,7 +65,7 @@ Se puede intercalar con B y C cuando apetezca cambiar de tema.
 | **D3** | Matemáticas: potencias, álgebra y ecuaciones | M | Igual que D2, para 1.º y 2.º de secundaria |
 | **D4** | Inglés: camino sugerido por nivel, más frases y "aprendida" solo desde la caja 3 | M | Cada nivel dice por dónde empezar, y un adulto que sabe inglés revisó las frases nuevas |
 | **D5** | Caligrafía: camino sugerido por nivel | P | Eliges tu curso y te propone una hoja |
-| **D8** | Ciencias Naturales v1: 6 temas, un dibujo, juegos y un experimento por curso | M | Un adulto revisó las lecciones y preguntas, y un alumno hizo una ronda con su cuenta |
+| **D8** | Ciencias Naturales v1: 6 o 7 temas, un dibujo, juegos y un experimento por curso | M | Un adulto revisó las lecciones y preguntas, y un alumno hizo una ronda con su cuenta |
 | **D6** | Lenguaje v1: 40 palabras con tilde y una lectura. 👨 Crear el repositorio | M | Un adulto revisó las palabras y la lectura, y hay contenido para los cuatro niveles |
 
 ### E. Más adelante
@@ -131,12 +131,12 @@ Los temas de primaria salen de los textos escolares de [5.º](https://lapaz.bo/w
 
 - **5.º de primaria:** pisos ecológicos, ciclo del agua, respiración y circulación, digestión, fotosíntesis, y Sol, Tierra y Luna.
 - **6.º de primaria:** pubertad y hormonas, niveles de organización, microorganismos, residuos y desastres, cadena trófica, atmósfera y planetas.
-- **1.º de secundaria:** universo, seres vivos, clasificación, célula, suelo, relaciones entre especies.
-- **2.º de secundaria:** nutrición, sus problemas, sentidos, eclipses y mareas, flujo de energía, biomas.
+- **1.º de secundaria:** universo, seres vivos, clasificación, célula, suelo, relaciones entre especies, adolescencia y bienestar.
+- **2.º de secundaria:** nutrición, sus problemas, sentidos, eclipses y mareas, flujo de energía, biomas, reproducción humana y cuidado.
 
 **Propuesta propia:** los dibujos, los juegos de ordenar y los experimentos, y qué temas del plan entraron primero.
 
-**Lo que falta del plan:** en 5.º, sistemas reproductores, medicina natural y emergencias. En 6.º, nutrientes, drogas, cuencas, biodiversidad, sistemas de agua y reproducción de plantas. En secundaria, 👨 decide si se agrega sexualidad y reproducción humana. Mezclas, tabla periódica, medidas, calor y energía eléctrica van en Física y Química.
+**Lo que falta del plan:** en 5.º, sistemas reproductores, medicina natural y emergencias. En 6.º, nutrientes, drogas, cuencas, biodiversidad, sistemas de agua y reproducción de plantas. Mezclas, tabla periódica, medidas, calor y energía eléctrica van en Física y Química.
 
 ### 📖 Lenguaje: `curso_de_lenguaje`
 
