@@ -21,7 +21,7 @@ Actualizada el 28 de diciembre de 2026. "👨" significa que lo hace o lo decide
 | B4 | Matemáticas por alumno | 🟡 Cada alumno ve solo su curso. Falta probarlo de verdad |
 | B5 | Zona de padres | 🟡 Falta confirmarla en el celular |
 | C1 | Examen corregido por el servidor | 🟡 Matemáticas 6.º. Falta que un adulto revise un ejemplo y que un alumno lo rinda |
-| C2 | Certificado para imprimir y zona de padres | ⬜ **Es lo siguiente** |
+| C2 | Certificado para imprimir y zona de padres | 🟡 La zona de padres muestra exámenes y certificados (probado con un servidor simulado). Falta imprimir el certificado |
 | C3 | Más niveles (primero 1.º de secundaria) y cursos | ⬜ |
 | D1–D6 | Más contenido | ⬜ |
 

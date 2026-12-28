@@ -23,6 +23,9 @@ button:disabled{opacity:.5}
 .top button{width:auto;margin:0}
 summary{cursor:pointer;font-weight:700;padding:6px 0}
 h3{margin:0 0 4px}
+h4{margin:14px 0 4px}
+.cert{background:#eafaf0;border:2px solid #2e9e5b;border-radius:10px;padding:10px 12px;margin-top:8px}
+.cert p{margin:2px 0;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -107,7 +110,32 @@ function resumen(filas){
  return caja;
 }
 
-function zonaPadres(yo,cuentas,apodos,avances){
+// Exámenes y certificados de un hijo. Los corrige y guarda el servidor: aquí solo se leen.
+function examenes(id,ex){
+ const caja=el("div",{},el("h4",{textContent:"🎓 Exámenes y certificados"}));
+ if(!ex){caja.append(p("No se pudieron cargar. Recarga la página para intentarlo otra vez.","soft"));return caja}
+ const fecha=f=>new Date(f).toLocaleDateString("es-BO");
+ const materias={matematicas:"Matemáticas",ingles:"Inglés",lenguaje:"Lenguaje"};
+ const certs=ex.certificados.filter(c=>c.alumno_id===id),intentos=ex.intentos.filter(i=>i.alumno_id===id);
+ if(!certs.length)caja.append(p(intentos.length?"Todavía no tiene certificados.":"Todavía no ha rendido exámenes.","soft"));
+ certs.forEach(c=>caja.append(el("div",{className:"cert"},el("b",{textContent:"🏅 "+c.titulo}),p(`${c.apodo} · ${c.nota} de ${c.total} · ${fecha(c.emitido)}`),p("Código: "+c.codigo))));
+ // El servidor acepta la entrega hasta un minuto después de la hora límite.
+ const como=i=>i.entregado?`${i.nota} de ${i.total} · ${i.aprobado?"✅ aprobado":"no aprobado"}`:Date.now()>Date.parse(i.vence)+60000?"sin entregar":"⏱️ en curso";
+ if(intentos.length)caja.append(el("details",{},el("summary",{textContent:`Ver todos los exámenes (${intentos.length})`}),
+  el("ul",{},...intentos.map(i=>el("li",{className:"soft",textContent:`${fecha(i.inicio)} · ${materias[i.curso]||i.curso}, ${NIVELES[i.nivel]||i.nivel}: ${como(i)}`})))));
+ return caja;
+}
+// Devuelve null si algo falla, para que el resto de la página siga funcionando.
+async function leerExamenes(ids){
+ try{
+  const [i,c]=await Promise.all([
+   sb.from("intentos").select("alumno_id,curso,nivel,inicio,vence,entregado,nota,total,aprobado").in("alumno_id",ids).order("inicio",{ascending:false}),
+   sb.from("certificados").select("alumno_id,codigo,titulo,apodo,nota,total,emitido").in("alumno_id",ids).order("emitido",{ascending:false})]);
+  return i.error||c.error?null:{intentos:i.data,certificados:c.data};
+ }catch(e){return null}
+}
+
+function zonaPadres(yo,cuentas,apodos,avances,ex){
  const hijos=cuentas.filter(c=>c.padre_id===yo);
  const niv=Object.entries(NIVELES);
  const caja=el("section",{},el("h2",{textContent:"👨‍👩‍👧 Mis hijos"}));
@@ -116,7 +144,7 @@ function zonaPadres(yo,cuentas,apodos,avances){
   const [ln,niveles]=opciones("Curso",niv,h.nivel||"6p");
   const [lc,clave]=campo("Contraseña nueva",{type:"password",autocomplete:"new-password"});
   caja.append(el("div",{className:"card"},el("h3",{textContent:apodos.get(h.id)||"Alumno"}),p((h.usuario?`Usuario: ${h.usuario} · `:"Entra con su correo · ")+(NIVELES[h.nivel]||"curso sin elegir"),"soft"),
-   resumen(avances.filter(a=>a.user_id===h.id)),
+   resumen(avances.filter(a=>a.user_id===h.id)),examenes(h.id,ex),
    el("details",{},el("summary",{textContent:"Cambiar curso o contraseña"}),ln,niveles,...enviar("Guardar curso",()=>({accion:"cambiar_nivel",id:h.id,nivel:niveles.value})),lc,clave,...enviar("Cambiar contraseña",()=>({accion:"cambiar_clave",id:h.id,clave:clave.value})))));
  });
  const [l1,usuario]=campo("Usuario (sin espacios ni tildes)",{type:"text",maxLength:20,autocapitalize:"none",spellcheck:false,autocomplete:"off"});
@@ -174,7 +202,7 @@ async function inicio(aviso){
   const partes=[el("div",{className:"top"},el("div",{},el("b",{textContent:"👤 "+(apodos.get(user.id)||nick)}),el("div",{className:"soft",textContent:tipo})),btn("🚪 Salir",salir,"sec")),
    el("h1",{textContent:"📚 Mis cursos"}),...(aviso?[p(aviso)]:[]),cursos()];
   if(!mia)partes.push(el("div",{className:"card"},p("Tu cuenta todavía no tiene tipo. El administrador debe decir si eres padre o alumno.")));
-  if(mia&&mia.rol==="padre")partes.push(zonaPadres(user.id,c.data,apodos,a.data));
+  if(mia&&mia.rol==="padre")partes.push(zonaPadres(user.id,c.data,apodos,a.data,await leerExamenes(ids)));
   if(mia&&mia.es_admin)partes.push(zonaAdmin(user.id,c.data,apodos));
   if(!mia||mia.rol!=="padre")partes.push(el("h2",{textContent:"Mi avance"}),el("div",{className:"card"},resumen(a.data.filter(x=>x.user_id===user.id))));
   app.replaceChildren(...partes);
