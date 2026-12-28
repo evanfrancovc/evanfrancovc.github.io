@@ -23,15 +23,16 @@ Una misma cuenta puede ser de administrador y de padre a la vez.
 | `cuentas` | Tipo, padre, usuario, curso escolar y nombre para el certificado | Cada uno la suya, el padre las de sus hijos, el administrador todas | Solo el servidor |
 | `intentos` | Exámenes empezados y entregados, con nota | El alumno, su padre y el administrador | Solo el servidor |
 | `certificados` | Código, título, nombre (en la columna `apodo`) y nota | El alumno, su padre y el administrador | Solo el servidor |
+| `banco_examen` | Preguntas de los exámenes, menos Matemáticas | Los adultos, por la función `examen` | Se carga desde Supabase |
 | `claves_examen` | Preguntas y respuestas correctas | Nadie desde el navegador | Solo el servidor |
 
-**El examen:** la función `examen` del servidor inventa 20 preguntas, da 30 minutos, corrige y crea el certificado desde 14 aciertos. Permite 5 intentos en 24 horas. Hoy solo existe para Matemáticas de 6.º de primaria.
+**Los exámenes:** están en `examen.html` y los corrige la función `examen` del servidor. En Matemáticas inventa 20 preguntas, da 30 minutos, se aprueba con 14 y permite 5 intentos en 24 horas. En los demás elige 15 preguntas de la tabla `banco_examen`, da 25 minutos, se aprueba con 11 y permite 3 intentos en 24 horas. Al fallar dice qué lección repasar, no la respuesta, para que el banco no se aprenda de memoria. Matemáticas, Lenguaje, Naturales y Sociales (desde 6.º) tienen un examen por curso escolar; Física, Química y los tres niveles de Inglés son para todos.
 
 **El nombre del certificado:** lo escribe solo el papá o la mamá del alumno, en su zona. Ni el alumno ni otro administrador pueden cambiarlo. Si todavía falta, el alumno puede rendir igual: el certificado queda con el nombre pendiente y se completa solo cuando el papá lo escribe. Si el papá lo corrige, cambia en todos los certificados de ese hijo.
 
 **El límite diario:** lo cuenta la función `empezar_examen` de la base de datos, en un solo paso. Si hay un examen abierto, devuelve el mismo.
 
-**Lo que falta:** imprimir los certificados (fase C2) y tener más exámenes (fase C3).
+**El certificado:** `certificado.html` lo muestra y lo imprime en una hoja, con el mismo código que ve el papá. Sin el nombre que escribe el papá, no se imprime.
 
 ---
 

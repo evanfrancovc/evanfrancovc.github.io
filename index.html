@@ -61,7 +61,8 @@ function cursos(){
   c("/curso_de_naturales/","🌱 Ciencias Naturales","Lecciones, dibujos, juegos, experimentos y hojas."),
   c("/curso_de_caligrafia/","✍️ Caligrafía","Hojas para imprimir y practicar tu letra."),
   c("/curso_de_lenguaje/","📖 Lenguaje","Tildes, ortografía, gramática, lecturas y hojas."),
-  c("/curso_de_sociales/","🌎 Ciencias Sociales","Mapa de Bolivia, historia y hojas. Desde 6.º de primaria.")),aprende());
+  c("/curso_de_sociales/","🌎 Ciencias Sociales","Mapa de Bolivia, historia y hojas. Desde 6.º de primaria."),
+  c("/examen.html","🎓 Exámenes","Exámenes con certificado. Necesitas tu cuenta.")),aprende());
 }
 // Llama a la función del servidor y devuelve el mensaje de error, o "" si salió bien.
 async function pedir(body){
@@ -133,10 +134,10 @@ function examenes(id,ex){
  const caja=el("div",{},el("h4",{textContent:"🎓 Exámenes y certificados"}));
  if(!ex){caja.append(p("No se pudieron cargar. Recarga la página para intentarlo otra vez.","soft"));return caja}
  const fecha=f=>new Date(f).toLocaleDateString("es-BO");
- const materias={matematicas:"Matemáticas",ingles:"Inglés",lenguaje:"Lenguaje"};
+ const materias={matematicas:"Matemáticas",ingles:"Inglés",lenguaje:"Lenguaje",sociales:"Sociales",naturales:"Naturales",fisica:"Física",quimica:"Química"};
  const certs=ex.certificados.filter(c=>c.alumno_id===id),intentos=ex.intentos.filter(i=>i.alumno_id===id);
  if(!certs.length)caja.append(p(intentos.length?"Todavía no tiene certificados.":"Todavía no ha rendido exámenes.","soft"));
- certs.forEach(c=>caja.append(el("div",{className:"cert"},el("b",{textContent:"🏅 "+c.titulo}),p(`${c.apodo||"Nombre pendiente"} · ${c.nota} de ${c.total} · ${fecha(c.emitido)}`),p("Código: "+c.codigo))));
+ certs.forEach(c=>caja.append(el("div",{className:"cert"},el("b",{textContent:"🏅 "+c.titulo}),p(`${c.apodo||"Nombre pendiente"} · ${c.nota} de ${c.total} · ${fecha(c.emitido)}`),p("Código: "+c.codigo),el("a",{href:"certificado.html?codigo="+encodeURIComponent(c.codigo),textContent:"🖨️ Ver e imprimir"}))));
  // El servidor acepta la entrega hasta un minuto después de la hora límite.
  const como=i=>i.entregado?`${i.nota} de ${i.total} · ${i.aprobado?"✅ aprobado":"no aprobado"}`:Date.now()>Date.parse(i.vence)+60000?"sin entregar":"⏱️ en curso";
  if(intentos.length)caja.append(el("details",{},el("summary",{textContent:`Ver todos los exámenes (${intentos.length})`}),

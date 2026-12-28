@@ -20,9 +20,9 @@ Actualizada el 28 de diciembre de 2026. "👨" significa que lo hace o lo decide
 | B3 | Inglés por alumno | 🟡 Falta probar dos dispositivos a la vez |
 | B4 | Matemáticas por alumno | 🟡 Cada alumno ve solo su curso. Falta probarlo de verdad |
 | B5 | Zona de padres | 🟡 Falta confirmarla en el celular |
-| C1 | Examen corregido por el servidor | 🟡 Matemáticas 6.º. Falta que un adulto revise un ejemplo y que un alumno lo rinda |
-| C2 | Certificado para imprimir y zona de padres | 🟡 La zona de padres muestra exámenes y certificados, y ahí el papá escribe el nombre de cada hijo (probado con un servidor simulado). Falta imprimir el certificado |
-| C3 | Más niveles (primero 1.º de secundaria) y cursos | ⬜ |
+| C1 | Examen corregido por el servidor | 🟡 Funciona para todos los cursos con contenido. Falta que un adulto revise las preguntas y que un alumno rinda uno |
+| C2 | Certificado para imprimir y zona de padres | 🟡 Hecho y probado con una familia inventada (`certificado.html`). Falta imprimir uno de verdad y comparar el código |
+| C3 | Más niveles (primero 1.º de secundaria) y cursos | 🟡 20 exámenes en `examen.html`. Falta que un adulto revise las 737 preguntas nuevas |
 | D1–D5 | Más contenido | ⬜ |
 | D8 | Ciencias Naturales v1 | 🟡 Hecho y probado con un servidor simulado. Falta que un adulto revise las lecciones y preguntas, y probarlo de verdad |
 | D6 | Lenguaje v1 | 🟡 Hecho y probado con un servidor simulado. Falta que un adulto revise las palabras, preguntas y lecturas |
