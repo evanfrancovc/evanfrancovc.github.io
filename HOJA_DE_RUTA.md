@@ -84,7 +84,7 @@ Cada fase puede dejar **un** material corto en `aprende/`, en la página princip
 ## 4. Lo pendiente de seguridad
 
 - ✅ Permisos que sobraban en `profiles`, `progress` y `rls_auto_enable`: quitados el 28 de diciembre de 2026.
-- 👨 Copias del esquema `respaldo`: el papá decidió dejar solo la más reciente (`progress_antes_ciencias`). El estado está en el issue 21 de este repositorio.
+- Copias del esquema `respaldo`: ✅ el papá decidió dejar solo la más reciente (`progress_antes_ciencias`) y las demás ya se borraron (issue 21).
 - 👨 Correo privado en GitHub, verificación en dos pasos en GitHub y Supabase, y confirmación de correo en Supabase.
 - 👨 Aprobar el borrador de la página de privacidad antes de invitar a otras familias (issue 20).
 - 👨 Recuperar la contraseña por correo necesita SMTP y probablemente un dominio, que cuesta dinero.
