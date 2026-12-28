@@ -141,6 +141,7 @@ Los temas salen del plan oficial (RM 1040/2022), leído en Docentes App: [secund
 🟡 Publicada y ampliada a 16 lecciones, probada con un servidor simulado. Falta que un adulto la lea y que un alumno haga una ronda con su cuenta.
 
 - **Un solo nivel, abierto a todos:** temas para 1.º de secundaria, y algunos de cursos más altos en versión sencilla, explicados desde cero para que también los siga un alumno de primaria.
+- **Primero aprender, después practicar:** cada lección lleva explicación desde cero, fórmulas explicadas, un ejemplo resuelto por cada tipo de problema, errores comunes y enlaces gratuitos para saber más.
 - **5 grupos:** medir; movimiento y fuerzas; energía y calor; sonido y luz; electricidad e imanes.
 - **De dónde salen:** la base es Bolivia. Movimiento, fuerzas, presión y circuitos vienen de España, y las leyes de Newton, de España y Argentina. Cada lección lo dice, y el `README.md` del curso tiene los enlaces.
 - 👨 **Qué leer primero:** la seguridad en las dos lecciones de electricidad y los experimentos de "Prueba en casa". La lista completa está en el `README.md` del curso.
