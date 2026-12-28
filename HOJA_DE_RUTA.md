@@ -130,11 +130,12 @@ El 6.º de primaria no la muestra como tema en su índice, así que los niveles 
 
 ### 🔭 Física: `curso_de_fisica`
 
-🟡 Primera versión hecha y probada con un servidor simulado. Falta que un adulto revise las lecciones y preguntas, y que un alumno haga una ronda con su cuenta.
+🟡 Publicada y ampliada a 16 lecciones, probada con un servidor simulado. Falta que un adulto la lea y que un alumno haga una ronda con su cuenta.
 
-- **Un solo nivel, abierto a todos:** temas de 1.º de secundaria explicados desde cero, para que también los siga un alumno de primaria.
-- **8 lecciones:** medir, unidades, cifras significativas, movimiento, fuerzas, energía, calor, y electricidad e imanes.
-- **De dónde salen:** el texto oficial de 1.º de secundaria de 2024 trae una parte de física y las cifras significativas. Movimiento y fuerzas son propuesta nuestra. El detalle, con enlaces, está en el `README.md` del curso.
+- **Un solo nivel, abierto a todos:** temas para 1.º de secundaria, y algunos de cursos más altos en versión sencilla, explicados desde cero para que también los siga un alumno de primaria.
+- **5 grupos:** medir; movimiento y fuerzas; energía y calor; sonido y luz; electricidad e imanes.
+- **De dónde salen:** la base es Bolivia. Movimiento, fuerzas, presión y circuitos vienen de España, y las leyes de Newton, de España y Argentina. Cada lección lo dice, y el `README.md` del curso tiene los enlaces.
+- 👨 **Qué leer primero:** la seguridad en las dos lecciones de electricidad y los experimentos de "Prueba en casa". La lista completa está en el `README.md` del curso.
 
 ### 🧪 Química: `curso_de_quimica`
 
