@@ -72,6 +72,11 @@ grant all on public.intentos, public.claves_examen, public.certificados to servi
 create policy "ver intentos propios, de hijos o admin" on public.intentos for select to authenticated using (alumno_id = (select auth.uid()) or privado.es_hijo(alumno_id) or (select privado.es_admin()));
 create policy "ver certificados propios, de hijos o admin" on public.certificados for select to authenticated using (alumno_id = (select auth.uid()) or privado.es_hijo(alumno_id) or (select privado.es_admin()));
 
+-- 3b. Cursos agregados el 28 de diciembre de 2026: la regla de progress quedó así.
+alter table public.progress drop constraint progress_course_check;
+alter table public.progress add constraint progress_course_check check (course in ('ingles','matematicas','lenguaje','caligrafia','sociales','naturales','fisica','quimica'));
+-- Antes se guardó la copia respaldo.progress_antes_ciencias, cerrada para anon y authenticated.
+
 -- 4. Lo que existe y no se crea arriba
 -- * Función public.rls_auto_enable() y aviso automático (event trigger) "ensure_rls":
 --   encienden RLS en cada tabla nueva de public. Pendiente: quitarle el permiso público.
