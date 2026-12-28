@@ -21,13 +21,14 @@ button.sec{background:#fff;color:#5b45e0}
 button:disabled{opacity:.5}
 .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .top button{width:auto;margin:0}
-summary{cursor:pointer;font-weight:700;padding:6px 0}
-h3{margin:0 0 4px}
+summary{cursor:pointer;font-weight:700;padding:10px 0}
+details p,details ul{margin:4px 0 8px}
+h3,.card h2{margin:0 0 4px;font-size:1.17em}
 h4{margin:14px 0 4px}
 .cert{background:#eafaf0;border:2px solid #2e9e5b;border-radius:10px;padding:10px 12px;margin-top:8px}
 .cert p{margin:2px 0;overflow-wrap:anywhere}
 .aprende{margin-top:12px}
-.aprende li{margin:10px 0}
+.aprende a{display:inline-block;padding:10px 0}
 </style>
 </head>
 <body>
@@ -94,55 +95,36 @@ function entrada(mensaje){
  }
  [quien,clave].forEach(i=>i.addEventListener("keydown",e=>{if(e.key==="Enter")ir()}));
  app.replaceChildren(el("h1",{textContent:"📚 Mis cursos"}),
-  el("div",{className:"card"},el("h3",{textContent:"Entrar"}),l1,quien,l2,clave,b,s,
+  el("div",{className:"card"},el("h2",{textContent:"Entrar"}),l1,quien,l2,clave,b,s,
    p("Las cuentas las crea el administrador.","soft")),
   p("También puedes estudiar sin cuenta: toca un curso.","soft"),cursos());
 }
 
+// Nombre de cada tema en los cursos que guardan rondas.
+const RONDAS={
+ matematicas:["🔢 Matemáticas",{enteros:"Enteros",operaciones:"4 operaciones",fracciones:"Fracciones",proporciones:"Regla de tres y %",mezclado:"Mezclado"}],
+ fisica:["🔭 Física",{medir:"Medir",unidades:"Unidades",cifras:"Cifras significativas",movimiento:"Movimiento",fuerzas:"Fuerzas",energia:"Energía",calor:"Calor",electricidad:"Electricidad e imanes",mezclado:"Mezclado",repaso:"Repaso"}],
+ quimica:["🧪 Química",{quimica:"Qué es la química",materia:"Materia",particulas:"Átomos y moléculas",estados:"Estados",mezclas:"Mezclas",cambios:"Cambios y energía",formulas:"Símbolos y fórmulas",tabla:"Tabla periódica",bolivia:"Tu cuerpo y Bolivia",simbolos:"Símbolos",mezclado:"Mezclado",repaso:"Repaso"}],
+ naturales:["🌱 Naturales",{mezclado:"Mezclado",repaso:"Repaso",ordenar:"Ordenar pasos",dpisos:"Dibujo: pisos ecológicos",datmosfera:"Dibujo: atmósfera",dcelula:"Dibujo: célula",dluna:"Dibujo: fases de la Luna",pisos:"Pisos ecológicos",agua:"Ciclo del agua",respirar:"Respiración y circulación",digestion:"Digestión",fotosintesis:"Fotosíntesis",solluna:"Sol, Tierra y Luna",pubertad:"Pubertad y hormonas",niveles:"Célula y cuerpo",microbios:"Microorganismos",desastres:"Riesgos y desastres",cadena:"Cadena trófica",atmosfera:"Atmósfera y planetas",universo:"Universo",vida:"Seres vivos",clasificar:"Clasificación",celula:"Célula",suelo:"Tierra y suelo",relaciones:"Relaciones entre especies",nutricion:"Nutrición",problemas:"Problemas de nutrición",sentidos:"Sentidos",eclipses:"Eclipses y mareas",energia:"Energía en la vida",biomas:"Biomas de Bolivia",adolescencia:"Adolescencia y bienestar",reproduccion:"Reproducción humana"}],
+ lenguaje:["📖 Lenguaje",{tildes:"Tildes",letras:"Letras difíciles",frases:"Signos y frases",gramatica:"Gramática",textos:"Tipos de texto",mezclado:"Mezclado",lectura1:"Lectura 1",lectura2:"Lectura 2",repaso:"Repaso"}],
+ sociales:["🌎 Sociales",{mapa:"Mapa",departamentos:"Departamentos",mezclado:"Mezclado",repaso:"Repaso",abyayala:"Abya Yala",territorio:"Territorio",revolucion52:"Revolución de 1952",democracia:"Democracia y derechos",geografia:"Geografía",organizacion:"Organización del territorio",culturas:"Primeras culturas",tiwanaku:"Tiwanaku y aymaras",tawantinsuyu:"Incas, amazónicos y guaraníes",potosi:"Colonia y Potosí",charcas:"Charcas y misiones",rebeliones:"Rebeliones"}]};
+const cuantas=(n,una,varias)=>`${n} ${n===1?una:varias}`;
+// Primero los cursos con actividad, del más reciente al más antiguo. El detalle se abre al tocar.
 function resumen(filas){
- const caja=el("div",{});
- const fecha=f=>new Date(f).toLocaleDateString("es-BO");
- const en=filas.find(f=>f.course==="ingles"),ma=filas.find(f=>f.course==="matematicas");
+ const caja=el("div",{}),fecha=f=>new Date(f).toLocaleDateString("es-BO"),niv=Object.values(NIVELES),sin=[];
+ const curso=(titulo,f,corto,...dentro)=>({cuando:f.updated_at,nodo:el("details",{},el("summary",{textContent:`${titulo}: ${corto} · ${fecha(f.updated_at)}`}),...dentro)});
+ const activos=[],en=filas.find(f=>f.course==="ingles");
  if(en){const d=en.data||{},n=o=>Object.keys(o||{}).length;
-  caja.append(p(`🇬🇧 Inglés (${fecha(en.updated_at)}): ⭐ ${d.xp||0} puntos · ${n(d.learned)} palabras · niveles aprobados ${n(d.passed)}/3 · bloques Top 400 ${d.tpass||0}/8 · gramática ${Object.values(d.gram||{}).filter(g=>g.passed).length}/3 · prueba final ${d.final&&d.final.passed?"✅":"pendiente"}`));
- }else caja.append(p("🇬🇧 Inglés: todavía sin avance.","soft"));
- const rondas=(ma&&ma.data&&ma.data.rondas)||[];
- if(rondas.length){
-  caja.append(p(`🔢 Matemáticas (${fecha(ma.updated_at)}): ${rondas.length} rondas. Últimas:`));
-  const temas={enteros:"Enteros",operaciones:"4 operaciones",fracciones:"Fracciones",proporciones:"Regla de tres y %",mezclado:"Mezclado"},niv=Object.values(NIVELES);
-  caja.append(el("ul",{},...rondas.slice(-5).reverse().map(r=>el("li",{className:"soft",textContent:`${fecha(r.f)} · ${niv[r.nivel]||""} · ${temas[r.tema]||r.tema}: ${r.bien}/${r.total}`}))));
- }else caja.append(p("🔢 Matemáticas: todavía sin rondas.","soft"));
- const fi=filas.find(f=>f.course==="fisica"),fisicas=(fi&&fi.data&&fi.data.rondas)||[];
- if(fisicas.length){
-  caja.append(p(`🔭 Física (${fecha(fi.updated_at)}): ${Object.keys(fi.data.leidas||{}).length}/8 lecciones leídas · ${fisicas.length} rondas. Últimas:`));
-  const temas={medir:"Medir",unidades:"Unidades",cifras:"Cifras significativas",movimiento:"Movimiento",fuerzas:"Fuerzas",energia:"Energía",calor:"Calor",electricidad:"Electricidad e imanes",mezclado:"Mezclado",repaso:"Repaso"};
-  caja.append(el("ul",{},...fisicas.slice(-5).reverse().map(r=>el("li",{className:"soft",textContent:`${fecha(r.f)} · ${temas[r.tema]||r.tema}: ${r.bien}/${r.total}`}))));
- }else caja.append(p("🔭 Física: todavía sin rondas.","soft"));
- const qu=filas.find(f=>f.course==="quimica"),quimicas=(qu&&qu.data&&qu.data.rondas)||[];
- if(quimicas.length){
-  caja.append(p(`🧪 Química (${fecha(qu.updated_at)}): ${quimicas.length} rondas. Últimas:`));
-  const temas={quimica:"Qué es la química",materia:"Materia",particulas:"Átomos y moléculas",estados:"Estados",mezclas:"Mezclas",cambios:"Cambios y energía",formulas:"Símbolos y fórmulas",tabla:"Tabla periódica",bolivia:"Tu cuerpo y Bolivia",simbolos:"Símbolos",mezclado:"Mezclado",repaso:"Repaso"};
-  caja.append(el("ul",{},...quimicas.slice(-5).reverse().map(r=>el("li",{className:"soft",textContent:`${fecha(r.f)} · ${temas[r.tema]||r.tema}: ${r.bien}/${r.total}`}))));
- }else caja.append(p("🧪 Química: todavía sin rondas.","soft"));
- const na=filas.find(f=>f.course==="naturales"),naturales=(na&&na.data&&na.data.rondas)||[];
- if(naturales.length){
-  caja.append(p(`🌱 Naturales (${fecha(na.updated_at)}): ${naturales.length} rondas. Últimas:`));
-  const temas={mezclado:"Mezclado",repaso:"Repaso",ordenar:"Ordenar pasos",dpisos:"Dibujo: pisos ecológicos",datmosfera:"Dibujo: atmósfera",dcelula:"Dibujo: célula",dluna:"Dibujo: fases de la Luna",pisos:"Pisos ecológicos",agua:"Ciclo del agua",respirar:"Respiración y circulación",digestion:"Digestión",fotosintesis:"Fotosíntesis",solluna:"Sol, Tierra y Luna",pubertad:"Pubertad y hormonas",niveles:"Célula y cuerpo",microbios:"Microorganismos",desastres:"Riesgos y desastres",cadena:"Cadena trófica",atmosfera:"Atmósfera y planetas",universo:"Universo",vida:"Seres vivos",clasificar:"Clasificación",celula:"Célula",suelo:"Tierra y suelo",relaciones:"Relaciones entre especies",nutricion:"Nutrición",problemas:"Problemas de nutrición",sentidos:"Sentidos",eclipses:"Eclipses y mareas",energia:"Energía en la vida",biomas:"Biomas de Bolivia",adolescencia:"Adolescencia y bienestar",reproduccion:"Reproducción humana"},niv=Object.values(NIVELES);
-  caja.append(el("ul",{},...naturales.slice(-5).reverse().map(r=>el("li",{className:"soft",textContent:`${fecha(r.f)} · ${niv[r.nivel]||""} · ${temas[r.tema]||r.tema}: ${r.bien}/${r.total}`}))));
- }else caja.append(p("🌱 Naturales: todavía sin rondas.","soft"));
- const le=filas.find(f=>f.course==="lenguaje"),leidas=(le&&le.data&&le.data.rondas)||[];
- if(leidas.length){
-  caja.append(p(`📖 Lenguaje (${fecha(le.updated_at)}): ${leidas.length} rondas. Últimas:`));
-  const temas={tildes:"Tildes",letras:"Letras difíciles",frases:"Signos y frases",gramatica:"Gramática",textos:"Tipos de texto",mezclado:"Mezclado",lectura1:"Lectura 1",lectura2:"Lectura 2",repaso:"Repaso"},niv=Object.values(NIVELES);
-  caja.append(el("ul",{},...leidas.slice(-5).reverse().map(r=>el("li",{className:"soft",textContent:`${fecha(r.f)} · ${niv[r.nivel]||""} · ${temas[r.tema]||r.tema}: ${r.bien}/${r.total}`}))));
- }else caja.append(p("📖 Lenguaje: todavía sin rondas.","soft"));
- const so=filas.find(f=>f.course==="sociales"),hechas=(so&&so.data&&so.data.rondas)||[];
- if(hechas.length){
-  caja.append(p(`🌎 Sociales (${fecha(so.updated_at)}): ${hechas.length} rondas. Últimas:`));
-  const temas={mapa:"Mapa",departamentos:"Departamentos",mezclado:"Mezclado",repaso:"Repaso",abyayala:"Abya Yala",territorio:"Territorio",revolucion52:"Revolución de 1952",democracia:"Democracia y derechos",geografia:"Geografía",organizacion:"Organización del territorio",culturas:"Primeras culturas",tiwanaku:"Tiwanaku y aymaras",tawantinsuyu:"Incas, amazónicos y guaraníes",potosi:"Colonia y Potosí",charcas:"Charcas y misiones",rebeliones:"Rebeliones"},niv=Object.values(NIVELES);
-  caja.append(el("ul",{},...hechas.slice(-5).reverse().map(r=>el("li",{className:"soft",textContent:`${fecha(r.f)} · ${niv[r.nivel]||""} · ${temas[r.tema]||r.tema}: ${r.bien}/${r.total}`}))));
- }else caja.append(p("🌎 Sociales: todavía sin rondas.","soft"));
- caja.append(p("Estos resultados los anota el juego: sirven para acompañar, no son certificados.","soft"));
+  activos.push(curso("🇬🇧 Inglés",en,`⭐ ${cuantas(d.xp||0,"punto","puntos")}`,p(`${cuantas(n(d.learned),"palabra","palabras")} · niveles aprobados ${n(d.passed)}/3 · bloques Top 400 ${d.tpass||0}/8 · gramática ${Object.values(d.gram||{}).filter(g=>g.passed).length}/3 · prueba final ${d.final&&d.final.passed?"✅":"pendiente"}`,"soft")));
+ }else sin.push("🇬🇧 Inglés");
+ Object.entries(RONDAS).forEach(([id,[titulo,temas]])=>{
+  const f=filas.find(x=>x.course===id),d=f&&f.data||{},rondas=d.rondas||[],leidas=Object.keys(d.leidas||{}).length;
+  if(!rondas.length&&!leidas){sin.push(titulo);return}
+  activos.push(curso(titulo,f,[leidas?`${leidas}/8 lecciones leídas`:"",rondas.length?cuantas(rondas.length,"ronda","rondas"):""].filter(Boolean).join(" · "),
+   el("ul",{},...rondas.slice(-5).reverse().map(r=>el("li",{className:"soft",textContent:`${fecha(r.f)} · ${niv[r.nivel]?niv[r.nivel]+" · ":""}${temas[r.tema]||r.tema}: ${r.bien}/${r.total}`})))));
+ });
+ activos.sort((x,y)=>y.cuando.localeCompare(x.cuando)).forEach(x=>caja.append(x.nodo));
+ if(sin.length)caja.append(p("Sin actividad todavía: "+sin.join(", ")+".","soft"));
  return caja;
 }
 
@@ -154,7 +136,7 @@ function examenes(id,ex){
  const materias={matematicas:"Matemáticas",ingles:"Inglés",lenguaje:"Lenguaje"};
  const certs=ex.certificados.filter(c=>c.alumno_id===id),intentos=ex.intentos.filter(i=>i.alumno_id===id);
  if(!certs.length)caja.append(p(intentos.length?"Todavía no tiene certificados.":"Todavía no ha rendido exámenes.","soft"));
- certs.forEach(c=>caja.append(el("div",{className:"cert"},el("b",{textContent:"🏅 "+c.titulo}),p(`${c.apodo} · ${c.nota} de ${c.total} · ${fecha(c.emitido)}`),p("Código: "+c.codigo))));
+ certs.forEach(c=>caja.append(el("div",{className:"cert"},el("b",{textContent:"🏅 "+c.titulo}),p(`${c.apodo||"Nombre pendiente"} · ${c.nota} de ${c.total} · ${fecha(c.emitido)}`),p("Código: "+c.codigo))));
  // El servidor acepta la entrega hasta un minuto después de la hora límite.
  const como=i=>i.entregado?`${i.nota} de ${i.total} · ${i.aprobado?"✅ aprobado":"no aprobado"}`:Date.now()>Date.parse(i.vence)+60000?"sin entregar":"⏱️ en curso";
  if(intentos.length)caja.append(el("details",{},el("summary",{textContent:`Ver todos los exámenes (${intentos.length})`}),
@@ -174,13 +156,18 @@ async function leerExamenes(ids){
 function zonaPadres(yo,cuentas,apodos,avances,ex){
  const hijos=cuentas.filter(c=>c.padre_id===yo);
  const niv=Object.entries(NIVELES);
- const caja=el("section",{},el("h2",{textContent:"👨‍👩‍👧 Mis hijos"}));
+ const caja=el("section",{},el("h2",{textContent:"👨‍👩‍👧 Mis hijos"}),p("Los resultados los anota el juego: sirven para acompañar, no son certificados.","soft"));
  if(!hijos.length)caja.append(p("Todavía no hay alumnos. Créalos abajo.","soft"));
  hijos.forEach(h=>{
   const [ln,niveles]=opciones("Curso",niv,h.nivel||"6p");
+  const [lm,nombre]=campo("Nombre para el certificado",{type:"text",maxLength:60,autocomplete:"off",value:h.nombre_certificado||""});
+  const pendiente=ex&&ex.certificados.some(c=>c.alumno_id===h.id&&!c.apodo);
   const [lc,clave]=campo("Contraseña nueva",{type:"password",autocomplete:"new-password"});
   caja.append(el("div",{className:"card"},el("h3",{textContent:apodos.get(h.id)||"Alumno"}),p((h.usuario?`Usuario: ${h.usuario} · `:"Entra con su correo · ")+(NIVELES[h.nivel]||"curso sin elegir"),"soft"),
    resumen(avances.filter(a=>a.user_id===h.id)),examenes(h.id,ex),
+   el("details",{open:!!pendiente},el("summary",{textContent:"🏅 Nombre para el certificado: "+(h.nombre_certificado||"sin escribir")}),
+    p((pendiente?"Hay un certificado esperando este nombre. ":"")+"Solo tú puedes escribirlo o cambiarlo. Lo ven tu hijo, tú y el administrador. Si lo corriges, cambia también en sus certificados.","soft"),
+    lm,nombre,...enviar("Guardar nombre",()=>({accion:"cambiar_nombre",id:h.id,nombre:nombre.value}))),
    el("details",{},el("summary",{textContent:"Cambiar curso o contraseña"}),ln,niveles,...enviar("Guardar curso",()=>({accion:"cambiar_nivel",id:h.id,nivel:niveles.value})),lc,clave,...enviar("Cambiar contraseña",()=>({accion:"cambiar_clave",id:h.id,clave:clave.value})))));
  });
  const [l1,usuario]=campo("Usuario (sin espacios ni tildes)",{type:"text",maxLength:20,autocapitalize:"none",spellcheck:false,autocomplete:"off"});
@@ -221,11 +208,13 @@ async function salir(){
  entrada();
 }
 async function inicio(aviso){
- let user=null;
- try{const {data}=await sb.auth.getSession();user=data&&data.session&&data.session.user}catch(e){}
- if(!user){entrada();return}
- const nick=(user.user_metadata&&user.user_metadata.nickname)||"Mi cuenta";
+ let user=null,sinRed=false;
+ try{const {data,error}=await sb.auth.getSession();user=data&&data.session&&data.session.user;sinRed=!user&&!!error&&!!localStorage.getItem("sb-oizeqtqtycwjdfsuqzom-auth-token")}catch(e){}
+ if(!user&&!sinRed){entrada();return}
  try{
+  // Hay una cuenta abierta, pero sin internet no se puede renovar: se ofrece reintentar o salir.
+  if(sinRed)throw 0;
+  const nick=(user.user_metadata&&user.user_metadata.nickname)||"Mi cuenta";
   const c=await sb.from("cuentas").select("*");if(c.error)throw c.error;
   const mia=c.data.find(x=>x.id===user.id);
   const pr=await sb.from("profiles").select("id,nickname");if(pr.error)throw pr.error;

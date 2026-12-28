@@ -1,5 +1,5 @@
 // Examen de Matematicas: el servidor inventa las preguntas, corrige y crea el certificado.
-import { createClient } from "npm:@supabase/supabase-js@2";
+import { createClient } from "npm:@supabase/supabase-js@2.120.1";
 import { F, igual, leer, mostrar, TEMAS } from "./ejercicios.js";
 
 const CORS = {
@@ -39,7 +39,7 @@ Deno.serve(async (req: Request) => {
     const { data: auth, error: authError } = await db.auth.getUser(token);
     const user = auth?.user;
     if (authError || !user) return json({ error: "Primero entra con tu cuenta" }, 401);
-    const { data: cuenta, error: e0 } = await db.from("cuentas").select("rol,nivel,es_admin").eq("id", user.id).maybeSingle();
+    const { data: cuenta, error: e0 } = await db.from("cuentas").select("rol,nivel,es_admin,nombre_certificado").eq("id", user.id).maybeSingle();
     if (e0) throw e0;
     const body = await req.json().catch(() => ({}));
 
@@ -52,30 +52,17 @@ Deno.serve(async (req: Request) => {
     if (cuenta.nivel !== EXAMEN.nivel) return json({ error: "Este examen es para 6.º de primaria" }, 403);
 
     if (body.accion === "empezar") {
-      // Si hay un examen abierto, se vuelve a ese: recargar la página no cambia las preguntas.
-      const { data: abiertos, error: e1 } = await db.from("intentos").select("id,vence").eq("alumno_id", user.id)
-        .is("entregado", null).gt("vence", new Date().toISOString()).order("inicio", { ascending: false }).limit(1);
-      if (e1) throw e1;
-      if (abiertos?.length) {
-        const { data: clave, error: e2 } = await db.from("claves_examen").select("preguntas").eq("intento_id", abiertos[0].id).single();
-        if (e2) throw e2;
-        return json({ intento: abiertos[0].id, segundos: Math.max(0, Math.floor((Date.parse(abiertos[0].vence) - Date.now()) / 1000)),
-          minimo: EXAMEN.minimo, preguntas: clave.preguntas });
-      }
-      const ayer = new Date(Date.now() - 86400000).toISOString();
-      const { count, error: e3 } = await db.from("intentos").select("id", { count: "exact", head: true })
-        .eq("alumno_id", user.id).gt("inicio", ayer);
-      if (e3) throw e3;
-      if ((count || 0) >= EXAMEN.porDia) return json({ error: "Ya hiciste 5 intentos en 24 horas. Repasa y vuelve mañana." }, 429);
-      const lista = crear(), preguntas = lista.map((e) => e.t);
-      const { data: nuevo, error: e4 } = await db.from("intentos").insert({ alumno_id: user.id, curso: EXAMEN.curso,
-        nivel: EXAMEN.nivel, total: EXAMEN.preguntas, vence: new Date(Date.now() + EXAMEN.minutos * 60000).toISOString() })
-        .select("id").single();
-      if (e4) throw e4;
-      const { error: e5 } = await db.from("claves_examen").insert({ intento_id: nuevo.id, preguntas,
-        respuestas: lista.map((e) => ({ n: e.a.n, d: e.a.d, dec: e.dec })) });
-      if (e5) { await db.from("intentos").delete().eq("id", nuevo.id); throw e5; }
-      return json({ intento: nuevo.id, segundos: EXAMEN.minutos * 60, minimo: EXAMEN.minimo, preguntas });
+      // La base de datos lo hace en un solo paso: si hay un examen abierto, devuelve ese (recargar la página no
+      // cambia las preguntas); si no, cuenta los intentos de 24 horas y guarda uno nuevo.
+      const lista = crear();
+      const { data, error } = await db.rpc("empezar_examen", { p_alumno: user.id, p_curso: EXAMEN.curso, p_nivel: EXAMEN.nivel,
+        p_minutos: EXAMEN.minutos, p_por_dia: EXAMEN.porDia, p_preguntas: lista.map((e) => e.t),
+        p_respuestas: lista.map((e) => ({ n: e.a.n, d: e.a.d, dec: e.dec })) });
+      if (error) throw error;
+      const examen = data[0];
+      if (!examen) return json({ error: "Ya hiciste 5 intentos en 24 horas. Repasa y vuelve mañana." }, 429);
+      return json({ intento: examen.intento, segundos: Math.max(0, Math.floor((Date.parse(examen.vence) - Date.now()) / 1000)),
+        minimo: EXAMEN.minimo, preguntas: examen.preguntas });
     }
 
     if (body.accion === "entregar") {
@@ -104,9 +91,9 @@ Deno.serve(async (req: Request) => {
       if (!marcado?.length) return json({ error: "Ese examen ya se entregó" }, 409);
       let codigo = null;
       if (aprobado) {
-        const { data: perfil } = await db.from("profiles").select("nickname").eq("id", user.id).maybeSingle();
+        // El nombre lo escribe el papá. Si todavía falta, queda vacío y se completa cuando lo escribe (función "cuentas").
         const { data: cert, error: e4 } = await db.from("certificados").insert({ intento_id: intento.id, alumno_id: user.id,
-          curso: EXAMEN.curso, nivel: EXAMEN.nivel, titulo: EXAMEN.titulo, apodo: perfil?.nickname || "Alumno",
+          curso: EXAMEN.curso, nivel: EXAMEN.nivel, titulo: EXAMEN.titulo, apodo: cuenta.nombre_certificado,
           nota, total: EXAMEN.preguntas }).select("codigo").single();
         if (e4) { await db.from("intentos").update({ entregado: null, nota: null, aprobado: null }).eq("id", intento.id); throw e4; }
         codigo = cert.codigo;
