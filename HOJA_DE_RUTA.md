@@ -123,6 +123,12 @@ El 6.º de primaria no la muestra como tema en su índice, así que los niveles 
 
 **Las hojas:** el programa inventa los números y calcula las respuestas, que van en una página aparte. Muestra un "número de hoja" para volver a imprimir la misma.
 
+### 🧪 Química: `curso_de_quimica`
+
+Estado: 🟡 primera versión hecha y probada con un servidor simulado. Falta que un adulto revise las lecciones, preguntas y experimentos, y que un alumno haga una ronda con su cuenta.
+
+El nivel es de 1.º de secundaria, explicado desde cero, y los alumnos de primaria ven todo. Tiene 8 lecciones con práctica, tabla periódica, 6 experimentos sin fuego y hojas. El `README.md` del curso dice qué temas salieron de un plan de Bolivia y cuáles son una propuesta. No se pudo abrir el programa oficial del Ministerio.
+
 ### 📖 Lenguaje: `curso_de_lenguaje`
 
 - **Nivel 1:** tildes, uso de b/v, c/s/z y h, puntos y comas. Es una base que propongo yo.
