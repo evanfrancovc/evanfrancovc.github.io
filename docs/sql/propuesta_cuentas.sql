@@ -1,4 +1,5 @@
--- NO EJECUTAR: el diseño de cuentas cambió. Ver ../DISENO_CUENTAS.md
+-- ❌ DISEÑO DESCARTADO. NO EJECUTAR. Se guarda solo como historia.
+-- El SQL que se usa de verdad está en ../../supabase/esquema.sql
 -- ============================================================
 -- PROPUESTA. NO EJECUTADA EN SUPABASE.
 -- 👨 Antes de usarla: leerla juntos, guardar una copia de las tablas
@@ -7,6 +8,8 @@
 -- La explicación está en docs/DISENO_CUENTAS.md
 -- ============================================================
 begin;
+-- Freno: si alguien lo ejecuta por error, se detiene aquí y no cambia nada.
+do $$ begin raise exception 'Diseño descartado: usa supabase/esquema.sql'; end $$;
 
 -- "privado" es un esquema que la API de Supabase no muestra.
 -- No lo agregues a "Exposed schemas" en el panel.
