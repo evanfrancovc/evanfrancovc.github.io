@@ -181,9 +181,9 @@ Los temas de primaria salen de los textos escolares de [5.º](https://lapaz.bo/w
 - **Nivel 2, 6.º de primaria:** comprensión de lectura, modos del verbo, paréntesis, onomatopeyas, autobiografía y planificar un texto.
 - **Nivel 3, 1.º de secundaria:** tipos de descripción, metáfora y símil, lectura literal, inferencial y crítica, y clases de palabras.
 
-**Ya hecho (fase D6), en cada nivel:** 60 palabras para tildes y 30 de letras difíciles con las 5 cajas del inglés, 116 preguntas de seis temas, una explicación corta por tema, 6 lecturas propias con 5 preguntas y 3 hojas para escribir. La tabla de temas y sus fuentes está en `TEMAS.md` de ese repositorio.
+**Ya hecho (fase D6), en cada nivel:** 60 palabras para tildes y 30 de letras difíciles con las 5 cajas del inglés, 116 preguntas de seis temas, 8 lecciones (explicación con ejemplos, ejercicios resueltos, errores comunes y enlaces), 6 lecturas propias con 5 preguntas y 3 hojas para escribir. La tabla de temas y sus fuentes está en `TEMAS.md` de ese repositorio.
 
-**👨 Para leer un adulto:** primero las 24 lecturas y los temas de literatura y lengua boliviana (autores, fechas y lenguas); después las explicaciones y las preguntas.
+**👨 Para leer un adulto:** primero las 24 lecturas y los temas de literatura y lengua boliviana (autores, fechas y lenguas); después las lecciones y las preguntas.
 
 **Cuidado con los textos:** escribe lecturas propias o usa obras con permiso. No copies páginas de libros escolares. Una computadora puede corregir tildes, pero una redacción necesita que la lea una persona.
 
