@@ -65,28 +65,25 @@ function enviar(texto,armar){
  return[b,s];
 }
 
-function entrada(mensaje,alta){
- const [l1,quien]=campo(alta?"Correo del adulto":"Usuario o correo",{type:"text",autocomplete:"username",autocapitalize:"none",spellcheck:false});
- const [l2,clave]=campo("Contraseña (mínimo 8)",{type:"password",autocomplete:alta?"new-password":"current-password"});
- const [l0,apodo]=campo("Apodo (2 a 20 letras)",{type:"text",maxLength:20});
+function entrada(mensaje){
+ const [l1,quien]=campo("Usuario o correo",{type:"text",autocomplete:"username",autocapitalize:"none",spellcheck:false});
+ const [l2,clave]=campo("Contraseña (mínimo 8)",{type:"password",autocomplete:"current-password"});
  const s=estado();s.textContent=mensaje||"";
- const b=btn(alta?"Crear cuenta de adulto":"Entrar",ir);
+ const b=btn("Entrar",ir);
  async function ir(){
-  let u=quien.value.trim().toLowerCase();const nick=apodo.value.trim();
+  let u=quien.value.trim().toLowerCase();
   if(!u||clave.value.length<8){s.textContent="Escribe el usuario y una contraseña de 8 letras o más.";return}
-  if(alta&&(nick.length<2||!/^\S+@\S+\.\S+$/.test(u))){s.textContent="Escribe un apodo y un correo válido.";return}
   if(!u.includes("@"))u+=DOMINIO;
   b.disabled=true;s.textContent="Un momento…";
-  const r=alta?await sb.auth.signUp({email:u,password:clave.value,options:{data:{nickname:nick}}}):await sb.auth.signInWithPassword({email:u,password:clave.value});
+  const r=await sb.auth.signInWithPassword({email:u,password:clave.value});
   b.disabled=false;
-  if(r.error){const c=r.error.code;s.textContent=c==="invalid_credentials"?"Usuario o contraseña incorrectos.":c==="signup_disabled"?"El registro está desactivado. Pide tu cuenta al administrador.":c==="user_already_exists"?"Ese correo ya tiene cuenta.":"No se pudo entrar. Revisa tu internet.";return}
-  if(!r.data.session){s.textContent="Revisa tu correo para confirmar la cuenta.";return}
+  if(r.error){const c=r.error.code;s.textContent=c==="invalid_credentials"?"Usuario o contraseña incorrectos.":"No se pudo entrar. Revisa tu internet.";return}
   await inicio();
  }
- [apodo,quien,clave].forEach(i=>i.addEventListener("keydown",e=>{if(e.key==="Enter")ir()}));
+ [quien,clave].forEach(i=>i.addEventListener("keydown",e=>{if(e.key==="Enter")ir()}));
  app.replaceChildren(el("h1",{textContent:"📚 Mis cursos"}),
-  el("div",{className:"card"},el("h3",{textContent:alta?"Cuenta nueva de padre o madre":"Entrar"}),...(alta?[l0,apodo]:[]),l1,quien,l2,clave,b,s,
-   btn(alta?"← Ya tengo cuenta":"Soy adulto y no tengo cuenta",()=>entrada("",!alta),"sec")),
+  el("div",{className:"card"},el("h3",{textContent:"Entrar"}),l1,quien,l2,clave,b,s,
+   p("Las cuentas las crea el administrador.","soft")),
   p("También puedes estudiar sin cuenta: toca un curso.","soft"),cursos());
 }
 
