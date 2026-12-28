@@ -26,7 +26,7 @@ Actualizada el 28 de diciembre de 2026. "👨" significa que lo hace o lo decide
 | D1–D5 | Más contenido | ⬜ |
 | D8 | Ciencias Naturales v1 | 🟡 Hecho y probado con un servidor simulado. Falta que un adulto revise las lecciones y preguntas, y probarlo de verdad |
 | D6 | Lenguaje v1 | 🟡 Hecho y probado con un servidor simulado. Falta que un adulto revise las palabras, preguntas y lecturas |
-| D7 | Ciencias Sociales v1 | 🟡 Hecho y probado con un servidor simulado. Falta que un adulto revise las lecciones y preguntas, y probarlo de verdad |
+| D7 | Ciencias Sociales: 43 lecciones, de 5.º de primaria a 2.º de secundaria | 🟡 Hecho y probado con un servidor simulado. Falta que un adulto revise las lecciones y preguntas, y probarlo de verdad |
 
 ## 2. 👨 Decisiones que faltan
 
@@ -68,7 +68,7 @@ Se puede intercalar con B y C cuando apetezca cambiar de tema.
 | **D5** | Caligrafía: camino sugerido por nivel | P | Eliges tu curso y te propone una hoja |
 | **D8** | Ciencias Naturales v1: 6 o 7 temas, un dibujo, juegos y un experimento por curso | M | Un adulto revisó las lecciones y preguntas, y un alumno hizo una ronda con su cuenta |
 | **D6** | Lenguaje v1: 40 palabras con tilde y una lectura. 👨 Crear el repositorio | M | Un adulto revisó las palabras y la lectura, y hay contenido para los cuatro niveles |
-| **D7** | Ciencias Sociales v1: los 9 departamentos y 4 temas por curso, de 6.º de primaria a 2.º de secundaria | M | Un adulto revisó las lecciones y preguntas, y un alumno hizo una ronda con su cuenta |
+| **D7** | Ciencias Sociales: los 9 departamentos y los temas del plan, de 5.º de primaria a 2.º de secundaria | M | Un adulto revisó las lecciones y preguntas, y un alumno hizo una ronda con su cuenta |
 
 ### E. Más adelante
 
@@ -173,13 +173,16 @@ Los temas de primaria salen de los textos escolares de [5.º](https://lapaz.bo/w
 
 Los temas salen del plan oficial (RM 1040/2022), leído en [Docentes App](https://www.docentes.app/contenidos/secundaria/ciencias-sociales), y del [texto escolar de 6.º de 2025](https://lapaz.bo/wp-content/uploads/2026/01/6to-ano-de-escolaridad-2025.pdf). No pudimos abrir el plan en la web del Ministerio.
 
-- **6.º de primaria:** Abya Yala, territorio, Revolución de 1952, democracia y derechos.
-- **1.º de secundaria:** geografía de Bolivia, organización del territorio, primeras culturas, Tiwanaku y aymaras. En el plan, los departamentos están aquí, en el tercer trimestre.
-- **2.º de secundaria:** incas, amazónicos y guaraníes; colonia y Potosí; Charcas y misiones; rebeliones de 1780 y 1781.
+- **5.º de primaria (10):** culturas antes de la colonia, Litoral, Guerra Federal, Chaco, vida en la colonia, independencia, defensa de la tierra, mujeres que cambiaron Bolivia, Estado Plurinacional y convivencia. Los temas salen del [texto escolar de 5.º de 2025](https://lapaz.bo/wp-content/uploads/2026/01/5to-ano-de-escolaridad-2025.pdf).
+- **6.º de primaria (8):** Abya Yala, territorio, Revolución de 1952, seguridad en las calles, acoso escolar, tipos de violencia, democracia y derechos, y economía.
+- **1.º de secundaria (14):** Ciencias Sociales, la Tierra, Madre Tierra y agua, fuentes de la historia, primeros seres humanos, primeras civilizaciones, Grecia y Roma, poblamiento de Abya Yala, mayas y aztecas, geografía de Bolivia, organización del territorio, primeras culturas, Tiwanaku y aymaras, y astronomía antigua. En el plan, los departamentos están aquí, en el tercer trimestre.
+- **2.º de secundaria (6):** incas, amazónicos y guaraníes; principios de la Constitución; colonia y Potosí; Charcas y misiones; rebeliones de 1780 y 1781; y el debate sobre la colonia.
 
-**Propuesta propia:** el mapa, las fichas y las preguntas de departamentos salen en los tres cursos.
+**🌍 Para saber más, de otro país (5):** salen del programa de Argentina (Núcleos de Aprendizajes Prioritarios, 2006). En 1.º de secundaria, la Edad Media y el mundo de hoy (7.º año). En 2.º, las revoluciones Francesa e Industrial, las independencias de América y América hoy (8.º año). Están aparte en el menú, llevan un aviso y no salen en las preguntas mezcladas.
 
-**Lo que falta del plan:** en 6.º, seguridad vial, acoso escolar, tipos de violencia y economía. En 1.º, el primer y el segundo trimestre (la Tierra, el origen del ser humano, Egipto, Grecia, Roma, mayas y aztecas) y la arqueoastronomía. En 2.º, los principios de la Constitución y el debate sobre la colonia. En 5.º de primaria, todo.
+**Propuesta propia:** el mapa, las fichas y las preguntas de departamentos salen en los cuatro cursos.
+
+👨 **Por leer:** las 43 lecciones necesitan la revisión de un adulto. Empieza por las delicadas: violencia y acoso escolar (6.º), economía (6.º), Litoral, Chaco y Estado Plurinacional (5.º), y el debate sobre la colonia (2.º de secundaria).
 
 ### 🖨️ Cómo hacer las hojas imprimibles
 
