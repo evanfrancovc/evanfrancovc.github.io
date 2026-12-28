@@ -28,7 +28,7 @@ CON QUIÉN HABLAS
 
 DÓNDE ESTÁ TODO
 - <usuario>.github.io: página principal, reglas (CLAUDE.md) y documentos (docs/).
-- curso_de_...: un repositorio por curso (ocho).
+- curso_de_...: un repositorio por curso (nueve).
 - Son públicos y todo lo que llega a la rama main se publica.
 
 CÓMO TRABAJAR

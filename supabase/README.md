@@ -28,6 +28,7 @@ Cambios aplicados a la base de datos, en orden:
 12. `mas_examenes_y_banco_de_preguntas`
 13. `dejar_solo_la_copia_mas_reciente`
 14. `quitar_empezar_examen_anterior`
+15. `permitir_curso_de_teclado` (guarda antes la copia `respaldo.progress_antes_teclado`)
 
 Las preguntas de `banco_examen` **no se copian aquí**, porque este repositorio es público. Una pregunta mala no se cambia: se pone `activa = false` y se agrega otra.
 
@@ -36,7 +37,7 @@ Las tablas `profiles` y `progress` se crearon a mano, antes de esa lista.
 También existen, y no se crean con esos cambios:
 
 - La función `rls_auto_enable()` y el aviso automático `ensure_rls`: encienden RLS en cada tabla nueva de `public`.
-- Una copia de seguridad: `respaldo.progress_antes_ciencias`. Ni los visitantes ni los usuarios tienen permiso para verla. El papá decidió dejar solo esa; las demás se borraron el 28 de diciembre de 2026 con el cambio `dejar_solo_la_copia_mas_reciente` (issue 21).
+- Dos copias de seguridad: `respaldo.progress_antes_ciencias` y `respaldo.progress_antes_teclado`, las dos del 28 de diciembre de 2026. Se borran a más tardar el 27 de enero de 2027, con permiso del papá (issue 34). Ni los visitantes ni los usuarios tienen permiso para verla. Las anteriores se borraron el 28 de diciembre de 2026 con el cambio `dejar_solo_la_copia_mas_reciente` (issue 21).
 
 La función `examen` desplegada tiene una sola línea: importa `functions/examen/index.ts` desde un commit fijo de este repositorio. Así el servidor usa justo lo que se probó. Para actualizarla, sube el cambio, pon el número del commit nuevo y vuelve a desplegarla.
 

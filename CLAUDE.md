@@ -17,14 +17,15 @@ Proyecto educativo familiar y gratuito: una página principal y varios cursos we
 | `curso_de_naturales` | Lecciones, dibujos, juegos, experimentos y hojas | Supabase y `localStorage` (prefijo `naturales:`) |
 | `curso_de_lenguaje` | Pantalla, lecturas y hojas | Supabase y `localStorage` |
 | `curso_de_sociales` | Mapa, lecciones y hojas | Supabase y `localStorage` |
+| `curso_de_teclado` | Lecciones y juego de mecanografía, español e inglés (un nivel para todos) | Supabase y `localStorage` |
 
 - Son páginas de HTML, CSS y JavaScript simples: sin instalar paquetes y sin paso de compilación. Mantenlo así.
-- Todos los cursos comparten origen, o sea la misma cajita `localStorage`. Usa nombres con prefijo: `mate:`, `aventura-en:`, `lenguaje:`, `sociales:`, `fisica:`, `quimica:`, `naturales:`, `escuela:`.
-- `comun/v1/avance.js` guarda el avance de Matemáticas, Lenguaje, Sociales, Naturales, Física y Química. Si lo cambias, prueba los seis; si el cambio puede romper alguno, va en `comun/v2/`. Inglés tiene su propio código.
+- Todos los cursos comparten origen, o sea la misma cajita `localStorage`. Usa nombres con prefijo: `mate:`, `aventura-en:`, `lenguaje:`, `sociales:`, `fisica:`, `quimica:`, `naturales:`, `teclado:`, `escuela:`.
+- `comun/v1/avance.js` guarda el avance de Matemáticas, Lenguaje, Sociales, Naturales, Física, Química y Teclado. Si lo cambias, prueba los siete; si el cambio puede romper alguno, va en `comun/v2/`. Inglés tiene su propio código.
 - Niveles para todos los cursos: 5.º y 6.º de primaria, 1.º y 2.º de secundaria (`5p`, `6p`, `1s`, `2s`). La prioridad es 6.º de primaria y 1.º de secundaria.
 - Tablas: `profiles`, `progress` (una fila por usuario y curso) y `cuentas` (tipo: administrador, padre o alumno). La función del servidor `cuentas` crea alumnos y cambia tipos y contraseñas; las reglas impiden que el navegador escriba en `cuentas`.
 - La sesión se abre en la página principal y los cursos la reutilizan. Los alumnos tienen su propio usuario, sin correo. "Salir" usa `signOut({scope:"local"})`.
-- Certificados: el nombre lo escribe solo el papá (`cuentas.nombre_certificado`) y la función de la base `empezar_examen` controla el límite diario. Tablas `intentos`, `certificados` (el navegador solo lee), `claves_examen` y `banco_examen` (solo el servidor). Las preguntas de `banco_examen` no se copian en GitHub. La función `examen` crea, corrige y certifica; todos los cursos menos Caligrafía tienen examen en `examen.html`. La identidad de género no entra en ningún examen. `docs/DISENO_CUENTAS.md` explica cómo funciona hoy y guarda la propuesta antigua.
+- Certificados: el nombre lo escribe solo el papá (`cuentas.nombre_certificado`) y la función de la base `empezar_examen` controla el límite diario. Tablas `intentos`, `certificados` (el navegador solo lee), `claves_examen` y `banco_examen` (solo el servidor). Las preguntas de `banco_examen` no se copian en GitHub. La función `examen` crea, corrige y certifica; todos los cursos menos Caligrafía y Teclado tienen examen en `examen.html`. La identidad de género no entra en ningún examen. `docs/DISENO_CUENTAS.md` explica cómo funciona hoy y guarda la propuesta antigua.
 
 ## Antes de empezar
 
