@@ -61,7 +61,7 @@ Para un proyecto **clásico**, sube estos. En el **nuevo** basta con agregar los
 1. `CLAUDE.md` de la página principal
 2. `HOJA_DE_RUTA.md` y `docs/TRASPASO.md` del repositorio principal
 3. `docs/DISENO_CUENTAS.md`
-4. `docs/sql/propuesta_cuentas.sql`
+4. `supabase/esquema.sql` (el que se usa de verdad, no `docs/sql/propuesta_cuentas.sql`)
 5. `docs/REVISION_2026-12-28.md`
 6. `docs/HERRAMIENTAS.md`
 
@@ -75,5 +75,5 @@ Más adelante, 👨 una lista de temas del colegio, sin nombres ni datos del col
 
 ```text
 Lee CLAUDE.md y HOJA_DE_RUTA.md. Dime en 5 líneas cómo está el proyecto y qué
-decisiones 👨 faltan. Después propón cómo hacer la fase A1, sin cambiar nada todavía.
+decisiones 👨 faltan. Después propón cómo hacer la siguiente fase, sin cambiar nada todavía.
 ```

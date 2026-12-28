@@ -1,8 +1,39 @@
-# Diseño de cuentas, familias y certificados
+# Cuentas, familias y certificados
 
-> **Actualización del 28 de diciembre:** la familia decidió algo distinto a la recomendación de abajo. **Ya está construido** con tres tipos de cuenta: administrador, padre y alumno. Cada alumno entra con su propio usuario (sin correo) y depende de su padre. La parte de cuentas y tablas de este documento y de `sql/propuesta_cuentas.sql` queda como historia: **no ejecutes ese SQL**. La parte de certificados sigue siendo una propuesta y habrá que adaptarla.
+Este documento tiene dos partes: **cómo funciona hoy** y, más abajo, la **propuesta antigua**, que se guarda como historia.
 
-Propuesta del 28 de diciembre de 2026. **Todavía no se aplicó nada.** 👨 El papá debe leerla y aprobarla.
+## Cómo funciona hoy
+
+Comprobado el 28 de diciembre de 2026 en el código y en la estructura de Supabase.
+
+| Tipo de cuenta | Cómo entra | Qué puede hacer |
+|---|---|---|
+| Administrador | Correo | Ver todas las cuentas, perfiles, exámenes y certificados; crear padres; decir quién es padre o alumno; cambiar el curso o la contraseña de otros que no sean administradores. No ve el avance de los hijos de otros |
+| Padre o madre | Correo | Crear a sus hijos, cambiar su curso o contraseña y ver su avance |
+| Alumno | Usuario, sin correo (las cuentas antiguas, con su correo) | Estudiar, guardar su avance y rendir el examen de su curso |
+
+Una misma cuenta puede ser de administrador y de padre a la vez.
+
+**Las tablas** (el SQL está en [supabase/esquema.sql](../supabase/esquema.sql)):
+
+| Tabla | Qué guarda | Quién la ve | Quién escribe |
+|---|---|---|---|
+| `profiles` | Apodo | Cada uno el suyo, el padre los de sus hijos, el administrador todos | Cada uno el suyo, y el servidor |
+| `progress` | Avance, una fila por usuario y curso | Cada uno el suyo y el padre los de sus hijos | Cada uno el suyo |
+| `cuentas` | Tipo, padre, usuario y curso escolar | Cada uno la suya, el padre las de sus hijos, el administrador todas | Solo el servidor |
+| `intentos` | Exámenes empezados y entregados, con nota | El alumno, su padre y el administrador | Solo el servidor |
+| `certificados` | Código, título, apodo y nota | El alumno, su padre y el administrador | Solo el servidor |
+| `claves_examen` | Preguntas y respuestas correctas | Nadie desde el navegador | Solo el servidor |
+
+**El examen:** la función `examen` del servidor inventa 20 preguntas, da 30 minutos, corrige y crea el certificado desde 14 aciertos. Permite 5 intentos en 24 horas. Hoy solo existe para Matemáticas de 6.º de primaria.
+
+**Lo que falta:** mostrar e imprimir los certificados (fase C2) y tener más exámenes (fase C3).
+
+---
+
+# Historia: la propuesta antigua
+
+> ⚠️ **Descartada en la parte de cuentas y tablas.** La familia eligió los tres tipos de cuenta de arriba. Las tablas `familias`, `alumnos` y `progreso` de aquí abajo **no existen**, y **no se debe ejecutar** `sql/propuesta_cuentas.sql`. Siguen siendo útiles los apartados sobre edades y sobre qué garantiza un certificado.
 
 "Multitenant" significa que muchas familias usan el mismo sistema, pero cada una ve solo lo suyo.
 
@@ -60,7 +91,7 @@ examenes            (título, nivel, nota mínima, tiempo)
 privado.banco       (preguntas y respuestas correctas: el navegador no lo ve)
 ```
 
-El SQL completo está en [sql/propuesta_cuentas.sql](sql/propuesta_cuentas.sql). Su idea central es esta regla:
+El SQL descartado está en [sql/propuesta_cuentas.sql](sql/propuesta_cuentas.sql). Su idea central es esta regla:
 
 ```sql
 create policy "ver certificados" on public.certificados
@@ -92,7 +123,7 @@ const { data } = await sb.from("progreso").update({ data: avance })
 
 ## Certificados: ¿se pueden falsificar?
 
-Hoy sí: el navegador escribe su propio progreso. Ocultar el código o cifrarlo no lo arregla, porque el navegador está en manos de quien hace el examen.
+El avance y el diploma de Inglés, sí: el navegador escribe su propio progreso. El certificado de Matemáticas ya usa la solución de abajo, con la función `examen`. Ocultar el código o cifrarlo no lo arregla, porque el navegador está en manos de quien hace el examen.
 
 **La solución:** el servidor elige las preguntas, guarda las respuestas, corrige y crea el certificado.
 
