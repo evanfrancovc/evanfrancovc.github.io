@@ -126,7 +126,7 @@ Los temas salen del plan oficial (RM 1040/2022), leído en Docentes App: [secund
 
 ### 🔢 Matemáticas: `curso_de_matematicas`
 
-**Ya hecho:** 17 temas en cuatro grupos (números, geometría, álgebra, y medidas y datos), con dibujos, una ayuda corta con un ejemplo resuelto, rondas de 10 en pantalla y hojas de 20.
+**Ya hecho:** 17 temas en cuatro grupos (números, geometría, álgebra, y medidas y datos), con dibujos, rondas de 10 en pantalla y hojas de 20. Antes de practicar, cada tema muestra su lección (59 en total, una por tema y curso): explicación, ejemplos paso a paso, errores comunes y enlaces para profundizar. Falta que un adulto las lea y que un alumno las use.
 
 **De dónde salen:** la base es el plan oficial de Bolivia (RM 1040/2022), leído en Docentes App para los cuatro cursos. Donde ayuda a tener más contenido, se amplía con el programa oficial de Singapur, y esos ejercicios llevan una marca. El `README.md` del curso tiene la tabla de temas por curso, los enlaces y lo que falta.
 
