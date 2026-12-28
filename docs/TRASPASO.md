@@ -23,7 +23,7 @@ Escrito el 28 de diciembre de 2026. Empieza por `CLAUDE.md`, sigue con este arch
 |---|---|
 | Código del servidor y registro de la base de datos | `supabase/` en este repositorio |
 | Proyecto de Supabase | `oizeqtqtycwjdfsuqzom` (plan gratuito; se pausa tras una semana sin uso) |
-| Cursos | Un repositorio por curso: `curso_de_ingles`, `curso_de_matematicas`, `curso_de_caligrafia` |
+| Cursos | Un repositorio por curso: `curso_de_ingles`, `curso_de_matematicas`, `curso_de_caligrafia`, `curso_de_lenguaje` |
 | Para aprender | `aprende/` |
 
 ## Cosas que conviene saber
