@@ -27,7 +27,7 @@ Una misma cuenta puede ser de administrador y de padre a la vez.
 
 **El examen:** la función `examen` del servidor inventa 20 preguntas, da 30 minutos, corrige y crea el certificado desde 14 aciertos. Permite 5 intentos en 24 horas. Hoy solo existe para Matemáticas de 6.º de primaria.
 
-**Lo que falta:** mostrar e imprimir los certificados (fase C2) y tener más exámenes (fase C3).
+**Lo que falta:** imprimir los certificados (fase C2) y tener más exámenes (fase C3).
 
 ---
 

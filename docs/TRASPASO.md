@@ -14,7 +14,7 @@ Escrito el 28 de diciembre de 2026. Empieza por `CLAUDE.md`, sigue con este arch
 
 1. Preguntar si el papá revisó un examen de ejemplo y si el alumno de 6.º lo rindió (`curso_de_matematicas/examen.html`).
 2. Preguntar si cada alumno ve su curso correcto en Matemáticas.
-3. Si todo va bien: marcar C1 ✅ y seguir con C2 (certificado para imprimir y verlo en la zona de padres).
+3. Si todo va bien: marcar C1 ✅ y seguir con C2 (falta el certificado para imprimir; la zona de padres ya lo muestra).
 4. Ofrecer: examen para 1.º de secundaria, y repaso de cursos anteriores.
 
 ## Dónde está cada cosa
