@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Certificado</title>
+<style>
+@page{size:landscape;margin:10mm}
+*{box-sizing:border-box}
+body{font-family:system-ui,sans-serif;background:#f3f1ff;color:#221d3f;margin:0;padding:16px}
+.barra{max-width:960px;margin:0 auto 12px}
+a{color:#5b45e0;display:inline-block;padding:8px 0}
+button{font:inherit;font-weight:700;padding:10px 18px;border-radius:10px;border:2px solid #5b45e0;background:#5b45e0;color:#fff;cursor:pointer}
+.hoja{max-width:960px;margin:0 auto;background:#fff;border:6px double #5b45e0;border-radius:8px;padding:32px 24px;text-align:center}
+.hoja p{margin:0}
+.sello{font-size:46px;line-height:1.1}
+.hoja h1{font:700 38px/1.2 Georgia,serif;margin:4px 0 16px}
+.nombre{font:700 34px/1.25 Georgia,serif;border-bottom:2px solid #221d3f;display:inline-block;max-width:100%;padding:0 20px 4px;margin:10px 0 18px!important;overflow-wrap:anywhere}
+.titulo{font-size:26px;font-weight:700;margin:8px 0!important}
+.datos{margin:14px 0 0!important}
+.firmas{display:flex;justify-content:space-around;gap:32px;margin:64px 0 22px}
+.firmas div{flex:1;max-width:260px;border-top:1px solid #221d3f;padding-top:6px;font-size:14px}
+.codigo{font-size:18px;letter-spacing:1px}
+.nota{color:#55507a;font-size:13px;margin-top:8px!important}
+@media print{
+ body{background:#fff;padding:0}
+ .barra{display:none}
+ .hoja{max-width:none;height:170mm;padding:8mm;display:flex;flex-direction:column;justify-content:center;align-items:center;break-inside:avoid}
+ .firmas{width:100%;margin:22mm 0 8mm}
+}
+</style>
+</head>
+<body>
+<div class="barra" id="barra"></div>
+<main id="app"></main>
+<script src="/supabase.js"></script>
+<script>
+// Muestra un certificado guardado por el servidor. Las reglas de la base solo dejan verlo al alumno, a su papá y al administrador.
+const app=document.getElementById("app"),barra=document.getElementById("barra");
+function el(tag,props,...kids){const n=Object.assign(document.createElement(tag),props||{});n.append(...kids);return n}
+const p=(textContent,className)=>el("p",{textContent,className:className||""});
+const aviso=(...t)=>barra.replaceChildren(el("a",{href:"/",textContent:"← Mis cursos"}),...t.map(x=>p(x)));
+async function inicio(){
+ aviso("Cargando…");
+ try{
+  const sb=window.supabase.createClient("https://oizeqtqtycwjdfsuqzom.supabase.co","sb_publishable_xFpOggjuQgqyo9Zgh63Nnw_ZYV11I-s");
+  const {data,error}=await sb.auth.getSession();
+  if(error)throw error;
+  if(!data.session)return aviso("Para ver un certificado, primero entra con tu cuenta en la página principal.");
+  const codigo=(new URLSearchParams(location.search).get("codigo")||"").trim().toUpperCase();
+  const r=await sb.from("certificados").select("codigo,titulo,apodo,nota,total,emitido").eq("codigo",codigo).maybeSingle();
+  if(r.error)throw r.error;
+  if(!r.data)return aviso("No encontré ese certificado en tu cuenta. Revisa el código.");
+  const c=r.data;
+  if(c.apodo){
+   aviso();barra.append(" ",el("button",{type:"button",textContent:"🖨️ Imprimir",onclick:()=>window.print()}));
+   document.title="Certificado "+c.codigo;
+  }else aviso("🏅 Falta el nombre. El papá o la mamá lo escribe en la página principal, en \"Mis hijos\". Después se podrá imprimir.");
+  app.replaceChildren(el("section",{className:"hoja"},p("🏅","sello"),el("h1",{textContent:"Certificado"}),p("Se entrega a"),p(c.apodo||"Nombre pendiente","nombre"),
+   p("por aprobar el examen de"),p(c.titulo,"titulo"),
+   p(`con ${c.nota} aciertos de ${c.total}, el ${new Date(c.emitido).toLocaleDateString("es-BO",{day:"numeric",month:"long",year:"numeric"})}`,"datos"),
+   el("div",{className:"firmas"},el("div",{textContent:"Firma del alumno o alumna"}),el("div",{textContent:"Firma del papá, la mamá o tutor"})),
+   p("Código: "+c.codigo,"codigo"),p("Corregido por el servidor. El papá puede comparar este código en su zona de la página principal. Es un diploma familiar, no un título oficial.","nota")));
+  if(!c.apodo)document.head.append(el("style",{textContent:"@media print{main{display:none}}"}));
+ }catch(e){aviso("No se pudo cargar. Revisa el internet y recarga la página.")}
+}
+inicio();
+</script>
+</body>
+</html>

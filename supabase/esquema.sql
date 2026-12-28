@@ -107,6 +107,49 @@ end $f$;
 revoke all on function public.empezar_examen(uuid, text, text, int, int, jsonb, jsonb) from public, anon, authenticated;
 grant execute on function public.empezar_examen(uuid, text, text, int, int, jsonb, jsonb) to service_role;
 
+-- 3d. Más exámenes, 28 de diciembre de 2026.
+-- "examen" dice cuál se rindió (por ejemplo "ingles-2"). En los intentos antiguos queda vacío: eran "curso-nivel".
+alter table public.intentos add column examen text;
+alter table public.intentos drop constraint intentos_curso_check;
+alter table public.intentos add constraint intentos_curso_check check (curso in ('ingles','matematicas','lenguaje','sociales','naturales','fisica','quimica'));
+
+-- Preguntas de los exámenes que no son de Matemáticas. Solo las lee el servidor: no se copian en GitHub.
+create table public.banco_examen (
+  id bigint generated always as identity primary key,
+  examen text not null check (examen ~ '^[a-z]+(-[a-z0-9]+)?$'),
+  tema text not null,
+  pregunta text not null,
+  correcta text not null,
+  falsas text[] not null check (cardinality(falsas) = 3 and not correcta = any(falsas)),
+  activa boolean not null default true,
+  unique (examen, pregunta, correcta)
+);
+alter table public.banco_examen enable row level security;
+revoke all on public.banco_examen from public, anon, authenticated;
+grant select on public.banco_examen to service_role;
+
+-- Igual que la función anterior, pero el límite de 24 horas se cuenta por examen. Sin filas = llegó al límite.
+create function public.empezar_examen(p_alumno uuid, p_examen text, p_curso text, p_nivel text, p_minutos int, p_por_dia int, p_preguntas jsonb, p_respuestas jsonb)
+returns table (intento uuid, vence timestamptz, preguntas jsonb) language plpgsql set search_path = '' as $f$
+declare v_id uuid; v_vence timestamptz := now() + make_interval(mins => p_minutos);
+begin
+  perform pg_advisory_xact_lock(hashtextextended('examen:' || p_alumno::text, 0));
+  return query select i.id, i.vence, c.preguntas from public.intentos i join public.claves_examen c on c.intento_id = i.id
+    where i.alumno_id = p_alumno and coalesce(i.examen, i.curso || '-' || i.nivel) = p_examen and i.entregado is null and i.vence > now()
+    order by i.inicio desc limit 1;
+  if found then return; end if;
+  if (select count(*) from public.intentos i where i.alumno_id = p_alumno and coalesce(i.examen, i.curso || '-' || i.nivel) = p_examen
+      and i.inicio > now() - interval '24 hours') >= p_por_dia then return; end if;
+  insert into public.intentos (alumno_id, examen, curso, nivel, total, vence)
+    values (p_alumno, p_examen, p_curso, p_nivel, jsonb_array_length(p_preguntas), v_vence) returning id into v_id;
+  insert into public.claves_examen (intento_id, preguntas, respuestas) values (v_id, p_preguntas, p_respuestas);
+  return query select v_id, v_vence, p_preguntas;
+end $f$;
+revoke all on function public.empezar_examen(uuid, text, text, text, int, int, jsonb, jsonb) from public, anon, authenticated;
+grant execute on function public.empezar_examen(uuid, text, text, text, int, int, jsonb, jsonb) to service_role;
+-- La función anterior, sin p_examen, ya no se usa. En el proyecto real falta aplicar este borrado (28-12-2026).
+drop function public.empezar_examen(uuid, text, text, int, int, jsonb, jsonb);
+
 -- 4. Lo que existe y no se crea arriba
 -- * Función public.rls_auto_enable() y aviso automático (event trigger) "ensure_rls":
 --   encienden RLS en cada tabla nueva de public. Nadie puede llamarla

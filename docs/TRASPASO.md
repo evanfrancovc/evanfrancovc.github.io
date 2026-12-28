@@ -7,14 +7,14 @@ Actualizado el 28 de diciembre de 2026, por la tarde. Empieza por `CLAUDE.md`, s
 - Página principal con entrada única, y zonas de padres y administración. La zona de padres muestra primero los cursos con actividad.
 - Cuentas: el padre es también administrador; sus dos hijos están unidos como alumnos (6.º de primaria y 1.º de secundaria). El registro de usuarios nuevos está apagado.
 - Ocho cursos: Inglés, Matemáticas, Caligrafía, Lenguaje, Ciencias Sociales, Ciencias Naturales, Física y Química.
-- Examen con certificado de Matemáticas de 6.º. El nombre del certificado lo escribe solo el papá.
+- 20 exámenes con certificado en `examen.html`, y el certificado para imprimir en `certificado.html`. El nombre del certificado lo escribe solo el papá.
 
 ## Lo que falta probar de verdad
 
 Hasta ahora casi todo se probó con alumnos inventados y un servidor simulado. Lo que salga de las pruebas humanas se anota como issue en el repositorio del curso.
 
 1. Que cada alumno juegue una ronda de cada curso con su cuenta, y que el papá la vea en "Mis hijos".
-2. Que el papá revise un examen de ejemplo, escriba el nombre de cada hijo y el alumno de 6.º rinda el examen (`curso_de_matematicas/examen.html`).
+2. Que el papá revise las preguntas en `examen.html` (botón "Ver todas las preguntas"), escriba el nombre de cada hijo y cada alumno rinda un examen.
 3. Que un adulto lea las lecciones, sobre todo los temas de pubertad y sexualidad de Naturales.
 4. Que se imprima una hoja de cada curso.
 
@@ -38,6 +38,7 @@ Hasta ahora casi todo se probó con alumnos inventados y un servidor simulado. L
 - Los permisos se ensayan en la base real con SQL que se deshace al terminar y una familia inventada. Las pantallas se prueban con un servidor simulado. Las pruebas con cuentas reales las hace la familia.
 - Los archivos de prueba eran temporales y no están guardados.
 - Si cambia `ejercicios.js` de Matemáticas, la función `examen` tiene su propia copia y se actualiza aparte.
+- Las preguntas de los demás exámenes están solo en la tabla `banco_examen`. Nunca se copian en GitHub. La identidad de género no entra en ningún examen.
 - El esquema `respaldo` guarda copias de seguridad cerradas. El papá decidió dejar solo la más reciente; el estado está en el issue 21.
 - Antes de cada cambio en la base de datos: aprobación del papá, copia y ensayo.
 - Los pull requests se fusionan cuando las pruebas de los agentes salen bien. Si alguna falla o no se pudo hacer, no se fusiona.
