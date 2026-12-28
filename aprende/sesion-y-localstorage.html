@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aprende: sesión, contraseña y localStorage</title>
+<style>body{font-family:system-ui,sans-serif;max-width:640px;margin:0 auto;padding:16px;line-height:1.5}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:6px;text-align:left}summary{cursor:pointer;font-weight:700;margin-top:8px}button,input,select{font:inherit;padding:8px 12px;margin:4px 4px 4px 0;max-width:100%;box-sizing:border-box}.caja{border:2px solid #bbb;border-radius:10px;padding:12px;margin:12px 0}code{overflow-wrap:break-word}@media print{@page{margin:15mm}.no-imprimir{display:none}.caja,table,details{break-inside:avoid}details::details-content{content-visibility:visible;block-size:auto}h2{break-after:avoid}}</style>
+</head>
+<body>
+<p class="no-imprimir"><a href="/">← Mis cursos</a></p>
+<h1>🎟️ Sesión, contraseña y localStorage (5 minutos)</h1>
+<h2>La idea</h2>
+<p>Piensa en un parque de diversiones:</p>
+<ul>
+<li>La <b>contraseña</b> prueba quién eres. La muestras una vez, en la puerta.</li>
+<li>La <b>sesión</b> es la pulsera que te dan al entrar. Con ella no repites la contraseña en cada juego.</li>
+<li><b><code>localStorage</code></b> es una cajita dentro del navegador de ese dispositivo. Ahí se guardan la pulsera y otros datos.</li>
+</ul>
+<h2>En nuestro proyecto</h2>
+<table>
+<tr><th>Cosa</th><th>Dónde está</th></tr>
+<tr><td>Tu contraseña</td><td>En ningún lugar tal como la escribes. El servidor guarda un <b>hash</b>: un código que sirve para comprobarla, pero no para leerla</td></tr>
+<tr><td>Tu sesión</td><td>En la cajita de este navegador. Por eso entras una vez y sirve en todos los cursos</td></tr>
+<tr><td>Tu avance con cuenta</td><td>En la cajita y también en internet</td></tr>
+<tr><td>Tu avance sin cuenta</td><td>Solo en la cajita. Si se borran los datos del navegador, se pierde</td></tr>
+</table>
+<p>El botón <b>Salir</b> te quita la pulsera solo en ese dispositivo. Úsalo siempre que compartas la computadora, porque quien tenga tu sesión abierta entra como si fueras tú.</p>
+<h2>Pruébalo sin riesgo</h2>
+<p>Guarda una palabra en la cajita. No escribas una contraseña. Después recarga la página: la palabra seguirá aquí. Abre esta página en otro dispositivo y verás que allí no está.</p>
+<div class="caja no-imprimir">
+<label for="palabra">Tu palabra</label><br>
+<input id="palabra" maxlength="20" autocomplete="off">
+<button type="button" id="guardar">Guardar</button>
+<button type="button" id="borrar">Borrar</button>
+<p id="estado" role="status"></p>
+</div>
+<p>Esta prueba usa su propio espacio de la cajita. No toca tu avance ni tu sesión.</p>
+<h2>Preguntas</h2>
+<details><summary>1. ¿La sesión y la contraseña son lo mismo?</summary><p>No. La contraseña prueba quién eres. La sesión recuerda que ya lo probaste.</p></details>
+<details><summary>2. Jugaste sin cuenta en la computadora. ¿Verás ese avance en el celular?</summary><p>No. Está solo en la cajita del navegador de la computadora.</p></details>
+<details><summary>3. Terminaste en una computadora compartida. ¿Qué haces?</summary><p>Tocas "Salir". Cerrar la ventana no siempre alcanza, porque la sesión sigue guardada.</p></details>
+<script>
+const CLAVE="escuela:aprende:palabra";
+const palabra=document.getElementById("palabra"),estado=document.getElementById("estado");
+function ver(){
+ let v=null;
+ try{v=localStorage.getItem(CLAVE)}catch(e){estado.textContent="Este navegador no deja usar la cajita.";return}
+ estado.textContent=v?`En la cajita hay: "${v}"`:"La cajita de esta prueba está vacía.";
+}
+document.getElementById("guardar").onclick=()=>{
+ const v=palabra.value.trim();if(!v){estado.textContent="Primero escribe una palabra.";return}
+ try{localStorage.setItem(CLAVE,v);palabra.value=""}catch(e){}
+ ver();
+};
+document.getElementById("borrar").onclick=()=>{try{localStorage.removeItem(CLAVE)}catch(e){}ver()};
+ver();
+</script>
+</body>
+</html>

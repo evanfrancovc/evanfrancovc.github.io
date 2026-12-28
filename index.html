@@ -26,6 +26,8 @@ h3{margin:0 0 4px}
 h4{margin:14px 0 4px}
 .cert{background:#eafaf0;border:2px solid #2e9e5b;border-radius:10px;padding:10px 12px;margin-top:8px}
 .cert p{margin:2px 0;overflow-wrap:anywhere}
+.aprende{margin-top:12px}
+.aprende li{margin:10px 0}
 </style>
 </head>
 <body>
@@ -45,13 +47,16 @@ function campo(etiqueta,props){const i=el("input",props||{});i.setAttribute("ari
 function opciones(etiqueta,lista,valor){const s=el("select",{});s.setAttribute("aria-label",etiqueta);lista.forEach(([v,t])=>s.add(new Option(t,v)));if(valor!=null)s.value=valor;return[el("label",{textContent:etiqueta}),s]}
 const estado=()=>{const s=p("","soft");s.setAttribute("role","status");return s};
 
+const APRENDE=[["repositorio-y-commit","📦 Repositorio, commit y publicar"],["pedir-a-claude","💬 Pedirle algo a Claude y revisar su respuesta"],["tipos-de-cuenta","🔑 Cuentas y permisos"],["sesion-y-localstorage","🎟️ Sesión, contraseña y localStorage"],["tablas-y-rls","🗂️ Qué es una tabla y qué hace RLS"],["examen-en-el-servidor","🎓 Por qué el servidor corrige el examen"],["archivos-en-windows","📁 Carpetas, archivos y extensiones en Windows"]];
+const aprende=()=>el("details",{className:"card aprende"},el("summary",{textContent:"💡 Aprende cómo funciona"}),p("Páginas de 5 minutos sobre las herramientas de este proyecto.","soft"),
+ el("ul",{},...APRENDE.map(([f,t])=>el("li",{},el("a",{href:`aprende/${f}.html`,textContent:t})))));
 function cursos(){
  const c=(href,titulo,desc)=>el(href?"a":"div",href?{href,className:"curso"}:{className:"curso pronto"},el("b",{textContent:titulo}),el("span",{textContent:desc}));
- return el("div",{className:"cursos"},
+ return el("div",{},el("div",{className:"cursos"},
   c("/curso_de_ingles/","🇬🇧 Inglés","Juegos, exámenes y repaso de palabras."),
   c("/curso_de_matematicas/","🔢 Matemáticas","Ejercicios en pantalla y hojas para imprimir."),
   c("/curso_de_caligrafia/","✍️ Caligrafía","Hojas para imprimir y practicar tu letra."),
-  c(null,"📖 Lenguaje","Próximamente."));
+  c(null,"📖 Lenguaje","Próximamente.")),aprende());
 }
 // Llama a la función del servidor y devuelve el mensaje de error, o "" si salió bien.
 async function pedir(body){
@@ -68,28 +73,25 @@ function enviar(texto,armar){
  return[b,s];
 }
 
-function entrada(mensaje,alta){
- const [l1,quien]=campo(alta?"Correo del adulto":"Usuario o correo",{type:"text",autocomplete:"username",autocapitalize:"none",spellcheck:false});
- const [l2,clave]=campo("Contraseña (mínimo 8)",{type:"password",autocomplete:alta?"new-password":"current-password"});
- const [l0,apodo]=campo("Apodo (2 a 20 letras)",{type:"text",maxLength:20});
+function entrada(mensaje){
+ const [l1,quien]=campo("Usuario o correo",{type:"text",autocomplete:"username",autocapitalize:"none",spellcheck:false});
+ const [l2,clave]=campo("Contraseña (mínimo 8)",{type:"password",autocomplete:"current-password"});
  const s=estado();s.textContent=mensaje||"";
- const b=btn(alta?"Crear cuenta de adulto":"Entrar",ir);
+ const b=btn("Entrar",ir);
  async function ir(){
-  let u=quien.value.trim().toLowerCase();const nick=apodo.value.trim();
+  let u=quien.value.trim().toLowerCase();
   if(!u||clave.value.length<8){s.textContent="Escribe el usuario y una contraseña de 8 letras o más.";return}
-  if(alta&&(nick.length<2||!/^\S+@\S+\.\S+$/.test(u))){s.textContent="Escribe un apodo y un correo válido.";return}
   if(!u.includes("@"))u+=DOMINIO;
   b.disabled=true;s.textContent="Un momento…";
-  const r=alta?await sb.auth.signUp({email:u,password:clave.value,options:{data:{nickname:nick}}}):await sb.auth.signInWithPassword({email:u,password:clave.value});
+  const r=await sb.auth.signInWithPassword({email:u,password:clave.value});
   b.disabled=false;
-  if(r.error){const c=r.error.code;s.textContent=c==="invalid_credentials"?"Usuario o contraseña incorrectos.":c==="signup_disabled"?"El registro está desactivado. Pide tu cuenta al administrador.":c==="user_already_exists"?"Ese correo ya tiene cuenta.":"No se pudo entrar. Revisa tu internet.";return}
-  if(!r.data.session){s.textContent="Revisa tu correo para confirmar la cuenta.";return}
+  if(r.error){const c=r.error.code;s.textContent=c==="invalid_credentials"?"Usuario o contraseña incorrectos.":"No se pudo entrar. Revisa tu internet.";return}
   await inicio();
  }
- [apodo,quien,clave].forEach(i=>i.addEventListener("keydown",e=>{if(e.key==="Enter")ir()}));
+ [quien,clave].forEach(i=>i.addEventListener("keydown",e=>{if(e.key==="Enter")ir()}));
  app.replaceChildren(el("h1",{textContent:"📚 Mis cursos"}),
-  el("div",{className:"card"},el("h3",{textContent:alta?"Cuenta nueva de padre o madre":"Entrar"}),...(alta?[l0,apodo]:[]),l1,quien,l2,clave,b,s,
-   btn(alta?"← Ya tengo cuenta":"Soy adulto y no tengo cuenta",()=>entrada("",!alta),"sec")),
+  el("div",{className:"card"},el("h3",{textContent:"Entrar"}),l1,quien,l2,clave,b,s,
+   p("Las cuentas las crea el administrador.","soft")),
   p("También puedes estudiar sin cuenta: toca un curso.","soft"),cursos());
 }
 

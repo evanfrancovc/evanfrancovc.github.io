@@ -1,4 +1,6 @@
--- REGISTRO de la base de datos al 28 de diciembre de 2026. No ejecutar entero.
+-- REGISTRO de la base de datos que se usa de verdad, al 28 de diciembre de 2026.
+-- No ejecutar en el proyecto real: todo esto ya está aplicado.
+-- Comparado con la estructura real, sin leer datos de usuarios.
 
 -- 1. Estructura de partida (creada a mano). Se muestra como está hoy.
 create table public.profiles (
@@ -14,9 +16,17 @@ create table public.progress (
   course text not null default 'ingles' check (course in ('ingles','matematicas','lenguaje','caligrafia')),
   primary key (user_id, course)
 );
--- RLS activado. Cada usuario ve, crea y cambia solo lo suyo:
---   "ver/crear/cambiar mi perfil" (id = auth.uid())
---   "ver/crear/cambiar mi progreso" (user_id = auth.uid())
+alter table public.profiles enable row level security;
+alter table public.progress enable row level security;
+-- Cada usuario ve, crea y cambia solo lo suyo. Nadie puede borrar: no hay regla para eso.
+create policy "ver mi perfil" on public.profiles for select to authenticated using (id = (select auth.uid()));
+create policy "crear mi perfil" on public.profiles for insert to authenticated with check (id = (select auth.uid()));
+create policy "cambiar mi perfil" on public.profiles for update to authenticated using (id = (select auth.uid())) with check (id = (select auth.uid()));
+create policy "ver mi progreso" on public.progress for select to authenticated using (user_id = (select auth.uid()));
+create policy "crear mi progreso" on public.progress for insert to authenticated with check (user_id = (select auth.uid()));
+create policy "cambiar mi progreso" on public.progress for update to authenticated using (user_id = (select auth.uid())) with check (user_id = (select auth.uid()));
+-- Pendiente: estas dos tablas conservan todos los permisos por defecto para anon y
+-- authenticated. Las reglas RLS protegen las filas, pero conviene quitar los que sobran.
 
 -- 2. Cuentas: administrador, padre y alumno
 create schema if not exists privado;
@@ -62,5 +72,9 @@ grant all on public.intentos, public.claves_examen, public.certificados to servi
 create policy "ver intentos propios, de hijos o admin" on public.intentos for select to authenticated using (alumno_id = (select auth.uid()) or privado.es_hijo(alumno_id) or (select privado.es_admin()));
 create policy "ver certificados propios, de hijos o admin" on public.certificados for select to authenticated using (alumno_id = (select auth.uid()) or privado.es_hijo(alumno_id) or (select privado.es_admin()));
 
--- Además existe el esquema "respaldo" con copias de profiles, progress y cuentas
--- hechas antes de crear las tablas de exámenes.
+-- 4. Lo que existe y no se crea arriba
+-- * Función public.rls_auto_enable() y aviso automático (event trigger) "ensure_rls":
+--   encienden RLS en cada tabla nueva de public. Pendiente: quitarle el permiso público.
+-- * Esquema "respaldo", cerrado para anon y authenticated, con tres copias hechas antes de los
+--   exámenes: profiles_antes_c1, progress_antes_c1 y cuentas_antes_c1.
+-- * Las funciones del servidor "cuentas" y "examen": ver la carpeta functions/.

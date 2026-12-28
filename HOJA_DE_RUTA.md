@@ -12,7 +12,7 @@ Actualizada el 28 de diciembre de 2026. "👨" significa que lo hace o lo decide
 
 | Fase | Qué es | Estado |
 |---|---|---|
-| A1 | Proteger las cuentas | 🟡 Registro nuevo desactivado. Falta la privacidad del correo en GitHub y leer los términos |
+| A1 | Proteger las cuentas | 🟡 Registro apagado y botones de crear cuenta quitados. Falta la privacidad del correo en GitHub y leer los términos |
 | A2 | Inglés: salir y abrir sin internet | 🟡 "Salir" ya cierra solo ese dispositivo. Falta abrir la cuenta sin internet |
 | A3 | Pruebas de verdad e impresión | ⬜ |
 | B1 | Tres tipos de cuenta | ✅ |
@@ -40,7 +40,7 @@ Se hacen de una en una. Tamaño: **P** pequeño, **M** mediano, **G** grande.
 
 | Fase | Está terminada cuando... |
 |---|---|
-| **A1** | Un intento de registro muestra "El registro está desactivado" y las cuentas de la familia siguen entrando |
+| **A1** | El registro está apagado en Supabase, la página no ofrece crear cuenta y las cuentas de la familia siguen entrando |
 | **A2** | Abres sin internet, juegas, vuelve la conexión y el avance se guarda |
 | **A3** | Hay una lista de pruebas hechas en computadora y celular, y una hoja impresa y medida de cada curso |
 | **B3** | Con dos dispositivos a la vez no se pierde nada |
@@ -172,7 +172,7 @@ Además, los [términos de Supabase](https://supabase.com/terms) describen un us
 
 ### Cómo está protegido
 
-1. Solo la familia tiene cuentas. El registro de usuarios nuevos está desactivado: el padre crea las de sus hijos.
+1. Solo la familia tiene cuentas. El registro de usuarios nuevos está desactivado: el padre crea las de sus hijos. ⚠️ La confirmación por correo está apagada: hay que activarla antes de reabrir el registro.
 2. Los alumnos entran con usuario y contraseña, sin correo. Los demás visitantes juegan sin cuenta.
 3. Pedir lo mínimo: nada de nombre completo, colegio, fecha de nacimiento, foto o ubicación.
 4. 👨 Falta publicar una página corta de privacidad: qué se guarda, para qué, dónde y cómo pedir que se borre.
