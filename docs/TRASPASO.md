@@ -28,6 +28,8 @@ Escrito el 28 de diciembre de 2026. Empieza por `CLAUDE.md`, sigue con este arch
 
 ## Cosas que conviene saber
 
+- El SQL que se usa de verdad es `supabase/esquema.sql`. `docs/sql/propuesta_cuentas.sql` es un diseño descartado.
+- `docs/REVISION_2026-12-28.md` es una foto de ese día; su primera tabla dice qué se arregló después.
 - Desde el entorno de Claude no se puede entrar a `supabase.co`: las pantallas se prueban con un servidor simulado y los permisos con SQL que se deshace al terminar. Las pruebas reales las hace la familia.
 - Los archivos de prueba eran temporales y no están guardados.
 - Si cambia `ejercicios.js`, la función `examen` tiene su propia copia y se actualiza aparte.
