@@ -7,7 +7,7 @@ Actualizado el 28 de diciembre de 2026, por la tarde. Empieza por `CLAUDE.md`, s
 - Página principal con entrada única, y zonas de padres y administración. La zona de padres muestra primero los cursos con actividad.
 - Cuentas: el padre es también administrador; sus dos hijos están unidos como alumnos (6.º de primaria y 1.º de secundaria). El registro de usuarios nuevos está apagado.
 - Ocho cursos: Inglés, Matemáticas, Caligrafía, Lenguaje, Ciencias Sociales, Ciencias Naturales, Física y Química.
-- 20 exámenes con certificado en `examen.html`, y el certificado para imprimir en `certificado.html`. El nombre del certificado lo escribe solo el papá.
+- 21 exámenes con certificado en `examen.html`, y el certificado para imprimir en `certificado.html`. El nombre del certificado lo escribe solo el papá.
 
 ## Lo que falta probar de verdad
 
@@ -37,7 +37,7 @@ Hasta ahora casi todo se probó con alumnos inventados y un servidor simulado. L
 - `docs/REVISION_2026-12-28.md` es una foto de ese día; su primera tabla dice qué se arregló después.
 - Los permisos se ensayan en la base real con SQL que se deshace al terminar y una familia inventada. Las pantallas se prueban con un servidor simulado. Las pruebas con cuentas reales las hace la familia.
 - Los archivos de prueba eran temporales y no están guardados.
-- Si cambia `ejercicios.js` de Matemáticas, la función `examen` tiene su propia copia y se actualiza aparte.
+- Si cambian los generadores de Matemáticas, la función `examen` tiene su propia copia (`matematicas.js`): se arma con `armar-matematicas.sh` y se actualiza aparte.
 - Las preguntas de los demás exámenes están solo en la tabla `banco_examen`. Nunca se copian en GitHub. La identidad de género no entra en ningún examen.
 - El esquema `respaldo` guarda copias de seguridad cerradas. El papá decidió dejar solo la más reciente; el estado está en el issue 21.
 - Antes de cada cambio en la base de datos: aprobación del papá, copia y ensayo.

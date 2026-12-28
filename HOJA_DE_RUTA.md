@@ -22,11 +22,11 @@ Actualizada el 28 de diciembre de 2026. "👨" significa que lo hace o lo decide
 | B5 | Zona de padres | 🟡 Falta confirmarla en el celular |
 | C1 | Examen corregido por el servidor | 🟡 Funciona para todos los cursos con contenido. Falta que un adulto revise las preguntas y que un alumno rinda uno |
 | C2 | Certificado para imprimir y zona de padres | 🟡 Hecho y probado con una familia inventada (`certificado.html`). Falta imprimir uno de verdad y comparar el código |
-| C3 | Más niveles (primero 1.º de secundaria) y cursos | 🟡 20 exámenes en `examen.html`. Falta que un adulto revise las 737 preguntas nuevas |
+| C3 | Más niveles (primero 1.º de secundaria) y cursos | 🟡 21 exámenes en `examen.html`, con las lecciones agregadas el 28 de diciembre y los 17 temas de Matemáticas. Falta que un adulto revise las 1.191 preguntas del banco |
 | D1 | Comparar los temas con los del colegio | ⬜ |
 | D2, D3 | Matemáticas: geometría, potencias, álgebra y ecuaciones | 🟡 Hecho, con las respuestas comprobadas por otro programa. Falta que un adulto revise una hoja de cada tema |
-| D4 | Inglés: camino por curso y más frases | 🟡 Hecho y probado con un servidor simulado. Falta que un adulto que sepa inglés revise las frases nuevas |
-| D5 | Caligrafía: camino por curso | ✅ Eliges tu curso y te propone una hoja. Falta imprimir una y medirla (fase A3) |
+| D4 | Inglés: camino por curso y más frases | 🟡 Hecho y probado con un servidor simulado. Desde el 28 de diciembre tiene 46 lecciones (35 por tema y 11 de gramática). Falta que un adulto que sepa inglés revise las frases y las lecciones |
+| D5 | Caligrafía: camino por curso | ✅ Eliges tu curso y te propone una hoja. También enseña la postura y el trazo de cada letra. Falta imprimir una y medirla (fase A3) |
 | D8 | Ciencias Naturales v1, ampliado a 47 lecciones con material para aprender | 🟡 Hecho y probado con un servidor simulado. Falta que un adulto revise las lecciones y preguntas, y probarlo de verdad |
 | D6 | Lenguaje, según el plan de Bolivia y ampliado con el de Argentina | 🟡 Publicado y probado con un servidor simulado. Falta que un adulto lea las preguntas, explicaciones y lecturas |
 | D7 | Ciencias Sociales: 43 lecciones, de 5.º de primaria a 2.º de secundaria | 🟡 Hecho y probado con un servidor simulado. Falta que un adulto revise las lecciones y preguntas, y probarlo de verdad |
@@ -141,6 +141,7 @@ Los temas salen del plan oficial (RM 1040/2022), leído en Docentes App: [secund
 🟡 Publicada y ampliada a 16 lecciones, probada con un servidor simulado. Falta que un adulto la lea y que un alumno haga una ronda con su cuenta.
 
 - **Un solo nivel, abierto a todos:** temas para 1.º de secundaria, y algunos de cursos más altos en versión sencilla, explicados desde cero para que también los siga un alumno de primaria.
+- **Primero aprender, después practicar:** cada lección lleva explicación desde cero, fórmulas explicadas, un ejemplo resuelto por cada tipo de problema, errores comunes y enlaces gratuitos para saber más.
 - **5 grupos:** medir; movimiento y fuerzas; energía y calor; sonido y luz; electricidad e imanes.
 - **De dónde salen:** la base es Bolivia. Movimiento, fuerzas, presión y circuitos vienen de España, y las leyes de Newton, de España y Argentina. Cada lección lo dice, y el `README.md` del curso tiene los enlaces.
 - 👨 **Qué leer primero:** la seguridad en las dos lecciones de electricidad y los experimentos de "Prueba en casa". La lista completa está en el `README.md` del curso.
@@ -149,9 +150,9 @@ Los temas salen del plan oficial (RM 1040/2022), leído en Docentes App: [secund
 
 Estado: 🟡 primera versión hecha y probada con un servidor simulado. Falta que un adulto revise las lecciones, preguntas y experimentos, y que un alumno haga una ronda con su cuenta.
 
-El nivel es de 1.º de secundaria, explicado desde cero, y los alumnos de primaria ven todo. Tiene 9 lecciones del plan de Bolivia y 6 "para saber más" del currículo de España, todas con práctica, además de tabla periódica, 12 experimentos sin fuego y hojas.
+El nivel es de 1.º de secundaria, explicado desde cero, y los alumnos de primaria ven todo. Tiene 9 lecciones del plan de Bolivia y 6 "para saber más" del currículo de España, todas con práctica, además de tabla periódica, 12 experimentos sin fuego y hojas. Cada lección enseña antes de practicar: explicación ampliada, dibujo, ejemplos diarios, ejercicios resueltos paso a paso, errores comunes y enlaces comprobados.
 
-👨 **Por leer:** las lecciones 10 a 15 y, con más cuidado, la 15 (seguridad en casa, monóxido de carbono) y los 12 experimentos, antes de hacerlos. El `README.md` del curso compara los temas con los Planes y Programas 2023: en 1.º y 2.º están dentro de Ciencias Naturales, y Química es una materia aparte desde 3.º.
+👨 **Por leer:** el material nuevo de cada lección, las lecciones 10 a 15 y, con más cuidado, la 15 (seguridad en casa, monóxido de carbono) y los 12 experimentos, antes de hacerlos. El `README.md` del curso compara los temas con los Planes y Programas 2023: en 1.º y 2.º están dentro de Ciencias Naturales, y Química es una materia aparte desde 3.º.
 
 ### 🌱 Ciencias Naturales: `curso_de_naturales`
 
@@ -199,7 +200,9 @@ Los temas salen del plan oficial (RM 1040/2022), leído en [Docentes App](https:
 
 **Propuesta propia:** el mapa, las fichas y las preguntas de departamentos salen en los cuatro cursos.
 
-👨 **Por leer:** las 43 lecciones necesitan la revisión de un adulto. Empieza por las delicadas: violencia y acoso escolar (6.º), economía (6.º), Litoral, Chaco y Estado Plurinacional (5.º), y el debate sobre la colonia (2.º de secundaria).
+**Para aprender antes de practicar:** cada lección tiene palabras clave, explicación más a fondo, un caso, una pregunta resuelta y enlaces en español; casi todas llevan línea del tiempo o mapa. Las fichas de los departamentos suman historia, gente, un truco y un reto. La hoja impresa trae una página "Para aprender más".
+
+👨 **Por leer:** las 43 lecciones y su material nuevo necesitan la revisión de un adulto. Empieza por las delicadas: violencia y acoso escolar (6.º), economía (6.º), Litoral, Chaco y Estado Plurinacional (5.º), y el debate sobre la colonia (2.º de secundaria).
 
 ### 🖨️ Cómo hacer las hojas imprimibles
 
