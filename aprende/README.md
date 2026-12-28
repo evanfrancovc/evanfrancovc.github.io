@@ -10,3 +10,7 @@ Páginas cortas para entender las herramientas del proyecto. Las reglas para cre
 | Sesión, contraseña y `localStorage` | B2 | ⬜ |
 | Carpetas, archivos y extensiones en Windows | Cuando se trabaje en la PC | ⬜ |
 | Por qué el servidor corrige el examen | C1 | ⬜ |
+
+## Creados
+
+- [Cuentas y permisos](tipos-de-cuenta.html) (28 de diciembre de 2026)

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aprende: cuentas y permisos</title>
+<style>body{font-family:system-ui,sans-serif;max-width:640px;margin:0 auto;padding:16px;line-height:1.5}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:6px;text-align:left}summary{cursor:pointer;font-weight:700;margin-top:8px}</style>
+</head>
+<body>
+<p><a href="/">← Mis cursos</a></p>
+<h1>🔑 Cuentas y permisos (5 minutos)</h1>
+<h2>La idea</h2>
+<p><b>Identificarse</b> es decir quién eres (usuario y contraseña). Un <b>permiso</b> es lo que puedes hacer después. Son dos cosas distintas, como entrar a tu colegio y tener la llave de la sala de profesores.</p>
+<h2>En nuestro proyecto</h2>
+<table>
+<tr><th>Tipo</th><th>Puede</th></tr>
+<tr><td>Administrador</td><td>Decir quién es padre y quién alumno, y crear padres</td></tr>
+<tr><td>Padre o madre</td><td>Crear a sus hijos, ver sus avances y cambiarles la contraseña</td></tr>
+<tr><td>Alumno</td><td>Estudiar y ver su propio avance</td></tr>
+</table>
+<p>Los permisos se comprueban <b>en el servidor</b>, no en la pantalla. Esconder un botón no basta, porque quien sabe usar el navegador puede intentar pedir las cosas sin botón. En Supabase esas reglas se llaman <b>RLS</b>.</p>
+<h2>Pruébalo sin riesgo</h2>
+<p>Entra con tu cuenta de alumno y busca la sección "Mis hijos". No debe aparecer.</p>
+<h2>Preguntas</h2>
+<details><summary>1. Si escondo un botón, ¿ya está protegido?</summary><p>No. El servidor también tiene que comprobar el permiso.</p></details>
+<details><summary>2. ¿Puede un padre ver a los hijos de otro?</summary><p>No. La base de datos solo le entrega los suyos.</p></details>
+<details><summary>3. ¿Por qué no compartir contraseñas?</summary><p>Porque el sistema creerá que la otra persona eres tú, con tus permisos y tu avance.</p></details>
+</body>
+</html>

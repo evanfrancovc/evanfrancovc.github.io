@@ -1,5 +1,7 @@
 # Diseño de cuentas, familias y certificados
 
+> **Actualización del 28 de diciembre:** la familia decidió algo distinto a la recomendación de abajo. **Ya está construido** con tres tipos de cuenta: administrador, padre y alumno. Cada alumno entra con su propio usuario (sin correo) y depende de su padre. La parte de cuentas y tablas de este documento y de `sql/propuesta_cuentas.sql` queda como historia: **no ejecutes ese SQL**. La parte de certificados sigue siendo una propuesta y habrá que adaptarla.
+
 Propuesta del 28 de diciembre de 2026. **Todavía no se aplicó nada.** 👨 El papá debe leerla y aprobarla.
 
 "Multitenant" significa que muchas familias usan el mismo sistema, pero cada una ve solo lo suyo.

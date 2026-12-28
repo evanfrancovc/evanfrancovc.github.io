@@ -1,3 +1,4 @@
+-- NO EJECUTAR: el diseño de cuentas cambió. Ver ../DISENO_CUENTAS.md
 -- ============================================================
 -- PROPUESTA. NO EJECUTADA EN SUPABASE.
 -- 👨 Antes de usarla: leerla juntos, guardar una copia de las tablas

@@ -5,26 +5,184 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mis cursos</title>
 <style>
-body{font-family:system-ui,sans-serif;background:#f3f1ff;color:#221d3f;margin:0;padding:24px 16px}
-main{max-width:640px;margin:0 auto}
-ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-.curso{display:block;height:100%;box-sizing:border-box;background:#fff;border:2px solid #dad5f5;border-radius:14px;padding:18px;text-decoration:none;color:inherit}
+body{font-family:system-ui,sans-serif;background:#f3f1ff;color:#221d3f;margin:0;padding:20px 16px}
+main{max-width:680px;margin:0 auto}
+.cursos{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.curso,.card{display:block;box-sizing:border-box;background:#fff;border:2px solid #dad5f5;border-radius:14px;padding:16px;text-decoration:none;color:inherit;margin-bottom:12px}
+.cursos .curso{margin:0}
 a.curso:hover,a.curso:focus{border-color:#5b45e0}
-.curso b{display:block;font-size:20px;margin-bottom:6px}
+.curso b{display:block;font-size:19px;margin-bottom:4px}
 .pronto{opacity:.55}
-p,span{color:#6a6590}
+.soft,.curso span{color:#6a6590;font-size:14px}
+label{display:block;font-weight:600;margin:10px 0 4px;font-size:14px}
+input,select,button{font:inherit;padding:10px;border-radius:10px;border:2px solid #dad5f5;background:#fff;color:inherit;width:100%;box-sizing:border-box}
+button{background:#5b45e0;color:#fff;border-color:#5b45e0;font-weight:700;margin-top:10px;cursor:pointer}
+button.sec{background:#fff;color:#5b45e0}
+button:disabled{opacity:.5}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.top button{width:auto;margin:0}
+summary{cursor:pointer;font-weight:700;padding:6px 0}
+h3{margin:0 0 4px}
 </style>
 </head>
 <body>
-<main>
- <h1>📚 Mis cursos</h1>
- <p>Elige qué quieres aprender hoy.</p>
- <ul>
-  <li><a class="curso" href="/curso_de_ingles/"><b>🇬🇧 Inglés</b><span>Juegos, exámenes y repaso de palabras.</span></a></li>
-  <li><a class="curso" href="/curso_de_caligrafia/"><b>✍️ Caligrafía</b><span>Hojas para imprimir y practicar tu letra.</span></a></li>
-  <li><a class="curso" href="/curso_de_matematicas/"><b>🔢 Matemáticas</b><span>Ejercicios en pantalla y hojas para imprimir.</span></a></li>
-  <li><div class="curso pronto"><b>📖 Lenguaje</b><span>Próximamente.</span></div></li>
- </ul>
-</main>
+<main id="app"><p>Cargando…</p></main>
+<script src="supabase.js"></script>
+<script>
+// La clave "publicable" es pública a propósito: protegen las reglas de la base de datos.
+const SUPA={url:"https://oizeqtqtycwjdfsuqzom.supabase.co",key:"sb_publishable_xFpOggjuQgqyo9Zgh63Nnw_ZYV11I-s"};
+const DOMINIO="@alumnos.escuela.invalid";
+const NIVELES={"5p":"5.º de primaria","6p":"6.º de primaria","1s":"1.º de secundaria","2s":"2.º de secundaria"};
+let sb=null;try{sb=window.supabase.createClient(SUPA.url,SUPA.key)}catch(e){}
+const app=document.getElementById("app");
+function el(tag,props,...kids){const n=Object.assign(document.createElement(tag),props||{});n.append(...kids);return n}
+const btn=(textContent,onclick,className)=>el("button",{type:"button",textContent,onclick,className:className||""});
+const p=(t,c)=>el("p",{textContent:t,className:c||""});
+function campo(etiqueta,props){const i=el("input",props||{});i.setAttribute("aria-label",etiqueta);return[el("label",{textContent:etiqueta}),i]}
+function opciones(etiqueta,lista,valor){const s=el("select",{});s.setAttribute("aria-label",etiqueta);lista.forEach(([v,t])=>s.add(new Option(t,v)));if(valor!=null)s.value=valor;return[el("label",{textContent:etiqueta}),s]}
+const estado=()=>{const s=p("","soft");s.setAttribute("role","status");return s};
+
+function cursos(){
+ const c=(href,titulo,desc)=>el(href?"a":"div",href?{href,className:"curso"}:{className:"curso pronto"},el("b",{textContent:titulo}),el("span",{textContent:desc}));
+ return el("div",{className:"cursos"},
+  c("/curso_de_ingles/","🇬🇧 Inglés","Juegos, exámenes y repaso de palabras."),
+  c("/curso_de_matematicas/","🔢 Matemáticas","Ejercicios en pantalla y hojas para imprimir."),
+  c("/curso_de_caligrafia/","✍️ Caligrafía","Hojas para imprimir y practicar tu letra."),
+  c(null,"📖 Lenguaje","Próximamente."));
+}
+// Llama a la función del servidor y devuelve el mensaje de error, o "" si salió bien.
+async function pedir(body){
+ try{
+  const {data,error}=await sb.functions.invoke("cuentas",{body});
+  if(!error)return data&&data.ok?"":"No se pudo completar.";
+  try{return (await error.context.json()).error||"No se pudo completar."}catch(e){return"No hay conexión con el servidor."}
+ }catch(e){return"No hay conexión con el servidor."}
+}
+// Formulario pequeño: botón que envía y muestra el error.
+function enviar(texto,armar){
+ const s=estado();
+ const b=btn(texto,async()=>{b.disabled=true;s.textContent="Guardando…";const m=await pedir(armar());b.disabled=false;if(m)s.textContent=m;else{await inicio("✅ Listo.")}});
+ return[b,s];
+}
+
+function entrada(mensaje,alta){
+ const [l1,quien]=campo(alta?"Correo del adulto":"Usuario o correo",{type:"text",autocomplete:"username",autocapitalize:"none",spellcheck:false});
+ const [l2,clave]=campo("Contraseña (mínimo 8)",{type:"password",autocomplete:alta?"new-password":"current-password"});
+ const [l0,apodo]=campo("Apodo (2 a 20 letras)",{type:"text",maxLength:20});
+ const s=estado();s.textContent=mensaje||"";
+ const b=btn(alta?"Crear cuenta de adulto":"Entrar",ir);
+ async function ir(){
+  let u=quien.value.trim().toLowerCase();const nick=apodo.value.trim();
+  if(!u||clave.value.length<8){s.textContent="Escribe el usuario y una contraseña de 8 letras o más.";return}
+  if(alta&&(nick.length<2||!/^\S+@\S+\.\S+$/.test(u))){s.textContent="Escribe un apodo y un correo válido.";return}
+  if(!u.includes("@"))u+=DOMINIO;
+  b.disabled=true;s.textContent="Un momento…";
+  const r=alta?await sb.auth.signUp({email:u,password:clave.value,options:{data:{nickname:nick}}}):await sb.auth.signInWithPassword({email:u,password:clave.value});
+  b.disabled=false;
+  if(r.error){const c=r.error.code;s.textContent=c==="invalid_credentials"?"Usuario o contraseña incorrectos.":c==="signup_disabled"?"El registro está desactivado. Pide tu cuenta al administrador.":c==="user_already_exists"?"Ese correo ya tiene cuenta.":"No se pudo entrar. Revisa tu internet.";return}
+  if(!r.data.session){s.textContent="Revisa tu correo para confirmar la cuenta.";return}
+  await inicio();
+ }
+ [apodo,quien,clave].forEach(i=>i.addEventListener("keydown",e=>{if(e.key==="Enter")ir()}));
+ app.replaceChildren(el("h1",{textContent:"📚 Mis cursos"}),
+  el("div",{className:"card"},el("h3",{textContent:alta?"Cuenta nueva de padre o madre":"Entrar"}),...(alta?[l0,apodo]:[]),l1,quien,l2,clave,b,s,
+   btn(alta?"← Ya tengo cuenta":"Soy adulto y no tengo cuenta",()=>entrada("",!alta),"sec")),
+  p("También puedes estudiar sin cuenta: toca un curso.","soft"),cursos());
+}
+
+function resumen(filas){
+ const caja=el("div",{});
+ const fecha=f=>new Date(f).toLocaleDateString("es-BO");
+ const en=filas.find(f=>f.course==="ingles"),ma=filas.find(f=>f.course==="matematicas");
+ if(en){const d=en.data||{},n=o=>Object.keys(o||{}).length;
+  caja.append(p(`🇬🇧 Inglés (${fecha(en.updated_at)}): ⭐ ${d.xp||0} puntos · ${n(d.learned)} palabras · niveles aprobados ${n(d.passed)}/3 · bloques Top 400 ${d.tpass||0}/8 · gramática ${Object.values(d.gram||{}).filter(g=>g.passed).length}/3 · prueba final ${d.final&&d.final.passed?"✅":"pendiente"}`));
+ }else caja.append(p("🇬🇧 Inglés: todavía sin avance.","soft"));
+ const rondas=(ma&&ma.data&&ma.data.rondas)||[];
+ if(rondas.length){
+  caja.append(p(`🔢 Matemáticas (${fecha(ma.updated_at)}): ${rondas.length} rondas. Últimas:`));
+  const temas={enteros:"Enteros",operaciones:"4 operaciones",fracciones:"Fracciones",proporciones:"Regla de tres y %",mezclado:"Mezclado"},niv=Object.values(NIVELES);
+  caja.append(el("ul",{},...rondas.slice(-5).reverse().map(r=>el("li",{className:"soft",textContent:`${fecha(r.f)} · ${niv[r.nivel]||""} · ${temas[r.tema]||r.tema}: ${r.bien}/${r.total}`}))));
+ }else caja.append(p("🔢 Matemáticas: todavía sin rondas.","soft"));
+ caja.append(p("Estos resultados los anota el juego: sirven para acompañar, no son certificados.","soft"));
+ return caja;
+}
+
+function zonaPadres(yo,cuentas,apodos,avances){
+ const hijos=cuentas.filter(c=>c.padre_id===yo);
+ const niv=Object.entries(NIVELES);
+ const caja=el("section",{},el("h2",{textContent:"👨‍👩‍👧 Mis hijos"}));
+ if(!hijos.length)caja.append(p("Todavía no hay alumnos. Créalos abajo.","soft"));
+ hijos.forEach(h=>{
+  const [ln,niveles]=opciones("Curso",niv,h.nivel||"6p");
+  const [lc,clave]=campo("Contraseña nueva",{type:"password",autocomplete:"new-password"});
+  caja.append(el("div",{className:"card"},el("h3",{textContent:apodos.get(h.id)||"Alumno"}),p((h.usuario?`Usuario: ${h.usuario} · `:"Entra con su correo · ")+(NIVELES[h.nivel]||"curso sin elegir"),"soft"),
+   resumen(avances.filter(a=>a.user_id===h.id)),
+   el("details",{},el("summary",{textContent:"Cambiar curso o contraseña"}),ln,niveles,...enviar("Guardar curso",()=>({accion:"cambiar_nivel",id:h.id,nivel:niveles.value})),lc,clave,...enviar("Cambiar contraseña",()=>({accion:"cambiar_clave",id:h.id,clave:clave.value})))));
+ });
+ const [l1,usuario]=campo("Usuario (sin espacios ni tildes)",{type:"text",maxLength:20,autocapitalize:"none",spellcheck:false,autocomplete:"off"});
+ const [l2,apodo]=campo("Apodo",{type:"text",maxLength:20,autocomplete:"off"});
+ const [l3,clave]=campo("Contraseña (mínimo 8)",{type:"password",autocomplete:"new-password"});
+ const [l4,nivel]=opciones("Curso",niv,"6p");
+ caja.append(el("details",{className:"card"},el("summary",{textContent:"➕ Crear cuenta de un hijo"}),p("No necesita correo. No uses su nombre completo.","soft"),l1,usuario,l2,apodo,l3,clave,l4,nivel,...enviar("Crear cuenta",()=>({accion:"crear_alumno",usuario:usuario.value,apodo:apodo.value,clave:clave.value,nivel:nivel.value}))));
+ return caja;
+}
+
+function zonaAdmin(yo,cuentas,apodos){
+ const porId=new Map(cuentas.map(c=>[c.id,c]));
+ const padres=cuentas.filter(c=>c.rol==="padre").map(c=>[c.id,apodos.get(c.id)||"Padre"]);
+ const tipo=c=>!c?"sin tipo":[c.es_admin?"administrador":"",c.rol==="padre"?"padre":c.rol==="alumno"?"alumno de "+(apodos.get(c.padre_id)||"nadie"):""].filter(Boolean).join(" y ")||"sin tipo";
+ const caja=el("section",{},el("h2",{textContent:"🛠️ Administración"}));
+ [...apodos].forEach(([id,nick])=>{
+  const c=porId.get(id);
+  const fila=el("details",{className:"card"},el("summary",{textContent:`${nick} · ${tipo(c)}`}));
+  if(c&&c.es_admin&&id!==yo)fila.append(p("Es administrador: no se cambia desde aquí.","soft"));
+  else{
+   const [lr,rol]=opciones("Tipo",id===yo?[["padre","Padre o madre"]]:[["padre","Padre o madre"],["alumno","Alumno"]],c&&c.rol||"padre");
+   const [lp,padre]=opciones("Padre (si es alumno)",padres,c&&c.padre_id||undefined);
+   const [ln,nivel]=opciones("Curso (si es alumno)",Object.entries(NIVELES),c&&c.nivel||"6p");
+   fila.append(lr,rol,lp,padre,ln,nivel,...enviar("Guardar tipo",()=>({accion:"asignar",id,rol:rol.value,padre:padre.value,nivel:rol.value==="alumno"?nivel.value:""})));
+  }
+  caja.append(fila);
+ });
+ const [l1,correo]=campo("Correo",{type:"email",autocomplete:"off"});
+ const [l2,apodo]=campo("Apodo",{type:"text",maxLength:20,autocomplete:"off"});
+ const [l3,clave]=campo("Contraseña (mínimo 8)",{type:"password",autocomplete:"new-password"});
+ caja.append(el("details",{className:"card"},el("summary",{textContent:"➕ Crear cuenta de otro padre"}),l1,correo,l2,apodo,l3,clave,...enviar("Crear padre",()=>({accion:"crear_padre",correo:correo.value,apodo:apodo.value,clave:clave.value}))));
+ return caja;
+}
+
+async function salir(){
+ // Solo cierra la sesión en este dispositivo.
+ try{await sb.auth.signOut({scope:"local"})}catch(e){}
+ entrada();
+}
+async function inicio(aviso){
+ let user=null;
+ try{const {data}=await sb.auth.getSession();user=data&&data.session&&data.session.user}catch(e){}
+ if(!user){entrada();return}
+ const nick=(user.user_metadata&&user.user_metadata.nickname)||"Mi cuenta";
+ try{
+  const c=await sb.from("cuentas").select("*");if(c.error)throw c.error;
+  const mia=c.data.find(x=>x.id===user.id);
+  const pr=await sb.from("profiles").select("id,nickname");if(pr.error)throw pr.error;
+  const apodos=new Map(pr.data.map(x=>[x.id,x.nickname]));
+  // Las cuentas nuevas todavía no tienen perfil: se crea aquí.
+  if(!apodos.has(user.id)){const r=await sb.from("profiles").insert({id:user.id,nickname:nick});if(!r.error)apodos.set(user.id,nick)}
+  const ids=[user.id,...c.data.filter(x=>x.padre_id===user.id).map(x=>x.id)];
+  const a=await sb.from("progress").select("user_id,course,data,updated_at").in("user_id",ids);if(a.error)throw a.error;
+  const tipo=!mia?"sin tipo todavía":[mia.es_admin?"Administrador":"",mia.rol==="padre"?"Padre o madre":mia.rol==="alumno"?"Alumno · "+(NIVELES[mia.nivel]||""):""].filter(Boolean).join(" · ");
+  const partes=[el("div",{className:"top"},el("div",{},el("b",{textContent:"👤 "+(apodos.get(user.id)||nick)}),el("div",{className:"soft",textContent:tipo})),btn("🚪 Salir",salir,"sec")),
+   el("h1",{textContent:"📚 Mis cursos"}),...(aviso?[p(aviso)]:[]),cursos()];
+  if(!mia)partes.push(el("div",{className:"card"},p("Tu cuenta todavía no tiene tipo. El administrador debe decir si eres padre o alumno.")));
+  if(mia&&mia.rol==="padre")partes.push(zonaPadres(user.id,c.data,apodos,a.data));
+  if(mia&&mia.es_admin)partes.push(zonaAdmin(user.id,c.data,apodos));
+  if(!mia||mia.rol!=="padre")partes.push(el("h2",{textContent:"Mi avance"}),el("div",{className:"card"},resumen(a.data.filter(x=>x.user_id===user.id))));
+  app.replaceChildren(...partes);
+ }catch(e){
+  app.replaceChildren(el("h1",{textContent:"📚 Mis cursos"}),p("No pude cargar tu cuenta. Revisa tu internet."),btn("Reintentar",()=>inicio()),btn("🚪 Salir",salir,"sec"),cursos());
+ }
+}
+if(sb)inicio();else app.replaceChildren(el("h1",{textContent:"📚 Mis cursos"}),cursos());
+</script>
 </body>
 </html>
