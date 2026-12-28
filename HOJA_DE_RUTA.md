@@ -13,7 +13,7 @@ Actualizada el 28 de diciembre de 2026. "👨" significa que lo hace o lo decide
 | Fase | Qué es | Estado |
 |---|---|---|
 | A1 | Proteger las cuentas | 🟡 Registro apagado y botones de crear cuenta quitados. Falta la privacidad del correo en GitHub y leer los términos |
-| A2 | Inglés: salir y abrir sin internet | 🟡 "Salir" ya cierra solo ese dispositivo. Falta abrir la cuenta sin internet |
+| A2 | Inglés: salir y abrir sin internet | 🟡 "Salir" ya cierra solo ese dispositivo. Los otros seis cursos ya guardan lo jugado sin internet. Falta abrir la cuenta de Inglés sin internet |
 | A3 | Pruebas de verdad e impresión | ⬜ |
 | B1 | Tres tipos de cuenta | ✅ |
 | B2 | Entrada en la página principal | ✅ |
@@ -21,7 +21,7 @@ Actualizada el 28 de diciembre de 2026. "👨" significa que lo hace o lo decide
 | B4 | Matemáticas por alumno | 🟡 Cada alumno ve solo su curso. Falta probarlo de verdad |
 | B5 | Zona de padres | 🟡 Falta confirmarla en el celular |
 | C1 | Examen corregido por el servidor | 🟡 Matemáticas 6.º. Falta que un adulto revise un ejemplo y que un alumno lo rinda |
-| C2 | Certificado para imprimir y zona de padres | 🟡 La zona de padres muestra exámenes y certificados (probado con un servidor simulado). Falta imprimir el certificado |
+| C2 | Certificado para imprimir y zona de padres | 🟡 La zona de padres muestra exámenes y certificados, y ahí el papá escribe el nombre de cada hijo (probado con un servidor simulado). Falta imprimir el certificado |
 | C3 | Más niveles (primero 1.º de secundaria) y cursos | ⬜ |
 | D1–D5 | Más contenido | ⬜ |
 | D8 | Ciencias Naturales v1 | 🟡 Hecho y probado con un servidor simulado. Falta que un adulto revise las lecciones y preguntas, y probarlo de verdad |
@@ -81,9 +81,10 @@ Cada fase puede dejar **un** material corto en `aprende/`, en la página princip
 
 ## 4. Lo pendiente de seguridad
 
-- 👨 Revisar y quitar los permisos que sobran en `profiles` y `progress` (vienen puestos por defecto; las reglas RLS ya protegen las filas).
-- 👨 Quitar el permiso público de la función `rls_auto_enable`, que señala el asesor de Supabase.
-- 👨 Borrar las copias del esquema `respaldo` cuando el examen funcione.
+- ✅ Permisos que sobraban en `profiles`, `progress` y `rls_auto_enable`: quitados el 28 de diciembre de 2026.
+- 👨 Copias del esquema `respaldo`: el papá decidió dejar solo la más reciente (`progress_antes_ciencias`). El estado está en el issue 21 de este repositorio.
+- 👨 Correo privado en GitHub, verificación en dos pasos en GitHub y Supabase, y confirmación de correo en Supabase.
+- 👨 Aprobar el borrador de la página de privacidad antes de invitar a otras familias (issue 20).
 - 👨 Recuperar la contraseña por correo necesita SMTP y probablemente un dominio, que cuesta dinero.
 
 ## 5. Temas y consejos para cada curso
@@ -273,7 +274,7 @@ Fuentes: [límites](https://docs.github.com/en/pages/getting-started-with-github
 
 - **Un repositorio por curso.** Si uno se rompe, los demás siguen.
 - **Todos comparten origen**, es decir, el comienzo de la dirección web. Por eso comparten la cajita `localStorage` y pueden compartir la sesión ([MDN](https://developer.mozilla.org/en-US/docs/Web/Security/Same-origin_policy?lang=en)). También por eso no se publica ahí código ajeno.
-- **Lo común irá en la página principal**, en `comun/v1/`. Un cambio que pueda romper algo va en `v2`, para pasar los cursos de uno en uno. Esas direcciones no funcionan al abrir un archivo con doble clic: hace falta un servidor de prueba.
+- **Lo común va en la página principal**, en `comun/v1/`. Hoy está `avance.js`, que guarda el avance de seis cursos. Un cambio que pueda romper algo va en `v2`, para pasar los cursos de uno en uno. Esas direcciones no funcionan al abrir un archivo con doble clic: hace falta un servidor de prueba.
 - **Tablas nuevas:** necesitan RLS y permisos `grant`. Desde el 30 de octubre de 2026 [no se abren solas](https://supabase.com/changelog/45329-breaking-change-tables-not-exposed-to-data-and-graphql-api-automatically.md) a las aplicaciones.
 
 | Palabra | Qué es |

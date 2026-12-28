@@ -111,7 +111,6 @@ grant execute on function public.empezar_examen(uuid, text, text, int, int, json
 -- * Función public.rls_auto_enable() y aviso automático (event trigger) "ensure_rls":
 --   encienden RLS en cada tabla nueva de public. Nadie puede llamarla
 --   desde el navegador.
--- * Esquema "respaldo", cerrado para anon y authenticated, con tres copias hechas antes de los
---   exámenes: profiles_antes_c1, progress_antes_c1 y cuentas_antes_c1.
---   Y progress_antes_sociales, de antes de permitir el curso "sociales".
+-- * Esquema "respaldo", cerrado para anon y authenticated, con copias hechas antes de los cambios.
+--   La que se conserva es progress_antes_ciencias. El estado del borrado: issue 21.
 -- * Las funciones del servidor "cuentas" y "examen": ver la carpeta functions/.

@@ -6,7 +6,7 @@
 
 | Tipo | Qué hace | Qué se le agrega |
 |---|---|---|
-| [Proyecto nuevo (beta)](https://code.claude.com/docs/en/claude-projects) | Reparte el trabajo y cambia los repositorios | Los cuatro repositorios de GitHub |
+| [Proyecto nuevo (beta)](https://code.claude.com/docs/en/claude-projects) | Reparte el trabajo y cambia los repositorios | Los nueve repositorios de GitHub |
 | [Proyecto clásico](https://support.claude.com/en/articles/9519177) | Conversa usando archivos de consulta | Los archivos de la lista de abajo |
 
 **Recomendado:** el nuevo, si aparece en la cuenta. Es para planes de pago y puede no estar activado todavía. Cada tarea lee sola el `CLAUDE.md` de los repositorios agregados.
@@ -17,7 +17,7 @@ Copia y pega este texto:
 
 ```text
 Este proyecto crea una escuela de cursos web gratuita para una familia: Inglés,
-Caligrafía, Matemáticas y Lenguaje. Los cursos cubren desde 5.º de primaria hasta
+Caligrafía, Matemáticas, Lenguaje, Sociales, Naturales, Física y Química. Los cursos cubren desde 5.º de primaria hasta
 2.º de secundaria, con prioridad en 6.º de primaria y 1.º de secundaria.
 
 CON QUIÉN HABLAS
@@ -28,8 +28,7 @@ CON QUIÉN HABLAS
 
 DÓNDE ESTÁ TODO
 - <usuario>.github.io: página principal, reglas (CLAUDE.md) y documentos (docs/).
-- curso_de_ingles: juego de inglés.
-- curso_de_caligrafia y curso_de_matematicas: los otros cursos.
+- curso_de_...: un repositorio por curso (ocho).
 - Son públicos y todo lo que llega a la rama main se publica.
 
 CÓMO TRABAJAR
@@ -37,7 +36,8 @@ CÓMO TRABAJAR
 2. Trabaja en una sola fase. Di qué harás y cómo sabremos que está terminada.
 3. Usa HTML, CSS y JavaScript simples, sin paquetes que instalar.
 4. Prueba en computadora y celular. Di qué probaste y qué no.
-5. Muestra el resultado y pide permiso antes de publicar en main.
+5. Fusiona los pull requests cuando las pruebas de los agentes salgan bien. Si alguna falla o
+   no se pudo hacer, no fusiones y dilo. Lo que salga de las pruebas humanas va a issues.
 6. Actualiza la hoja de ruta al terminar.
 7. Da una recomendación, no una lista larga de opciones.
 

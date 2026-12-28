@@ -9,7 +9,7 @@ Comprobado el 28 de diciembre de 2026 en el código y en la estructura de Supaba
 | Tipo de cuenta | Cómo entra | Qué puede hacer |
 |---|---|---|
 | Administrador | Correo | Ver todas las cuentas, perfiles, exámenes y certificados; crear padres; decir quién es padre o alumno; cambiar el curso o la contraseña de otros que no sean administradores. No ve el avance de los hijos de otros |
-| Padre o madre | Correo | Crear a sus hijos, cambiar su curso o contraseña y ver su avance |
+| Padre o madre | Correo | Crear a sus hijos, cambiar su curso o contraseña, escribir el nombre de sus certificados y ver su avance |
 | Alumno | Usuario, sin correo (las cuentas antiguas, con su correo) | Estudiar, guardar su avance y rendir el examen de su curso |
 
 Una misma cuenta puede ser de administrador y de padre a la vez.
@@ -20,12 +20,16 @@ Una misma cuenta puede ser de administrador y de padre a la vez.
 |---|---|---|---|
 | `profiles` | Apodo | Cada uno el suyo, el padre los de sus hijos, el administrador todos | Cada uno el suyo, y el servidor |
 | `progress` | Avance, una fila por usuario y curso | Cada uno el suyo y el padre los de sus hijos | Cada uno el suyo |
-| `cuentas` | Tipo, padre, usuario y curso escolar | Cada uno la suya, el padre las de sus hijos, el administrador todas | Solo el servidor |
+| `cuentas` | Tipo, padre, usuario, curso escolar y nombre para el certificado | Cada uno la suya, el padre las de sus hijos, el administrador todas | Solo el servidor |
 | `intentos` | Exámenes empezados y entregados, con nota | El alumno, su padre y el administrador | Solo el servidor |
-| `certificados` | Código, título, apodo y nota | El alumno, su padre y el administrador | Solo el servidor |
+| `certificados` | Código, título, nombre (en la columna `apodo`) y nota | El alumno, su padre y el administrador | Solo el servidor |
 | `claves_examen` | Preguntas y respuestas correctas | Nadie desde el navegador | Solo el servidor |
 
 **El examen:** la función `examen` del servidor inventa 20 preguntas, da 30 minutos, corrige y crea el certificado desde 14 aciertos. Permite 5 intentos en 24 horas. Hoy solo existe para Matemáticas de 6.º de primaria.
+
+**El nombre del certificado:** lo escribe solo el papá o la mamá del alumno, en su zona. Ni el alumno ni otro administrador pueden cambiarlo. Si todavía falta, el alumno puede rendir igual: el certificado queda con el nombre pendiente y se completa solo cuando el papá lo escribe. Si el papá lo corrige, cambia en todos los certificados de ese hijo.
+
+**El límite diario:** lo cuenta la función `empezar_examen` de la base de datos, en un solo paso. Si hay un examen abierto, devuelve el mismo.
 
 **Lo que falta:** imprimir los certificados (fase C2) y tener más exámenes (fase C3).
 
@@ -148,7 +152,7 @@ Cuidados al crear exámenes:
 - Ten al menos 3 veces más preguntas que las que salen en un examen.
 - No edites una pregunta ya usada. Crea otra.
 - Los logros antiguos se muestran como "contados por el juego", no como certificados.
-- El certificado lleva el **apodo**. Al imprimir queda una línea para escribir el nombre a mano.
+- El certificado llevaba el apodo (cambiado el 28 de diciembre de 2026: ahora el nombre lo escribe el papá).
 
 ## Qué ve el papá
 
