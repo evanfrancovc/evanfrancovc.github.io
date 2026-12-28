@@ -25,7 +25,7 @@ Actualizada el 28 de diciembre de 2026. "👨" significa que lo hace o lo decide
 | C3 | Más niveles (primero 1.º de secundaria) y cursos | ⬜ |
 | D1–D5 | Más contenido | ⬜ |
 | D8 | Ciencias Naturales v1 | 🟡 Hecho y probado con un servidor simulado. Falta que un adulto revise las lecciones y preguntas, y probarlo de verdad |
-| D6 | Lenguaje v1 | 🟡 Hecho y probado con un servidor simulado. Falta que un adulto revise las palabras, preguntas y lecturas |
+| D6 | Lenguaje, según el plan de Bolivia y ampliado con el de Argentina | 🟡 Publicado y probado con un servidor simulado. Falta que un adulto lea las preguntas, explicaciones y lecturas |
 | D7 | Ciencias Sociales v1 | 🟡 Hecho y probado con un servidor simulado. Falta que un adulto revise las lecciones y preguntas, y probarlo de verdad |
 
 ## 2. 👨 Decisiones que faltan
@@ -166,7 +166,9 @@ Los temas de primaria salen de los textos escolares de [5.º](https://lapaz.bo/w
 - **Nivel 2, 6.º de primaria:** comprensión de lectura, modos del verbo, paréntesis, onomatopeyas, autobiografía y planificar un texto.
 - **Nivel 3, 1.º de secundaria:** tipos de descripción, metáfora y símil, lectura literal, inferencial y crítica, y clases de palabras.
 
-**Primera versión (fase D6):** en cada nivel, 40 palabras para tildes y 20 de letras difíciles con las mismas 5 cajas del inglés, 45 preguntas (signos, gramática y tipos de texto), 2 lecturas propias con 5 preguntas y hojas para imprimir.
+**Ya hecho (fase D6), en cada nivel:** 60 palabras para tildes y 30 de letras difíciles con las 5 cajas del inglés, 116 preguntas de seis temas, una explicación corta por tema, 6 lecturas propias con 5 preguntas y 3 hojas para escribir. La tabla de temas y sus fuentes está en `TEMAS.md` de ese repositorio.
+
+**👨 Para leer un adulto:** primero las 24 lecturas y los temas de literatura y lengua boliviana (autores, fechas y lenguas); después las explicaciones y las preguntas.
 
 **Cuidado con los textos:** escribe lecturas propias o usa obras con permiso. No copies páginas de libros escolares. Una computadora puede corregir tildes, pero una redacción necesita que la lea una persona.
 
