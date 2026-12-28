@@ -55,6 +55,7 @@ function cursos(){
  return el("div",{},el("div",{className:"cursos"},
   c("/curso_de_ingles/","🇬🇧 Inglés","Juegos, exámenes y repaso de palabras."),
   c("/curso_de_matematicas/","🔢 Matemáticas","Ejercicios en pantalla y hojas para imprimir."),
+  c("/curso_de_naturales/","🌱 Ciencias Naturales","Lecciones, dibujos, juegos, experimentos y hojas."),
   c("/curso_de_caligrafia/","✍️ Caligrafía","Hojas para imprimir y practicar tu letra."),
   c("/curso_de_lenguaje/","📖 Lenguaje","Tildes, ortografía, gramática, lecturas y hojas.")),aprende());
 }
@@ -108,6 +109,12 @@ function resumen(filas){
   const temas={enteros:"Enteros",operaciones:"4 operaciones",fracciones:"Fracciones",proporciones:"Regla de tres y %",mezclado:"Mezclado"},niv=Object.values(NIVELES);
   caja.append(el("ul",{},...rondas.slice(-5).reverse().map(r=>el("li",{className:"soft",textContent:`${fecha(r.f)} · ${niv[r.nivel]||""} · ${temas[r.tema]||r.tema}: ${r.bien}/${r.total}`}))));
  }else caja.append(p("🔢 Matemáticas: todavía sin rondas.","soft"));
+ const na=filas.find(f=>f.course==="naturales"),naturales=(na&&na.data&&na.data.rondas)||[];
+ if(naturales.length){
+  caja.append(p(`🌱 Naturales (${fecha(na.updated_at)}): ${naturales.length} rondas. Últimas:`));
+  const temas={mezclado:"Mezclado",repaso:"Repaso",ordenar:"Ordenar pasos",dpisos:"Dibujo: pisos ecológicos",datmosfera:"Dibujo: atmósfera",dcelula:"Dibujo: célula",dluna:"Dibujo: fases de la Luna",pisos:"Pisos ecológicos",agua:"Ciclo del agua",respirar:"Respiración y circulación",digestion:"Digestión",fotosintesis:"Fotosíntesis",solluna:"Sol, Tierra y Luna",pubertad:"Pubertad y hormonas",niveles:"Célula y cuerpo",microbios:"Microorganismos",desastres:"Riesgos y desastres",cadena:"Cadena trófica",atmosfera:"Atmósfera y planetas",universo:"Universo",vida:"Seres vivos",clasificar:"Clasificación",celula:"Célula",suelo:"Tierra y suelo",relaciones:"Relaciones entre especies",nutricion:"Nutrición",problemas:"Problemas de nutrición",sentidos:"Sentidos",eclipses:"Eclipses y mareas",energia:"Energía en la vida",biomas:"Biomas de Bolivia"},niv=Object.values(NIVELES);
+  caja.append(el("ul",{},...naturales.slice(-5).reverse().map(r=>el("li",{className:"soft",textContent:`${fecha(r.f)} · ${niv[r.nivel]||""} · ${temas[r.tema]||r.tema}: ${r.bien}/${r.total}`}))));
+ }else caja.append(p("🌱 Naturales: todavía sin rondas.","soft"));
  const le=filas.find(f=>f.course==="lenguaje"),leidas=(le&&le.data&&le.data.rondas)||[];
  if(leidas.length){
   caja.append(p(`📖 Lenguaje (${fecha(le.updated_at)}): ${leidas.length} rondas. Últimas:`));

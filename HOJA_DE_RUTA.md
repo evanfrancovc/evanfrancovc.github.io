@@ -24,6 +24,7 @@ Actualizada el 28 de diciembre de 2026. "👨" significa que lo hace o lo decide
 | C2 | Certificado para imprimir y zona de padres | 🟡 La zona de padres muestra exámenes y certificados (probado con un servidor simulado). Falta imprimir el certificado |
 | C3 | Más niveles (primero 1.º de secundaria) y cursos | ⬜ |
 | D1–D5 | Más contenido | ⬜ |
+| D8 | Ciencias Naturales v1 | 🟡 Hecho y probado con un servidor simulado. Falta que un adulto revise las lecciones y preguntas, y probarlo de verdad |
 | D6 | Lenguaje v1 | 🟡 Hecho y probado con un servidor simulado. Falta que un adulto revise las palabras, preguntas y lecturas |
 
 ## 2. 👨 Decisiones que faltan
@@ -64,6 +65,7 @@ Se puede intercalar con B y C cuando apetezca cambiar de tema.
 | **D3** | Matemáticas: potencias, álgebra y ecuaciones | M | Igual que D2, para 1.º y 2.º de secundaria |
 | **D4** | Inglés: camino sugerido por nivel, más frases y "aprendida" solo desde la caja 3 | M | Cada nivel dice por dónde empezar, y un adulto que sabe inglés revisó las frases nuevas |
 | **D5** | Caligrafía: camino sugerido por nivel | P | Eliges tu curso y te propone una hoja |
+| **D8** | Ciencias Naturales v1: 6 temas, un dibujo, juegos y un experimento por curso | M | Un adulto revisó las lecciones y preguntas, y un alumno hizo una ronda con su cuenta |
 | **D6** | Lenguaje v1: 40 palabras con tilde y una lectura. 👨 Crear el repositorio | M | Un adulto revisó las palabras y la lectura, y hay contenido para los cuatro niveles |
 
 ### E. Más adelante
@@ -122,6 +124,19 @@ El 6.º de primaria no la muestra como tema en su índice, así que los niveles 
 **Mezcla los temas.** En un estudio con 63 estudiantes de séptimo grado, quienes practicaron mezclado sacaron 65 en promedio, contra 29 del otro grupo, en problemas de pendiente evaluados 30 días después ([What Works Clearinghouse](https://ies.ed.gov/ncee/wwc/Study/89950)).
 
 **Las hojas:** el programa inventa los números y calcula las respuestas, que van en una página aparte. Muestra un "número de hoja" para volver a imprimir la misma.
+
+### 🌱 Ciencias Naturales: `curso_de_naturales`
+
+Los temas de primaria salen de los textos escolares de [5.º](https://lapaz.bo/wp-content/uploads/2026/01/5to-ano-de-escolaridad-2025.pdf) y [6.º](https://lapaz.bo/wp-content/uploads/2026/01/6to-ano-de-escolaridad-2025.pdf) de 2025. Los de secundaria, del plan oficial (RM 1040/2022), leído en Docentes App: [1.º](https://www.docentes.app/contenidos/secundaria/ciencias-naturales-biologia-geografia/1/1) y [2.º](https://www.docentes.app/contenidos/secundaria/ciencias-naturales-biologia-geografia/2/1). No pudimos abrir el plan en la web del Ministerio.
+
+- **5.º de primaria:** pisos ecológicos, ciclo del agua, respiración y circulación, digestión, fotosíntesis, y Sol, Tierra y Luna.
+- **6.º de primaria:** pubertad y hormonas, niveles de organización, microorganismos, residuos y desastres, cadena trófica, atmósfera y planetas.
+- **1.º de secundaria:** universo, seres vivos, clasificación, célula, suelo, relaciones entre especies.
+- **2.º de secundaria:** nutrición, sus problemas, sentidos, eclipses y mareas, flujo de energía, biomas.
+
+**Propuesta propia:** los dibujos, los juegos de ordenar y los experimentos, y qué temas del plan entraron primero.
+
+**Lo que falta del plan:** en 5.º, sistemas reproductores, medicina natural y emergencias. En 6.º, nutrientes, drogas, cuencas, biodiversidad, sistemas de agua y reproducción de plantas. En secundaria, 👨 decide si se agrega sexualidad y reproducción humana. Mezclas, tabla periódica, medidas, calor y energía eléctrica van en Física y Química.
 
 ### 📖 Lenguaje: `curso_de_lenguaje`
 

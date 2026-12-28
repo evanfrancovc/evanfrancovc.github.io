@@ -12,6 +12,7 @@ Proyecto educativo familiar y gratuito: una página principal y varios cursos we
 | `curso_de_ingles` | Juego de inglés | Supabase y `localStorage` |
 | `curso_de_caligrafia` | Hojas para imprimir | Ninguno |
 | `curso_de_matematicas` | Pantalla y hojas | Supabase y `localStorage` |
+| `curso_de_naturales` | Lecciones, dibujos, juegos, experimentos y hojas | Supabase y `localStorage` (prefijo `naturales:`) |
 | `curso_de_lenguaje` | Pantalla, lecturas y hojas | Supabase y `localStorage` |
 
 - Son páginas de HTML, CSS y JavaScript simples: sin instalar paquetes y sin paso de compilación. Mantenlo así.
