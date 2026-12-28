@@ -121,7 +121,7 @@ function resumen(filas){
  Object.entries(RONDAS).forEach(([id,[titulo,temas]])=>{
   const f=filas.find(x=>x.course===id),d=f&&f.data||{},rondas=d.rondas||[],leidas=Object.keys(d.leidas||{}).length;
   if(!rondas.length&&!leidas){sin.push(titulo);return}
-  activos.push(curso(titulo,f,[leidas?`${leidas}/16 lecciones leídas`:"",rondas.length?cuantas(rondas.length,"ronda","rondas"):""].filter(Boolean).join(" · "),
+  activos.push(curso(titulo,f,[leidas?(id==="lenguaje"?cuantas(leidas,"lección leída","lecciones leídas"):`${leidas}/16 lecciones leídas`):"",rondas.length?cuantas(rondas.length,"ronda","rondas"):""].filter(Boolean).join(" · "),
    el("ul",{},...rondas.slice(-5).reverse().map(r=>el("li",{className:"soft",textContent:`${fecha(r.f)} · ${niv[r.nivel]?niv[r.nivel]+" · ":""}${temas[r.tema]||r.tema}: ${r.bien}/${r.total}`})))));
  });
  activos.sort((x,y)=>y.cuando.localeCompare(x.cuando)).forEach(x=>caja.append(x.nodo));
