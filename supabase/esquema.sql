@@ -76,6 +76,13 @@ alter table public.progress drop constraint progress_course_check;
 alter table public.progress add constraint progress_course_check check (course in ('ingles','matematicas','lenguaje','caligrafia','sociales','naturales','fisica','quimica'));
 -- Antes se guardó la copia respaldo.progress_antes_ciencias, cerrada para anon y authenticated.
 
+-- 3b-2. Curso de Teclado, 28 de diciembre de 2026, con aprobación del papá.
+create table respaldo.progress_antes_teclado as table public.progress;
+alter table respaldo.progress_antes_teclado enable row level security;
+revoke all on respaldo.progress_antes_teclado from public, anon, authenticated;
+alter table public.progress drop constraint progress_course_check;
+alter table public.progress add constraint progress_course_check check (course in ('ingles','matematicas','lenguaje','caligrafia','sociales','naturales','fisica','quimica','teclado'));
+
 -- 3c. Nombre del certificado, permisos y límite de exámenes, 28 de diciembre de 2026.
 -- El papá fija el nombre del certificado. Nadie lo escribe desde el navegador: "cuentas" es de solo lectura.
 alter table public.cuentas add column nombre_certificado text check (char_length(nombre_certificado) between 2 and 60);
@@ -155,5 +162,5 @@ drop function public.empezar_examen(uuid, text, text, int, int, jsonb, jsonb);
 --   encienden RLS en cada tabla nueva de public. Nadie puede llamarla
 --   desde el navegador.
 -- * Esquema "respaldo", cerrado para anon y authenticated, para copias hechas antes de los cambios.
---   Solo queda progress_antes_ciencias. Las demás se borraron el 28-12-2026 (issue 21).
+--   Quedan progress_antes_ciencias y progress_antes_teclado, que se borran a más tardar el 27-01-2027. Las demás se borraron el 28-12-2026 (issue 21).
 -- * Las funciones del servidor "cuentas" y "examen": ver la carpeta functions/.

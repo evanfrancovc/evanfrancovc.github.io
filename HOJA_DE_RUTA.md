@@ -30,6 +30,7 @@ Actualizada el 28 de diciembre de 2026. "👨" significa que lo hace o lo decide
 | D8 | Ciencias Naturales v1, ampliado a 47 lecciones con material para aprender | 🟡 Hecho y probado con un servidor simulado. Falta que un adulto revise las lecciones y preguntas, y probarlo de verdad |
 | D6 | Lenguaje, según el plan de Bolivia y ampliado con el de Argentina | 🟡 Publicado y probado con un servidor simulado. Falta que un adulto lea las preguntas, explicaciones y lecturas |
 | D7 | Ciencias Sociales: 43 lecciones, de 5.º de primaria a 2.º de secundaria | 🟡 Hecho y probado con un servidor simulado. Falta que un adulto revise las lecciones y preguntas, y probarlo de verdad |
+| D9 | Teclado: 25 lecciones y el juego "Cielo de palabras", en español latinoamericano e inglés US International | 🟡 Hecho y probado con un servidor simulado. Falta que un alumno lo use con su teclado y su cuenta |
 
 ## 2. 👨 Decisiones que faltan
 
@@ -204,6 +205,14 @@ Los temas salen del plan oficial (RM 1040/2022), leído en [Docentes App](https:
 
 👨 **Por leer:** las 43 lecciones y su material nuevo necesitan la revisión de un adulto. Empieza por las delicadas: violencia y acoso escolar (6.º), economía (6.º), Litoral, Chaco y Estado Plurinacional (5.º), y el debate sobre la colonia (2.º de secundaria).
 
+### ⌨️ Teclado: `curso_de_teclado`
+
+Un solo camino para todos los cursos: 12 lecciones para el teclado español latinoamericano y 13 para el inglés US International. Cada una enseña qué dedo usar, y después se practica o se juega solo con las teclas ya aprendidas. Las lecciones, las palabras y el juego son una propuesta nuestra, no del plan de Bolivia. No tiene examen.
+
+- El juego se inspira en ZType, con nombre, dibujos, sonidos y código propios.
+- Si la computadora está puesta en otro teclado, el curso lo nota y puede simular el elegido.
+- 👨 **Por probar:** las tildes, la ñ y el apóstrofo con el teclado de la casa.
+
 ### 🖨️ Cómo hacer las hojas imprimibles
 
 **Recomendación:** una página web con estilos de impresión y un botón que llama a `window.print()`. En la ventana de impresión también se puede elegir "Guardar como PDF". No hace falta ninguna librería.
@@ -299,7 +308,7 @@ Fuentes: [límites](https://docs.github.com/en/pages/getting-started-with-github
 
 - **Un repositorio por curso.** Si uno se rompe, los demás siguen.
 - **Todos comparten origen**, es decir, el comienzo de la dirección web. Por eso comparten la cajita `localStorage` y pueden compartir la sesión ([MDN](https://developer.mozilla.org/en-US/docs/Web/Security/Same-origin_policy?lang=en)). También por eso no se publica ahí código ajeno.
-- **Lo común va en la página principal**, en `comun/v1/`. Hoy está `avance.js`, que guarda el avance de seis cursos. Un cambio que pueda romper algo va en `v2`, para pasar los cursos de uno en uno. Esas direcciones no funcionan al abrir un archivo con doble clic: hace falta un servidor de prueba.
+- **Lo común va en la página principal**, en `comun/v1/`. Hoy está `avance.js`, que guarda el avance de siete cursos. Un cambio que pueda romper algo va en `v2`, para pasar los cursos de uno en uno. Esas direcciones no funcionan al abrir un archivo con doble clic: hace falta un servidor de prueba.
 - **Tablas nuevas:** necesitan RLS y permisos `grant`. Desde el 30 de octubre de 2026 [no se abren solas](https://supabase.com/changelog/45329-breaking-change-tables-not-exposed-to-data-and-graphql-api-automatically.md) a las aplicaciones.
 
 | Palabra | Qué es |

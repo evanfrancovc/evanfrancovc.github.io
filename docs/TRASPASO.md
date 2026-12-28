@@ -6,7 +6,7 @@ Actualizado el 28 de diciembre de 2026, por la tarde. Empieza por `CLAUDE.md`, s
 
 - Página principal con entrada única, y zonas de padres y administración. La zona de padres muestra primero los cursos con actividad.
 - Cuentas: el padre es también administrador; sus dos hijos están unidos como alumnos (6.º de primaria y 1.º de secundaria). El registro de usuarios nuevos está apagado.
-- Ocho cursos: Inglés, Matemáticas, Caligrafía, Lenguaje, Ciencias Sociales, Ciencias Naturales, Física y Química.
+- Nueve cursos: Inglés, Matemáticas, Caligrafía, Lenguaje, Ciencias Sociales, Ciencias Naturales, Física, Química y Teclado.
 - 21 exámenes con certificado en `examen.html`, y el certificado para imprimir en `certificado.html`. El nombre del certificado lo escribe solo el papá.
 - Página de privacidad en `privacidad.html`, enlazada desde la página principal y desde la entrada de Inglés.
 
@@ -24,7 +24,7 @@ Hasta ahora casi todo se probó con alumnos inventados y un servidor simulado. L
 | Cosa | Lugar |
 |---|---|
 | Lo pendiente | Issues de cada repositorio en GitHub, y la hoja de ruta |
-| Código que guarda el avance de seis cursos | `comun/v1/avance.js` en este repositorio. Inglés tiene el suyo dentro de su `index.html` |
+| Código que guarda el avance de siete cursos | `comun/v1/avance.js` en este repositorio. Inglés tiene el suyo dentro de su `index.html` |
 | Código del servidor y registro de la base de datos | `supabase/` en este repositorio |
 | Proyecto de Supabase | `oizeqtqtycwjdfsuqzom` (plan gratuito; se pausa tras una semana sin uso) |
 | Cursos | Un repositorio por curso: `curso_de_...` |
@@ -32,7 +32,7 @@ Hasta ahora casi todo se probó con alumnos inventados y un servidor simulado. L
 
 ## Cosas que conviene saber
 
-- `comun/v1/avance.js` lo comparten Matemáticas, Lenguaje, Sociales, Naturales, Física y Química: un error ahí afecta a los seis. Prueba siempre sin internet, con la sesión vencida y con dos alumnos en el mismo dispositivo.
+- `comun/v1/avance.js` lo comparten Matemáticas, Lenguaje, Sociales, Naturales, Física, Química y Teclado: un error ahí afecta a los siete. Prueba siempre sin internet, con la sesión vencida y con dos alumnos en el mismo dispositivo.
 - Sabe quién entró leyendo la sesión que la librería de Supabase guarda en `localStorage`. Si se cambia de versión de la librería, comprueba que siga funcionando.
 - El SQL que se usa de verdad es `supabase/esquema.sql`. `docs/sql/propuesta_cuentas.sql` es un diseño descartado.
 - `docs/REVISION_2026-12-28.md` es una foto de ese día; su primera tabla dice qué se arregló después.
@@ -40,6 +40,6 @@ Hasta ahora casi todo se probó con alumnos inventados y un servidor simulado. L
 - Los archivos de prueba eran temporales y no están guardados.
 - Si cambian los generadores de Matemáticas, la función `examen` tiene su propia copia (`matematicas.js`): se arma con `armar-matematicas.sh` y se actualiza aparte.
 - Las preguntas de los demás exámenes están solo en la tabla `banco_examen`. Nunca se copian en GitHub. La identidad de género no entra en ningún examen.
-- El esquema `respaldo` guarda copias de seguridad cerradas. El papá decidió dejar solo la más reciente; el estado está en el issue 21.
+- El esquema `respaldo` guarda copias de seguridad cerradas. Hay dos, del 28 de diciembre de 2026: se borran antes del 27 de enero de 2027 (issue 34).
 - Antes de cada cambio en la base de datos: aprobación del papá, copia y ensayo.
 - Los pull requests se fusionan cuando las pruebas de los agentes salen bien. Si alguna falla o no se pudo hacer, no se fusiona.
