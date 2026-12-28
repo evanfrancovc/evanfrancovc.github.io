@@ -25,8 +25,7 @@ create policy "cambiar mi perfil" on public.profiles for update to authenticated
 create policy "ver mi progreso" on public.progress for select to authenticated using (user_id = (select auth.uid()));
 create policy "crear mi progreso" on public.progress for insert to authenticated with check (user_id = (select auth.uid()));
 create policy "cambiar mi progreso" on public.progress for update to authenticated using (user_id = (select auth.uid())) with check (user_id = (select auth.uid()));
--- Pendiente: estas dos tablas conservan todos los permisos por defecto para anon y
--- authenticated. Las reglas RLS protegen las filas, pero conviene quitar los que sobran.
+-- Los permisos que sobraban en estas dos tablas se quitan en la parte 3c.
 
 -- 2. Cuentas: administrador, padre y alumno
 create schema if not exists privado;
@@ -77,9 +76,41 @@ alter table public.progress drop constraint progress_course_check;
 alter table public.progress add constraint progress_course_check check (course in ('ingles','matematicas','lenguaje','caligrafia','sociales','naturales','fisica','quimica'));
 -- Antes se guardó la copia respaldo.progress_antes_ciencias, cerrada para anon y authenticated.
 
+-- 3c. Nombre del certificado, permisos y límite de exámenes, 28 de diciembre de 2026.
+-- El papá fija el nombre del certificado. Nadie lo escribe desde el navegador: "cuentas" es de solo lectura.
+alter table public.cuentas add column nombre_certificado text check (char_length(nombre_certificado) between 2 and 60);
+-- Vacío = el papá todavía no escribió el nombre; se completa cuando lo escribe.
+alter table public.certificados alter column apodo drop not null;
+
+-- Quitar los permisos que ninguna página usa. Las reglas RLS no cambian.
+revoke all on public.profiles, public.progress from anon, authenticated;
+grant select, insert, update on public.profiles, public.progress to authenticated;
+revoke execute on function public.rls_auto_enable() from public, anon, authenticated;
+
+-- Empezar un examen en un solo paso: si dos pedidos llegan a la vez, el segundo espera al primero.
+-- Devuelve el examen abierto o uno nuevo. Sin filas = llegó al límite de 24 horas.
+create function public.empezar_examen(p_alumno uuid, p_curso text, p_nivel text, p_minutos int, p_por_dia int, p_preguntas jsonb, p_respuestas jsonb)
+returns table (intento uuid, vence timestamptz, preguntas jsonb) language plpgsql set search_path = '' as $f$
+declare v_id uuid; v_vence timestamptz := now() + make_interval(mins => p_minutos);
+begin
+  perform pg_advisory_xact_lock(hashtextextended('examen:' || p_alumno::text, 0));
+  return query select i.id, i.vence, c.preguntas from public.intentos i join public.claves_examen c on c.intento_id = i.id
+    where i.alumno_id = p_alumno and i.curso = p_curso and i.nivel = p_nivel and i.entregado is null and i.vence > now()
+    order by i.inicio desc limit 1;
+  if found then return; end if;
+  if (select count(*) from public.intentos i where i.alumno_id = p_alumno and i.inicio > now() - interval '24 hours') >= p_por_dia then return; end if;
+  insert into public.intentos (alumno_id, curso, nivel, total, vence)
+    values (p_alumno, p_curso, p_nivel, jsonb_array_length(p_preguntas), v_vence) returning id into v_id;
+  insert into public.claves_examen (intento_id, preguntas, respuestas) values (v_id, p_preguntas, p_respuestas);
+  return query select v_id, v_vence, p_preguntas;
+end $f$;
+revoke all on function public.empezar_examen(uuid, text, text, int, int, jsonb, jsonb) from public, anon, authenticated;
+grant execute on function public.empezar_examen(uuid, text, text, int, int, jsonb, jsonb) to service_role;
+
 -- 4. Lo que existe y no se crea arriba
 -- * Función public.rls_auto_enable() y aviso automático (event trigger) "ensure_rls":
---   encienden RLS en cada tabla nueva de public. Pendiente: quitarle el permiso público.
+--   encienden RLS en cada tabla nueva de public. Nadie puede llamarla
+--   desde el navegador.
 -- * Esquema "respaldo", cerrado para anon y authenticated, con tres copias hechas antes de los
 --   exámenes: profiles_antes_c1, progress_antes_c1 y cuentas_antes_c1.
 --   Y progress_antes_sociales, de antes de permitir el curso "sociales".

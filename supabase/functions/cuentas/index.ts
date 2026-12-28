@@ -1,5 +1,5 @@
 // Crear y administrar cuentas. La clave secreta vive solo aquí, en el servidor.
-import { createClient } from "jsr:@supabase/supabase-js@2";
+import { createClient } from "npm:@supabase/supabase-js@2.120.1";
 
 const ORIGEN = "https://evanfrancovc.github.io";
 const DOMINIO = "@alumnos.escuela.invalid"; // los alumnos no usan correo
@@ -81,6 +81,17 @@ Deno.serve(async (req: Request) => {
     if (clave.length < 8 || clave.length > 72) return fallo("La contraseña debe tener entre 8 y 72 letras.");
     const { error } = await db.auth.admin.updateUserById(id, { password: clave });
     return error ? fallo("No se pudo cambiar la contraseña.") : resp({ ok: true });
+  }
+  if (p.accion === "cambiar_nombre") {
+    // El nombre del certificado lo decide solo el papá o la mamá del alumno.
+    const nombre = texto(p.nombre), otro = id ? await cuenta(id) : null;
+    if (mia.rol !== "padre" || otro?.padre_id !== yo) return fallo("Solo su papá o su mamá puede escribir este nombre.", 403);
+    if (!/^[\p{L}\p{M}][\p{L}\p{M}'’ .-]{1,59}$/u.test(nombre)) return fallo("Escribe el nombre con letras, entre 2 y 60.");
+    const r1 = await db.from("cuentas").update({ nombre_certificado: nombre }).eq("id", id);
+    if (r1.error) return fallo("No se pudo guardar.");
+    // Completa los certificados que esperaban el nombre y corrige los anteriores.
+    const r2 = await db.from("certificados").update({ apodo: nombre }).eq("alumno_id", id);
+    return r2.error ? fallo("Se guardó el nombre, pero no en sus certificados. Inténtalo otra vez.") : resp({ ok: true });
   }
   if (p.accion === "asignar") {
     // Unir cuentas que ya existían: decir quién es padre y quién alumno.

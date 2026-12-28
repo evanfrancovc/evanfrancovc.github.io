@@ -20,10 +20,11 @@ Proyecto educativo familiar y gratuito: una página principal y varios cursos we
 
 - Son páginas de HTML, CSS y JavaScript simples: sin instalar paquetes y sin paso de compilación. Mantenlo así.
 - Todos los cursos comparten origen, o sea la misma cajita `localStorage`. Usa nombres con prefijo: `mate:`, `aventura-en:`, `lenguaje:`, `sociales:`, `fisica:`, `quimica:`, `naturales:`, `escuela:`.
+- `comun/v1/avance.js` guarda el avance de Matemáticas, Lenguaje, Sociales, Naturales, Física y Química. Si lo cambias, prueba los seis; si el cambio puede romper alguno, va en `comun/v2/`. Inglés tiene su propio código.
 - Niveles para todos los cursos: 5.º y 6.º de primaria, 1.º y 2.º de secundaria (`5p`, `6p`, `1s`, `2s`). La prioridad es 6.º de primaria y 1.º de secundaria.
 - Tablas: `profiles`, `progress` (una fila por usuario y curso) y `cuentas` (tipo: administrador, padre o alumno). La función del servidor `cuentas` crea alumnos y cambia tipos y contraseñas; las reglas impiden que el navegador escriba en `cuentas`.
 - La sesión se abre en la página principal y los cursos la reutilizan. Los alumnos tienen su propio usuario, sin correo. "Salir" usa `signOut({scope:"local"})`.
-- Certificados: tablas `intentos`, `certificados` (el navegador solo lee) y `claves_examen` (solo el servidor). La función `examen` crea, corrige y certifica; hoy solo Matemáticas de 6.º de primaria. `docs/DISENO_CUENTAS.md` explica cómo funciona hoy y guarda la propuesta antigua.
+- Certificados: el nombre lo escribe solo el papá (`cuentas.nombre_certificado`) y la función de la base `empezar_examen` controla el límite diario. Tablas `intentos`, `certificados` (el navegador solo lee) y `claves_examen` (solo el servidor). La función `examen` crea, corrige y certifica; hoy solo Matemáticas de 6.º de primaria. `docs/DISENO_CUENTAS.md` explica cómo funciona hoy y guarda la propuesta antigua.
 
 ## Antes de empezar
 
