@@ -23,6 +23,8 @@ button:disabled{opacity:.5}
 .top button{width:auto;margin:0}
 summary{cursor:pointer;font-weight:700;padding:6px 0}
 h3{margin:0 0 4px}
+.aprende{margin-top:12px}
+.aprende li{margin:10px 0}
 </style>
 </head>
 <body>
@@ -42,13 +44,16 @@ function campo(etiqueta,props){const i=el("input",props||{});i.setAttribute("ari
 function opciones(etiqueta,lista,valor){const s=el("select",{});s.setAttribute("aria-label",etiqueta);lista.forEach(([v,t])=>s.add(new Option(t,v)));if(valor!=null)s.value=valor;return[el("label",{textContent:etiqueta}),s]}
 const estado=()=>{const s=p("","soft");s.setAttribute("role","status");return s};
 
+const APRENDE=[["repositorio-y-commit","📦 Repositorio, commit y publicar"],["pedir-a-claude","💬 Pedirle algo a Claude y revisar su respuesta"],["tipos-de-cuenta","🔑 Cuentas y permisos"],["sesion-y-localstorage","🎟️ Sesión, contraseña y localStorage"],["tablas-y-rls","🗂️ Qué es una tabla y qué hace RLS"],["examen-en-el-servidor","🎓 Por qué el servidor corrige el examen"],["archivos-en-windows","📁 Carpetas, archivos y extensiones en Windows"]];
+const aprende=()=>el("details",{className:"card aprende"},el("summary",{textContent:"💡 Aprende cómo funciona"}),p("Páginas de 5 minutos sobre las herramientas de este proyecto.","soft"),
+ el("ul",{},...APRENDE.map(([f,t])=>el("li",{},el("a",{href:`aprende/${f}.html`,textContent:t})))));
 function cursos(){
  const c=(href,titulo,desc)=>el(href?"a":"div",href?{href,className:"curso"}:{className:"curso pronto"},el("b",{textContent:titulo}),el("span",{textContent:desc}));
- return el("div",{className:"cursos"},
+ return el("div",{},el("div",{className:"cursos"},
   c("/curso_de_ingles/","🇬🇧 Inglés","Juegos, exámenes y repaso de palabras."),
   c("/curso_de_matematicas/","🔢 Matemáticas","Ejercicios en pantalla y hojas para imprimir."),
   c("/curso_de_caligrafia/","✍️ Caligrafía","Hojas para imprimir y practicar tu letra."),
-  c(null,"📖 Lenguaje","Próximamente."));
+  c(null,"📖 Lenguaje","Próximamente.")),aprende());
 }
 // Llama a la función del servidor y devuelve el mensaje de error, o "" si salió bien.
 async function pedir(body){
