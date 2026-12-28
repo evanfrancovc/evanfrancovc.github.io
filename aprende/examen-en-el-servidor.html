@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aprende: por qué el servidor corrige el examen</title>
+<style>body{font-family:system-ui,sans-serif;max-width:640px;margin:0 auto;padding:16px;line-height:1.5}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:6px;text-align:left}summary{cursor:pointer;font-weight:700;margin-top:8px}button,input,select{font:inherit;padding:8px 12px;margin:4px 4px 4px 0;max-width:100%;box-sizing:border-box}.caja{border:2px solid #bbb;border-radius:10px;padding:12px;margin:12px 0}code{overflow-wrap:break-word}@media print{@page{margin:15mm}.no-imprimir{display:none}.caja,table,details{break-inside:avoid}details::details-content{content-visibility:visible;block-size:auto}h2{break-after:avoid}}</style>
+</head>
+<body>
+<p class="no-imprimir"><a href="/">← Mis cursos</a></p>
+<h1>🎓 Por qué el servidor corrige el examen (5 minutos)</h1>
+<h2>La idea</h2>
+<p>Tu <b>navegador</b> es el programa que muestra las páginas, y está en tus manos: quien sabe usarlo puede mirar y cambiar lo que tiene dentro. El <b>servidor</b> es una computadora en internet que tú no controlas.</p>
+<p>Si el navegador corrigiera, sería como rendir un examen con las respuestas escritas detrás de la hoja y ponerte tú mismo la nota.</p>
+<h2>En nuestro proyecto</h2>
+<p>Así funciona el examen de Matemáticas de 6.º de primaria:</p>
+<table>
+<tr><th>Paso</th><th>Quién lo hace</th></tr>
+<tr><td>1. Inventa 20 preguntas y guarda las respuestas</td><td>Servidor</td></tr>
+<tr><td>2. Muestra las preguntas, sin las respuestas</td><td>Navegador</td></tr>
+<tr><td>3. Envía lo que escribiste</td><td>Navegador</td></tr>
+<tr><td>4. Revisa el tiempo, corrige y pone la nota</td><td>Servidor</td></tr>
+<tr><td>5. Con 14 o más, crea el certificado con su código</td><td>Servidor</td></tr>
+</table>
+<p>Los juegos y las rondas de práctica sí se corrigen en el navegador. Está bien: son para aprender. Hasta el diploma de Inglés es solo un recuerdo del juego, no una prueba como este certificado.</p>
+<h2>Pruébalo sin riesgo</h2>
+<p>Este mini examen de mentira se corrige <b>en el navegador</b>. Responde, y después mira qué fácil es encontrar la respuesta.</p>
+<div class="caja no-imprimir">
+<label for="r">¿Cuánto es el 25 % de 60?</label><br>
+<input id="r" inputmode="numeric" maxlength="10" autocomplete="off">
+<button type="button" id="corregir">Corregir</button>
+<button type="button" id="espiar">Espiar lo que sabe el navegador</button>
+<p id="estado" role="status"></p>
+</div>
+<h2>Preguntas</h2>
+<details><summary>1. ¿Por qué el navegador no recibe las respuestas al empezar?</summary><p>Porque alguien podría encontrarlas antes de entregar.</p></details>
+<details><summary>2. Si alguien cambia en su pantalla un 8 por un 20, ¿gana el certificado?</summary><p>No. Solo cambió el dibujo. La nota de verdad está en el servidor.</p></details>
+<details><summary>3. Entonces, ¿es imposible hacer trampa?</summary><p>No. El servidor no ve si otra persona te ayuda. Por eso también cuenta que un adulto te acompañe.</p></details>
+<script>
+// A propósito, la respuesta está aquí: así se ve por qué un examen de verdad no puede hacerlo.
+const pregunta={texto:"25 % de 60",respuesta:15};
+const estado=document.getElementById("estado");
+document.getElementById("corregir").onclick=()=>{
+ const v=document.getElementById("r").value.trim().replace(",",".");
+ estado.textContent=!v?"Primero escribe tu respuesta.":Number(v)===pregunta.respuesta?"✅ Correcto.":"❌ Todavía no. Pista: el 25 % es la cuarta parte.";
+};
+document.getElementById("espiar").onclick=()=>{estado.textContent=`El navegador tenía guardado: ${JSON.stringify(pregunta)}. ¡Ahí estaba la respuesta!`};
+</script>
+</body>
+</html>

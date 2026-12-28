@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aprende: tablas y RLS</title>
+<style>body{font-family:system-ui,sans-serif;max-width:640px;margin:0 auto;padding:16px;line-height:1.5}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:6px;text-align:left}summary{cursor:pointer;font-weight:700;margin-top:8px}button,input,select{font:inherit;padding:8px 12px;margin:4px 4px 4px 0;max-width:100%;box-sizing:border-box}.caja{border:2px solid #bbb;border-radius:10px;padding:12px;margin:12px 0}code{overflow-wrap:break-word}@media print{@page{margin:15mm}.no-imprimir{display:none}.caja,table,details{break-inside:avoid}details::details-content{content-visibility:visible;block-size:auto}h2{break-after:avoid}}</style>
+</head>
+<body>
+<p class="no-imprimir"><a href="/">← Mis cursos</a></p>
+<h1>🗂️ Qué es una tabla y qué hace RLS (5 minutos)</h1>
+<h2>La idea</h2>
+<p>Una <b>base de datos</b> guarda información en <b>tablas</b>. Una tabla es como una hoja de cálculo: cada <b>columna</b> es un tipo de dato y cada <b>fila</b> es un registro.</p>
+<p><b>RLS</b> significa "seguridad por filas" (en inglés, <i>Row Level Security</i>). Es un guardia que revisa cada fila y pregunta: "¿esta persona puede verla?". Si la respuesta es no, la fila no se entrega.</p>
+<h2>Un ejemplo como nuestro proyecto</h2>
+<p>El avance de los cursos vive en una tabla. Aquí hay una de mentira, con dos familias inventadas:</p>
+<table>
+<tr><th>Alumno</th><th>Familia</th><th>Curso</th><th>Puntos</th></tr>
+<tr><td>Sol</td><td>Luna</td><td>Inglés</td><td>120</td></tr>
+<tr><td>Río</td><td>Luna</td><td>Matemáticas</td><td>85</td></tr>
+<tr><td>Nube</td><td>Montaña</td><td>Inglés</td><td>200</td></tr>
+</table>
+<p>Las reglas para ver el avance son dos:</p>
+<ul>
+<li>Un alumno ve solo sus filas.</li>
+<li>Un padre o una madre ve sus filas y las de sus hijos.</li>
+</ul>
+<h2>Pruébalo sin riesgo</h2>
+<p>Primero adivina cuántas filas verá cada persona. Después compruébalo.</p>
+<div class="caja no-imprimir">
+<label for="quien">¿Quién está mirando?</label><br>
+<select id="quien"><option>Sol</option><option>Padre de la familia Luna</option><option>Madre de la familia Montaña</option><option>Visitante sin cuenta</option></select>
+<div id="resultado" role="status"></div>
+</div>
+<p>Esto es solo un dibujo: aquí todas las filas están en la página. En la base de datos real, las filas prohibidas <b>nunca salen del servidor</b>, la computadora de internet que guarda los datos.</p>
+<h2>Preguntas</h2>
+<details><summary>1. ¿Qué diferencia hay entre una fila y una columna?</summary><p>La fila es un registro completo, como el avance de Sol. La columna es un tipo de dato, como los puntos.</p></details>
+<details><summary>2. ¿Cuántas filas ve el padre de la familia Luna?</summary><p>Dos: la de Sol y la de Río. La de Nube no.</p></details>
+<details><summary>3. ¿Y si alguien pide toda la tabla sin usar nuestra página?</summary><p>RLS también revisa ese pedido. Solo entrega las filas permitidas.</p></details>
+<script>
+const filas=[["Sol","Inglés",120],["Río","Matemáticas",85],["Nube","Inglés",200]];
+const permiso={"Sol":["Sol"],"Padre de la familia Luna":["Sol","Río"],"Madre de la familia Montaña":["Nube"],"Visitante sin cuenta":[]};
+const quien=document.getElementById("quien"),resultado=document.getElementById("resultado");
+function mirar(){
+ const ve=filas.filter(f=>permiso[quien.value].includes(f[0]));
+ const titulo=document.createElement("p");
+ titulo.textContent=ve.length===1?"Recibe 1 fila:":ve.length?`Recibe ${ve.length} filas:`:"Recibe 0 filas. El guardia no entrega nada.";
+ const lista=document.createElement("ul");
+ ve.forEach(([a,c,n])=>{const li=document.createElement("li");li.textContent=`${a} · ${c} · ${n} puntos`;lista.append(li)});
+ resultado.replaceChildren(titulo,...(ve.length?[lista]:[]));
+}
+quien.addEventListener("change",mirar);mirar();
+</script>
+</body>
+</html>
