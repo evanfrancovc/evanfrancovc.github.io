@@ -13,7 +13,7 @@ create table public.progress (
   user_id uuid not null references auth.users(id) on delete cascade,
   data jsonb not null default '{}' check (pg_column_size(data) < 200000),
   updated_at timestamptz not null default now(),
-  course text not null default 'ingles' check (course in ('ingles','matematicas','lenguaje','caligrafia')),
+  course text not null default 'ingles' check (course in ('ingles','matematicas','lenguaje','caligrafia','sociales')),
   primary key (user_id, course)
 );
 alter table public.profiles enable row level security;
@@ -82,4 +82,5 @@ alter table public.progress add constraint progress_course_check check (course i
 --   encienden RLS en cada tabla nueva de public. Pendiente: quitarle el permiso público.
 -- * Esquema "respaldo", cerrado para anon y authenticated, con tres copias hechas antes de los
 --   exámenes: profiles_antes_c1, progress_antes_c1 y cuentas_antes_c1.
+--   Y progress_antes_sociales, de antes de permitir el curso "sociales".
 -- * Las funciones del servidor "cuentas" y "examen": ver la carpeta functions/.

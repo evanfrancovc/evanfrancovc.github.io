@@ -15,7 +15,8 @@ Escrito el 28 de diciembre de 2026. Empieza por `CLAUDE.md`, sigue con este arch
 1. Preguntar si el papá revisó un examen de ejemplo y si el alumno de 6.º lo rindió (`curso_de_matematicas/examen.html`).
 2. Preguntar si cada alumno ve su curso correcto en Matemáticas.
 3. Si todo va bien: marcar C1 ✅ y seguir con C2 (falta el certificado para imprimir; la zona de padres ya lo muestra).
-4. Ofrecer: examen para 1.º de secundaria, y repaso de cursos anteriores.
+4. Preguntar si un adulto revisó las lecciones de Sociales y si ya se ve su avance en "Mis hijos".
+5. Ofrecer: examen para 1.º de secundaria, y repaso de cursos anteriores.
 
 ## Dónde está cada cosa
 
@@ -23,7 +24,7 @@ Escrito el 28 de diciembre de 2026. Empieza por `CLAUDE.md`, sigue con este arch
 |---|---|
 | Código del servidor y registro de la base de datos | `supabase/` en este repositorio |
 | Proyecto de Supabase | `oizeqtqtycwjdfsuqzom` (plan gratuito; se pausa tras una semana sin uso) |
-| Cursos | Un repositorio por curso: `curso_de_ingles`, `curso_de_matematicas`, `curso_de_caligrafia`, `curso_de_lenguaje` |
+| Cursos | Un repositorio por curso: `curso_de_ingles`, `curso_de_matematicas`, `curso_de_caligrafia`, `curso_de_lenguaje`, `curso_de_sociales` |
 | Para aprender | `aprende/` |
 
 ## Cosas que conviene saber

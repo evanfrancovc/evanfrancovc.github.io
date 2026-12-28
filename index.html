@@ -56,8 +56,10 @@ function cursos(){
   c("/curso_de_ingles/","🇬🇧 Inglés","Juegos, exámenes y repaso de palabras."),
   c("/curso_de_matematicas/","🔢 Matemáticas","Ejercicios en pantalla y hojas para imprimir."),
   c("/curso_de_naturales/","🌱 Ciencias Naturales","Lecciones, dibujos, juegos, experimentos y hojas."),
+  c("/curso_de_fisica/","🔭 Física","Lecciones con dibujos, ejercicios y hojas. Para todos los niveles."),
   c("/curso_de_caligrafia/","✍️ Caligrafía","Hojas para imprimir y practicar tu letra."),
-  c("/curso_de_lenguaje/","📖 Lenguaje","Tildes, ortografía, gramática, lecturas y hojas.")),aprende());
+  c("/curso_de_lenguaje/","📖 Lenguaje","Tildes, ortografía, gramática, lecturas y hojas."),
+  c("/curso_de_sociales/","🌎 Ciencias Sociales","Mapa de Bolivia, historia y hojas. Desde 6.º de primaria.")),aprende());
 }
 // Llama a la función del servidor y devuelve el mensaje de error, o "" si salió bien.
 async function pedir(body){
@@ -115,12 +117,24 @@ function resumen(filas){
   const temas={mezclado:"Mezclado",repaso:"Repaso",ordenar:"Ordenar pasos",dpisos:"Dibujo: pisos ecológicos",datmosfera:"Dibujo: atmósfera",dcelula:"Dibujo: célula",dluna:"Dibujo: fases de la Luna",pisos:"Pisos ecológicos",agua:"Ciclo del agua",respirar:"Respiración y circulación",digestion:"Digestión",fotosintesis:"Fotosíntesis",solluna:"Sol, Tierra y Luna",pubertad:"Pubertad y hormonas",niveles:"Célula y cuerpo",microbios:"Microorganismos",desastres:"Riesgos y desastres",cadena:"Cadena trófica",atmosfera:"Atmósfera y planetas",universo:"Universo",vida:"Seres vivos",clasificar:"Clasificación",celula:"Célula",suelo:"Tierra y suelo",relaciones:"Relaciones entre especies",nutricion:"Nutrición",problemas:"Problemas de nutrición",sentidos:"Sentidos",eclipses:"Eclipses y mareas",energia:"Energía en la vida",biomas:"Biomas de Bolivia",adolescencia:"Adolescencia y bienestar",reproduccion:"Reproducción humana"},niv=Object.values(NIVELES);
   caja.append(el("ul",{},...naturales.slice(-5).reverse().map(r=>el("li",{className:"soft",textContent:`${fecha(r.f)} · ${niv[r.nivel]||""} · ${temas[r.tema]||r.tema}: ${r.bien}/${r.total}`}))));
  }else caja.append(p("🌱 Naturales: todavía sin rondas.","soft"));
+ const fi=filas.find(f=>f.course==="fisica"),fisicas=(fi&&fi.data&&fi.data.rondas)||[];
+ if(fisicas.length){
+  caja.append(p(`🔭 Física (${fecha(fi.updated_at)}): ${Object.keys(fi.data.leidas||{}).length}/8 lecciones leídas · ${fisicas.length} rondas. Últimas:`));
+  const temas={medir:"Medir",unidades:"Unidades",cifras:"Cifras significativas",movimiento:"Movimiento",fuerzas:"Fuerzas",energia:"Energía",calor:"Calor",electricidad:"Electricidad e imanes",mezclado:"Mezclado",repaso:"Repaso"};
+  caja.append(el("ul",{},...fisicas.slice(-5).reverse().map(r=>el("li",{className:"soft",textContent:`${fecha(r.f)} · ${temas[r.tema]||r.tema}: ${r.bien}/${r.total}`}))));
+ }else caja.append(p("🔭 Física: todavía sin rondas.","soft"));
  const le=filas.find(f=>f.course==="lenguaje"),leidas=(le&&le.data&&le.data.rondas)||[];
  if(leidas.length){
   caja.append(p(`📖 Lenguaje (${fecha(le.updated_at)}): ${leidas.length} rondas. Últimas:`));
   const temas={tildes:"Tildes",letras:"Letras difíciles",frases:"Signos y frases",gramatica:"Gramática",textos:"Tipos de texto",mezclado:"Mezclado",lectura1:"Lectura 1",lectura2:"Lectura 2",repaso:"Repaso"},niv=Object.values(NIVELES);
   caja.append(el("ul",{},...leidas.slice(-5).reverse().map(r=>el("li",{className:"soft",textContent:`${fecha(r.f)} · ${niv[r.nivel]||""} · ${temas[r.tema]||r.tema}: ${r.bien}/${r.total}`}))));
  }else caja.append(p("📖 Lenguaje: todavía sin rondas.","soft"));
+ const so=filas.find(f=>f.course==="sociales"),hechas=(so&&so.data&&so.data.rondas)||[];
+ if(hechas.length){
+  caja.append(p(`🌎 Sociales (${fecha(so.updated_at)}): ${hechas.length} rondas. Últimas:`));
+  const temas={mapa:"Mapa",departamentos:"Departamentos",mezclado:"Mezclado",repaso:"Repaso",abyayala:"Abya Yala",territorio:"Territorio",revolucion52:"Revolución de 1952",democracia:"Democracia y derechos",geografia:"Geografía",organizacion:"Organización del territorio",culturas:"Primeras culturas",tiwanaku:"Tiwanaku y aymaras",tawantinsuyu:"Incas, amazónicos y guaraníes",potosi:"Colonia y Potosí",charcas:"Charcas y misiones",rebeliones:"Rebeliones"},niv=Object.values(NIVELES);
+  caja.append(el("ul",{},...hechas.slice(-5).reverse().map(r=>el("li",{className:"soft",textContent:`${fecha(r.f)} · ${niv[r.nivel]||""} · ${temas[r.tema]||r.tema}: ${r.bien}/${r.total}`}))));
+ }else caja.append(p("🌎 Sociales: todavía sin rondas.","soft"));
  caja.append(p("Estos resultados los anota el juego: sirven para acompañar, no son certificados.","soft"));
  return caja;
 }
