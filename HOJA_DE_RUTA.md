@@ -25,6 +25,7 @@ Actualizada el 28 de diciembre de 2026. "👨" significa que lo hace o lo decide
 | C3 | Más niveles (primero 1.º de secundaria) y cursos | ⬜ |
 | D1–D5 | Más contenido | ⬜ |
 | D6 | Lenguaje v1 | 🟡 Hecho y probado con un servidor simulado. Falta que un adulto revise las palabras, preguntas y lecturas |
+| D7 | Ciencias Sociales v1 | 🟡 Hecho y probado con un servidor simulado. Falta que un adulto revise las lecciones y preguntas, y probarlo de verdad |
 
 ## 2. 👨 Decisiones que faltan
 
@@ -65,6 +66,7 @@ Se puede intercalar con B y C cuando apetezca cambiar de tema.
 | **D4** | Inglés: camino sugerido por nivel, más frases y "aprendida" solo desde la caja 3 | M | Cada nivel dice por dónde empezar, y un adulto que sabe inglés revisó las frases nuevas |
 | **D5** | Caligrafía: camino sugerido por nivel | P | Eliges tu curso y te propone una hoja |
 | **D6** | Lenguaje v1: 40 palabras con tilde y una lectura. 👨 Crear el repositorio | M | Un adulto revisó las palabras y la lectura, y hay contenido para los cuatro niveles |
+| **D7** | Ciencias Sociales v1: los 9 departamentos y 4 temas por curso, de 6.º de primaria a 2.º de secundaria | M | Un adulto revisó las lecciones y preguntas, y un alumno hizo una ronda con su cuenta |
 
 ### E. Más adelante
 
@@ -132,6 +134,18 @@ El 6.º de primaria no la muestra como tema en su índice, así que los niveles 
 **Primera versión (fase D6):** en cada nivel, 40 palabras para tildes y 20 de letras difíciles con las mismas 5 cajas del inglés, 45 preguntas (signos, gramática y tipos de texto), 2 lecturas propias con 5 preguntas y hojas para imprimir.
 
 **Cuidado con los textos:** escribe lecturas propias o usa obras con permiso. No copies páginas de libros escolares. Una computadora puede corregir tildes, pero una redacción necesita que la lea una persona.
+
+### 🌎 Ciencias Sociales: `curso_de_sociales`
+
+Los temas salen del plan oficial (RM 1040/2022), leído en [Docentes App](https://www.docentes.app/contenidos/secundaria/ciencias-sociales), y del [texto escolar de 6.º de 2025](https://lapaz.bo/wp-content/uploads/2026/01/6to-ano-de-escolaridad-2025.pdf). No pudimos abrir el plan en la web del Ministerio.
+
+- **6.º de primaria:** Abya Yala, territorio, Revolución de 1952, democracia y derechos.
+- **1.º de secundaria:** geografía de Bolivia, organización del territorio, primeras culturas, Tiwanaku y aymaras. En el plan, los departamentos están aquí, en el tercer trimestre.
+- **2.º de secundaria:** incas, amazónicos y guaraníes; colonia y Potosí; Charcas y misiones; rebeliones de 1780 y 1781.
+
+**Propuesta propia:** el mapa, las fichas y las preguntas de departamentos salen en los tres cursos.
+
+**Lo que falta del plan:** en 6.º, seguridad vial, acoso escolar, tipos de violencia y economía. En 1.º, el primer y el segundo trimestre (la Tierra, el origen del ser humano, Egipto, Grecia, Roma, mayas y aztecas) y la arqueoastronomía. En 2.º, los principios de la Constitución y el debate sobre la colonia. En 5.º de primaria, todo.
 
 ### 🖨️ Cómo hacer las hojas imprimibles
 
