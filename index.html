@@ -27,12 +27,15 @@ h3,.card h2{margin:0 0 4px;font-size:1.17em}
 h4{margin:14px 0 4px}
 .cert{background:#eafaf0;border:2px solid #2e9e5b;border-radius:10px;padding:10px 12px;margin-top:8px}
 .cert p{margin:2px 0;overflow-wrap:anywhere}
+footer{max-width:680px;margin:0 auto}
+footer a,.priv{display:inline-block;padding:12px 0;color:#5b45e0}
 .aprende{margin-top:12px}
 .aprende a{display:inline-block;padding:10px 0}
 </style>
 </head>
 <body>
 <main id="app"><p>Cargando…</p></main>
+<footer><a href="/privacidad.html">🔒 Privacidad: qué datos guardamos</a></footer>
 <script src="supabase.js"></script>
 <script>
 // La clave "publicable" es pública a propósito: protegen las reglas de la base de datos.
@@ -97,7 +100,7 @@ function entrada(mensaje){
  [quien,clave].forEach(i=>i.addEventListener("keydown",e=>{if(e.key==="Enter")ir()}));
  app.replaceChildren(el("h1",{textContent:"📚 Mis cursos"}),
   el("div",{className:"card"},el("h2",{textContent:"Entrar"}),l1,quien,l2,clave,b,s,
-   p("Las cuentas las crea el administrador.","soft")),
+   p("Las cuentas las crea el administrador.","soft"),el("a",{href:"/privacidad.html",className:"priv",textContent:"🔒 Privacidad: qué datos guardamos"})),
   p("También puedes estudiar sin cuenta: toca un curso.","soft"),cursos());
 }
 

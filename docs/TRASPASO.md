@@ -8,6 +8,7 @@ Actualizado el 28 de diciembre de 2026, por la tarde. Empieza por `CLAUDE.md`, s
 - Cuentas: el padre es también administrador; sus dos hijos están unidos como alumnos (6.º de primaria y 1.º de secundaria). El registro de usuarios nuevos está apagado.
 - Ocho cursos: Inglés, Matemáticas, Caligrafía, Lenguaje, Ciencias Sociales, Ciencias Naturales, Física y Química.
 - 21 exámenes con certificado en `examen.html`, y el certificado para imprimir en `certificado.html`. El nombre del certificado lo escribe solo el papá.
+- Página de privacidad en `privacidad.html`, enlazada desde la página principal y desde la entrada de Inglés.
 
 ## Lo que falta probar de verdad
 

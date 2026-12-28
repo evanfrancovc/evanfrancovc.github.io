@@ -35,7 +35,7 @@ Proyecto educativo familiar y gratuito: una página principal y varios cursos we
 ## Seguridad: reglas que no se rompen
 
 - **Nunca** pongas en el código, en un documento o en el chat contraseñas, claves `secret` o `service_role`, ni códigos de acceso. Si alguien pega una, no la repitas: dile que la cambie. La clave `publishable` sí puede estar en la página.
-- Los repositorios son públicos: nada de nombres, correos, colegio, fotos ni datos de usuarios. Tampoco en ejemplos, capturas o mensajes de commit.
+- Los repositorios son públicos: nada de nombres, correos, colegio, fotos ni datos de usuarios. Tampoco en ejemplos, capturas o mensajes de commit. Única excepción: el correo de contacto de `privacidad.html`, que el papá decidió publicar.
 - **Pregunta antes** de cambiar la base de datos, borrar algo, cambiar cuentas o permisos, instalar programas o gastar dinero. Una aprobación vale solo para ese cambio.
 - Cambio en la base de datos: explica qué hace, 👨 guarda una copia, prueba con una familia inventada y recién después aplica. Toda tabla nueva lleva RLS y permisos (`grant`) solo para lo necesario.
 - No leas el contenido de las filas de los usuarios. Para revisar basta la estructura.
@@ -50,6 +50,7 @@ Proyecto educativo familiar y gratuito: una página principal y varios cursos we
 - Prueba en computadora y en tamaño de celular, sin errores en la consola. Si se imprime, revisa la vista previa en carta y A4.
 - Si toca el avance: prueba también sin internet, al volver a entrar y con dos alumnos en el mismo dispositivo.
 - Di qué probaste y qué no. "Simulado" no es lo mismo que "jugado de verdad".
+- Si se guarda un dato nuevo, cambia quién lo ve o dónde se guarda, corrige también `privacidad.html` y su fecha.
 - Al terminar, actualiza el estado de la fase en `HOJA_DE_RUTA.md`. Una fase está ✅ solo si cumple su criterio.
 
 ## Artefactos didácticos

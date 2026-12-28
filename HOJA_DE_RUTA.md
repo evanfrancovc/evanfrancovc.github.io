@@ -86,7 +86,7 @@ Cada fase puede dejar **un** material corto en `aprende/`, en la página princip
 - ✅ Permisos que sobraban en `profiles`, `progress` y `rls_auto_enable`: quitados el 28 de diciembre de 2026.
 - Copias del esquema `respaldo`: ✅ el papá decidió dejar solo la más reciente (`progress_antes_ciencias`) y las demás ya se borraron (issue 21).
 - 👨 Correo privado en GitHub, verificación en dos pasos en GitHub y Supabase, y confirmación de correo en Supabase.
-- 👨 Aprobar el borrador de la página de privacidad antes de invitar a otras familias (issue 20).
+- Página de privacidad: ✅ publicada en `privacidad.html` (issue 20). 👨 Antes de invitar a otras familias, conviene que la revise alguien que conozca las leyes de Bolivia.
 - 👨 Recuperar la contraseña por correo necesita SMTP y probablemente un dominio, que cuesta dinero.
 
 ## 5. Temas y consejos para cada curso
@@ -247,7 +247,7 @@ Además, los [términos de Supabase](https://supabase.com/terms) describen un us
 1. Solo la familia tiene cuentas. El registro de usuarios nuevos está desactivado: el padre crea las de sus hijos. ⚠️ La confirmación por correo está apagada: hay que activarla antes de reabrir el registro.
 2. Los alumnos entran con usuario y contraseña, sin correo. Los demás visitantes juegan sin cuenta.
 3. Pedir lo mínimo: nada de nombre completo, colegio, fecha de nacimiento, foto o ubicación.
-4. 👨 Falta publicar una página corta de privacidad: qué se guarda, para qué, dónde y cómo pedir que se borre.
+4. ✅ `privacidad.html` dice qué se guarda, para qué, dónde y cómo pedir que se borre. Las copias de seguridad se guardan 30 días como máximo.
 5. Nunca poner en el código la clave secreta de Supabase (`secret` o `service_role`). La "publicable" sí puede verse.
 
 GitHub dice que Pages [no debe usarse para enviar contraseñas](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits). Aquí la contraseña va del navegador a Supabase, pero la página que la pide está en Pages. 👨 No encontré una aclaración oficial.
