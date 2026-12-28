@@ -31,7 +31,7 @@ Las tablas `profiles` y `progress` se crearon a mano, antes de esa lista.
 También existen, y no se crean con esos cambios:
 
 - La función `rls_auto_enable()` y el aviso automático `ensure_rls`: encienden RLS en cada tabla nueva de `public`.
-- Copias en el esquema `respaldo`. Ni los visitantes ni los usuarios tienen permiso para verlas. El papá decidió dejar solo `progress_antes_ciencias`; el borrado de las demás se anota en el issue 21 de este repositorio.
+- Una copia de seguridad: `respaldo.progress_antes_ciencias`. Ni los visitantes ni los usuarios tienen permiso para verla. El papá decidió dejar solo esa; las demás se borraron el 28 de diciembre de 2026 con el cambio `dejar_solo_la_copia_mas_reciente` (issue 21).
 
 Las dos funciones usan la versión 2.120.1 de la librería de Supabase, la misma que `supabase.js`. Si se cambia una, se cambian las tres y se prueba.
 
