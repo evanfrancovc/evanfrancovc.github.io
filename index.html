@@ -112,7 +112,7 @@ function resumen(filas){
  const qu=filas.find(f=>f.course==="quimica"),quimicas=(qu&&qu.data&&qu.data.rondas)||[];
  if(quimicas.length){
   caja.append(p(`🧪 Química (${fecha(qu.updated_at)}): ${quimicas.length} rondas. Últimas:`));
-  const temas={materia:"Materia",particulas:"Átomos y moléculas",estados:"Estados",mezclas:"Mezclas",cambios:"Cambios y energía",formulas:"Símbolos y fórmulas",tabla:"Tabla periódica",bolivia:"Tu cuerpo y Bolivia",simbolos:"Símbolos",mezclado:"Mezclado",repaso:"Repaso"};
+  const temas={quimica:"Qué es la química",materia:"Materia",particulas:"Átomos y moléculas",estados:"Estados",mezclas:"Mezclas",cambios:"Cambios y energía",formulas:"Símbolos y fórmulas",tabla:"Tabla periódica",bolivia:"Tu cuerpo y Bolivia",simbolos:"Símbolos",mezclado:"Mezclado",repaso:"Repaso"};
   caja.append(el("ul",{},...quimicas.slice(-5).reverse().map(r=>el("li",{className:"soft",textContent:`${fecha(r.f)} · ${temas[r.tema]||r.tema}: ${r.bien}/${r.total}`}))));
  }else caja.append(p("🧪 Química: todavía sin rondas.","soft"));
  const le=filas.find(f=>f.course==="lenguaje"),leidas=(le&&le.data&&le.data.rondas)||[];
