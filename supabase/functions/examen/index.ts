@@ -1,7 +1,7 @@
 // Exámenes con certificado: el servidor elige las preguntas, corrige y crea el certificado.
 // Matemáticas inventa los números aquí. Los demás exámenes usan la tabla banco_examen, que el navegador no puede leer.
 import { createClient } from "npm:@supabase/supabase-js@2.120.1";
-import { F, igual, leer, mostrar, TEMAS } from "./ejercicios.js";
+import { F, igual, leer, mostrar, TEMAS, temasDe } from "./matematicas.js";
 
 const CORS = {
   "Access-Control-Allow-Origin": "https://evanfrancovc.github.io",
@@ -15,13 +15,13 @@ const NIVELES: Record<string, string> = { "5p": "5.º de primaria", "6p": "6.º 
 type Examen = { curso: string; nivel: string | null; titulo: string; preguntas: number; minimo: number; minutos: number; porDia: number };
 // nivel null: lo puede rendir cualquier alumno. Los demás son solo para el curso escolar que puso el papá.
 const EXAMENES: Record<string, Examen> = {};
-for (const n in NIVELES) EXAMENES["matematicas-" + n] = { curso: "matematicas", nivel: n, titulo: "Matemáticas · " + NIVELES[n], preguntas: 20, minimo: 14, minutos: 30, porDia: 5 };
+for (const n in NIVELES) EXAMENES["matematicas-" + n] = { curso: "matematicas", nivel: n, titulo: "Matemáticas · " + NIVELES[n], preguntas: 20, minimo: 14, minutos: 40, porDia: 5 };
 const banco = (id: string, curso: string, nivel: string | null, titulo: string) =>
   EXAMENES[id] = { curso, nivel, titulo, preguntas: 15, minimo: 11, minutos: 25, porDia: 3 };
 for (const n in NIVELES) {
   banco("lenguaje-" + n, "lenguaje", n, "Lenguaje · " + NIVELES[n]);
   banco("naturales-" + n, "naturales", n, "Ciencias Naturales · " + NIVELES[n]);
-  if (n !== "5p") banco("sociales-" + n, "sociales", n, "Ciencias Sociales · " + NIVELES[n]);
+  banco("sociales-" + n, "sociales", n, "Ciencias Sociales · " + NIVELES[n]);
 }
 banco("fisica", "fisica", null, "Física · nivel de 1.º de secundaria");
 banco("quimica", "quimica", null, "Química · nivel de 1.º de secundaria");
@@ -39,12 +39,18 @@ function revolver<T>(l: T[]): T[] {
 
 // Lo que ve el alumno (p) y lo que solo sabe el servidor (r).
 type Item = { p: unknown; r: any };
+// Todos los temas del curso, en un orden que cambia cada vez. Un ejercicio puede llevar opciones (op) y un dibujo (fig).
 function crearMatematicas(x: Examen): Item[] {
-  const indice = Object.keys(NIVELES).indexOf(x.nivel!), temas = Object.keys(TEMAS).filter((k) => k !== "mezclado");
+  const indice = Object.keys(NIVELES).indexOf(x.nivel!);
+  const temas = revolver((temasDe(indice) as string[]).filter((k) => k !== "mezclado"));
   const out: Item[] = [], vistos = new Set<string>();
   for (let i = 0; out.length < x.preguntas && i < 1000; i++) {
-    const e = TEMAS[temas[out.length % temas.length]][1](g, indice);
-    if (!vistos.has(e.t)) { vistos.add(e.t); out.push({ p: e.t, r: { n: e.a.n, d: e.a.d, dec: e.dec } }); }
+    const e = TEMAS[temas[out.length % temas.length]][1](g, indice), clave = e.t + JSON.stringify(e.fig || "");
+    if (vistos.has(clave)) continue;
+    vistos.add(clave);
+    const fig = e.fig ? { fig: e.fig } : {};
+    if (e.op) out.push({ p: { t: e.t, ops: e.op, ...fig }, r: { c: e.op.indexOf(e.a), a: e.a } });
+    else out.push({ p: e.fig ? { t: e.t, ...fig } : e.t, r: { n: e.a.n, d: e.a.d, dec: e.dec } });
   }
   return out;
 }
@@ -111,14 +117,14 @@ Deno.serve(async (req: Request) => {
       const { data: clave, error: e2 } = await db.from("claves_examen").select("preguntas,respuestas").eq("intento_id", intento.id).single();
       if (e2) throw e2;
       if (dadas.length !== clave.respuestas.length) return json({ error: "Faltan respuestas" }, 400);
-      const fallos: { t: string; respuesta?: string; repasa?: string }[] = [];
+      const fallos: { t: string; respuesta?: string; repasa?: string; fig?: unknown }[] = [];
       let nota = 0;
       clave.respuestas.forEach((r: any, i: number) => {
-        const p = clave.preguntas[i];
-        // En las de elegir no se dice la correcta: el banco es corto y se podría aprender de memoria.
-        if ("c" in r) { if (dadas[i] === r.c) nota++; else fallos.push({ t: p.t, repasa: r.tema }); }
+        const q = clave.preguntas[i], p = typeof q === "string" ? { t: q } : { t: q.t, ...(q.fig ? { fig: q.fig } : {}) };
+        // En las del banco no se dice la correcta: es corto y se podría aprender de memoria. Las de Matemáticas se inventan cada vez.
+        if ("c" in r) { if (dadas[i] === r.c) nota++; else fallos.push({ ...p, ...(r.a ? { respuesta: r.a } : { repasa: r.tema }) }); }
         else if (igual(leer(String(dadas[i] ?? "").slice(0, 40)), F(r.n, r.d))) nota++;
-        else fallos.push({ t: p, respuesta: mostrar(F(r.n, r.d), r.dec) });
+        else fallos.push({ ...p, respuesta: mostrar(F(r.n, r.d), r.dec) });
       });
       const total = clave.respuestas.length, aprobado = nota >= examen.minimo;
       // Solo una entrega gana, aunque lleguen dos a la vez.
@@ -149,7 +155,7 @@ Deno.serve(async (req: Request) => {
       if (body.todas && examen.curso !== "matematicas") return json({ titulo: examen.titulo, preguntas: (await leerBanco(db, id))
         .map((q) => ({ t: q.pregunta, respuesta: q.correcta, falsas: q.falsas, tema: q.tema })) });
       return json({ titulo: examen.titulo, preguntas: (await crear(db, id, examen)).map((i) => ({
-        t: typeof i.p === "string" ? i.p : (i.p as any).t, respuesta: respuestaDe(i),
+        t: typeof i.p === "string" ? i.p : (i.p as any).t, respuesta: respuestaDe(i), fig: (i.p as any).fig,
         ...("c" in i.r ? { falsas: (i.p as any).ops.filter((_: string, k: number) => k !== i.r.c), tema: i.r.tema } : {}) })) });
     }
     if (body.accion === "empezar") {
