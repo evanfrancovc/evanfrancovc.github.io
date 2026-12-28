@@ -136,6 +136,8 @@ Los temas de primaria salen de los textos escolares de [5.º](https://lapaz.bo/w
 
 **Propuesta propia:** los dibujos, los juegos de ordenar y los experimentos, y qué temas del plan entraron primero.
 
+**Lectura opcional, fuera del curso y de los exámenes:** identidad de género, como cultura general. Así lo decidió 👨.
+
 **Lo que falta del plan:** en 5.º, sistemas reproductores, medicina natural y emergencias. En 6.º, nutrientes, drogas, cuencas, biodiversidad, sistemas de agua y reproducción de plantas. Mezclas, tabla periódica, medidas, calor y energía eléctrica van en Física y Química.
 
 ### 📖 Lenguaje: `curso_de_lenguaje`
