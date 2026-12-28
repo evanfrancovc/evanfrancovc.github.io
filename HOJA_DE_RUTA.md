@@ -23,10 +23,12 @@ Actualizada el 28 de diciembre de 2026. "👨" significa que lo hace o lo decide
 | C1 | Examen corregido por el servidor | 🟡 Matemáticas 6.º. Falta que un adulto revise un ejemplo y que un alumno lo rinda |
 | C2 | Certificado para imprimir y zona de padres | 🟡 La zona de padres muestra exámenes y certificados, y ahí el papá escribe el nombre de cada hijo (probado con un servidor simulado). Falta imprimir el certificado |
 | C3 | Más niveles (primero 1.º de secundaria) y cursos | ⬜ |
-| D1–D5 | Más contenido | ⬜ |
-| D8 | Ciencias Naturales v1 | 🟡 Hecho y probado con un servidor simulado. Falta que un adulto revise las lecciones y preguntas, y probarlo de verdad |
+| D1–D3 | Más contenido | ⬜ |
+| D4 | Inglés: camino por curso y más frases | 🟡 Hecho y probado con un servidor simulado. Falta que un adulto que sepa inglés revise las frases nuevas |
+| D5 | Caligrafía: camino por curso | ✅ Eliges tu curso y te propone una hoja. Falta imprimir una y medirla (fase A3) |
+| D8 | Ciencias Naturales v1, ampliado a 47 lecciones | 🟡 Hecho y probado con un servidor simulado. Falta que un adulto revise las lecciones y preguntas, y probarlo de verdad |
 | D6 | Lenguaje, según el plan de Bolivia y ampliado con el de Argentina | 🟡 Publicado y probado con un servidor simulado. Falta que un adulto lea las preguntas, explicaciones y lecturas |
-| D7 | Ciencias Sociales v1 | 🟡 Hecho y probado con un servidor simulado. Falta que un adulto revise las lecciones y preguntas, y probarlo de verdad |
+| D7 | Ciencias Sociales: 43 lecciones, de 5.º de primaria a 2.º de secundaria | 🟡 Hecho y probado con un servidor simulado. Falta que un adulto revise las lecciones y preguntas, y probarlo de verdad |
 
 ## 2. 👨 Decisiones que faltan
 
@@ -66,9 +68,9 @@ Se puede intercalar con B y C cuando apetezca cambiar de tema.
 | **D3** | Matemáticas: potencias, álgebra y ecuaciones | M | Igual que D2, para 1.º y 2.º de secundaria |
 | **D4** | Inglés: camino sugerido por nivel, más frases y "aprendida" solo desde la caja 3 | M | Cada nivel dice por dónde empezar, y un adulto que sabe inglés revisó las frases nuevas |
 | **D5** | Caligrafía: camino sugerido por nivel | P | Eliges tu curso y te propone una hoja |
-| **D8** | Ciencias Naturales v1: 6 o 7 temas, un dibujo, juegos y un experimento por curso | M | Un adulto revisó las lecciones y preguntas, y un alumno hizo una ronda con su cuenta |
+| **D8** | Ciencias Naturales v1: de 11 a 13 temas, dos dibujos, juegos y un experimento por curso | M | Un adulto revisó las lecciones y preguntas, y un alumno hizo una ronda con su cuenta |
 | **D6** | Lenguaje v1: 40 palabras con tilde y una lectura. 👨 Crear el repositorio | M | Un adulto revisó las palabras y la lectura, y hay contenido para los cuatro niveles |
-| **D7** | Ciencias Sociales v1: los 9 departamentos y 4 temas por curso, de 6.º de primaria a 2.º de secundaria | M | Un adulto revisó las lecciones y preguntas, y un alumno hizo una ronda con su cuenta |
+| **D7** | Ciencias Sociales: los 9 departamentos y los temas del plan, de 5.º de primaria a 2.º de secundaria | M | Un adulto revisó las lecciones y preguntas, y un alumno hizo una ronda con su cuenta |
 
 ### E. Más adelante
 
@@ -106,6 +108,8 @@ El 6.º de primaria no la muestra como tema en su índice, así que los niveles 
 
 **Ya hecho:** eliges una letra o escribes un texto, eliges el tamaño y presionas "Imprimir". Sin cuentas ni progreso.
 
+**Camino por curso (fase D5):** eliges tu curso y te propone una hoja: 12 en 5.º, 10 en 6.º, 8 en 1.º de secundaria y 6 en 2.º. Hay mayúsculas, uniones de letras, lugares de Bolivia, fechas y textos nuevos.
+
 **La letra:** usa la familia **Playwrite**, hecha para aprender a escribir.
 
 - Tiene una versión "Guides" con las líneas ya dibujadas; el guion bajo `_` imprime solo las líneas.
@@ -113,6 +117,12 @@ El 6.º de primaria no la muestra como tema en su índice, así que los niveles 
 - Su licencia es SIL Open Font 1.1, que permite usarla y publicarla gratis. Guarda el archivo de la letra y el de su licencia dentro del repositorio.
 
 **Cada hoja lleva:** un modelo oscuro, una línea en gris claro para repasar y varias líneas vacías.
+
+### 🇬🇧 Inglés: `curso_de_ingles`
+
+Los temas salen del plan oficial (RM 1040/2022), leído en Docentes App: [secundaria](https://www.docentes.app/contenidos/secundaria/lengua-extranjera) y [primaria](https://www.docentes.app/contenidos/primaria/comunicacion-y-lenguajes), donde el inglés está dentro de Comunicación y Lenguajes. No pudimos abrir el plan en la web del Ministerio.
+
+**Fase D4:** 35 temas con 6 frases cada uno, un camino por curso y "aprendida" solo desde la caja 3. Tres temas de secundaria dicen "extra": no están en el plan y se agregaron con el Marco Común Europeo. La tabla de temas y lo que falta están en el `README.md` del curso.
 
 ### 🔢 Matemáticas: `curso_de_matematicas`
 
@@ -149,16 +159,20 @@ El nivel es de 1.º de secundaria, explicado desde cero, y los alumnos de primar
 
 Los temas de primaria salen de los textos escolares de [5.º](https://lapaz.bo/wp-content/uploads/2026/01/5to-ano-de-escolaridad-2025.pdf) y [6.º](https://lapaz.bo/wp-content/uploads/2026/01/6to-ano-de-escolaridad-2025.pdf) de 2025. Los de secundaria, del plan oficial (RM 1040/2022), leído en Docentes App: [1.º](https://www.docentes.app/contenidos/secundaria/ciencias-naturales-biologia-geografia/1/1) y [2.º](https://www.docentes.app/contenidos/secundaria/ciencias-naturales-biologia-geografia/2/1). No pudimos abrir el plan en la web del Ministerio.
 
-- **5.º de primaria:** pisos ecológicos, ciclo del agua, respiración y circulación, digestión, fotosíntesis, y Sol, Tierra y Luna.
-- **6.º de primaria:** pubertad y hormonas, niveles de organización, microorganismos, residuos y desastres, cadena trófica, atmósfera y planetas.
-- **1.º de secundaria:** universo, seres vivos, clasificación, célula, suelo, relaciones entre especies, adolescencia y bienestar.
-- **2.º de secundaria:** nutrición, sus problemas, sentidos, eclipses y mareas, flujo de energía, biomas, reproducción humana y cuidado.
+- **5.º de primaria:** pisos ecológicos, ciclo del agua, respiración y circulación, digestión, fotosíntesis, Sol, Tierra y Luna, agua segura y saneamiento, emergencias, sistema reproductor, medicina natural y convencional, y especies en peligro.
+- **6.º de primaria:** pubertad y hormonas, niveles de organización, microorganismos, residuos y desastres, cadena trófica, atmósfera y planetas, nutrientes, drogas, cuencas, biodiversidad, agua de casa y reproducción de plantas.
+- **1.º de secundaria:** universo, seres vivos, clasificación, célula, suelo, relaciones entre especies, adolescencia y bienestar, laboratorio y salud de la comunidad.
+- **2.º de secundaria:** nutrición, sus problemas, sentidos, eclipses y mareas, flujo de energía, biomas, reproducción humana y cuidado, manejo de bosques y cuencas, y auroras y vida en otros mundos.
 
-**Propuesta propia:** los dibujos, los juegos de ordenar y los experimentos, y qué temas del plan entraron primero.
+**Ampliación con el [currículo oficial de España](https://educagob.educacionfpydeportes.gob.es/curriculo/curriculo-lomloe/menu-curriculos-basicos/ed-secundaria-obligatoria/materias/biologia-geologia/criterios-evaluacion-primer-tercer-curso.html) (Biología y Geología):** en 1.º, vertebrados e invertebrados, y minerales y rocas. En 2.º, nervios, huesos y músculos; enfermedades y defensas; sueño, pantallas y adicciones; y cambio climático. El menú y las hojas las marcan como "ampliación".
+
+**👨 Leer primero, antes de que las use un alumno:** en 5.º, sistema reproductor (el texto oficial lo trae; aquí no habla de relaciones sexuales), emergencias y medicina natural. En 6.º, nutrientes y drogas. En 1.º, adolescencia. En 2.º, reproducción humana, enfermedades y defensas, y sueño, pantallas y adicciones.
+
+**Propuesta propia:** los dibujos, los juegos de ordenar y los experimentos.
 
 **Lectura opcional, fuera del curso y de los exámenes:** identidad de género, como cultura general. Así lo decidió 👨.
 
-**Lo que falta del plan:** en 5.º, sistemas reproductores, medicina natural y emergencias. En 6.º, nutrientes, drogas, cuencas, biodiversidad, sistemas de agua y reproducción de plantas. Mezclas, tabla periódica, medidas, calor y energía eléctrica van en Física y Química.
+**Lo que falta del plan:** ya entraron los temas que estaban anotados aquí. Falta compararlos con el libro que usa el estudiante. Mezclas, tabla periódica, medidas, calor y energía eléctrica van en Física y Química.
 
 ### 📖 Lenguaje: `curso_de_lenguaje`
 
@@ -176,13 +190,16 @@ Los temas de primaria salen de los textos escolares de [5.º](https://lapaz.bo/w
 
 Los temas salen del plan oficial (RM 1040/2022), leído en [Docentes App](https://www.docentes.app/contenidos/secundaria/ciencias-sociales), y del [texto escolar de 6.º de 2025](https://lapaz.bo/wp-content/uploads/2026/01/6to-ano-de-escolaridad-2025.pdf). No pudimos abrir el plan en la web del Ministerio.
 
-- **6.º de primaria:** Abya Yala, territorio, Revolución de 1952, democracia y derechos.
-- **1.º de secundaria:** geografía de Bolivia, organización del territorio, primeras culturas, Tiwanaku y aymaras. En el plan, los departamentos están aquí, en el tercer trimestre.
-- **2.º de secundaria:** incas, amazónicos y guaraníes; colonia y Potosí; Charcas y misiones; rebeliones de 1780 y 1781.
+- **5.º de primaria (10):** culturas antes de la colonia, Litoral, Guerra Federal, Chaco, vida en la colonia, independencia, defensa de la tierra, mujeres que cambiaron Bolivia, Estado Plurinacional y convivencia. Los temas salen del [texto escolar de 5.º de 2025](https://lapaz.bo/wp-content/uploads/2026/01/5to-ano-de-escolaridad-2025.pdf).
+- **6.º de primaria (8):** Abya Yala, territorio, Revolución de 1952, seguridad en las calles, acoso escolar, tipos de violencia, democracia y derechos, y economía.
+- **1.º de secundaria (14):** Ciencias Sociales, la Tierra, Madre Tierra y agua, fuentes de la historia, primeros seres humanos, primeras civilizaciones, Grecia y Roma, poblamiento de Abya Yala, mayas y aztecas, geografía de Bolivia, organización del territorio, primeras culturas, Tiwanaku y aymaras, y astronomía antigua. En el plan, los departamentos están aquí, en el tercer trimestre.
+- **2.º de secundaria (6):** incas, amazónicos y guaraníes; principios de la Constitución; colonia y Potosí; Charcas y misiones; rebeliones de 1780 y 1781; y el debate sobre la colonia.
 
-**Propuesta propia:** el mapa, las fichas y las preguntas de departamentos salen en los tres cursos.
+**🌍 Para saber más, de otro país (5):** salen del programa de Argentina (Núcleos de Aprendizajes Prioritarios, 2006). En 1.º de secundaria, la Edad Media y el mundo de hoy (7.º año). En 2.º, las revoluciones Francesa e Industrial, las independencias de América y América hoy (8.º año). Están aparte en el menú, llevan un aviso y no salen en las preguntas mezcladas.
 
-**Lo que falta del plan:** en 6.º, seguridad vial, acoso escolar, tipos de violencia y economía. En 1.º, el primer y el segundo trimestre (la Tierra, el origen del ser humano, Egipto, Grecia, Roma, mayas y aztecas) y la arqueoastronomía. En 2.º, los principios de la Constitución y el debate sobre la colonia. En 5.º de primaria, todo.
+**Propuesta propia:** el mapa, las fichas y las preguntas de departamentos salen en los cuatro cursos.
+
+👨 **Por leer:** las 43 lecciones necesitan la revisión de un adulto. Empieza por las delicadas: violencia y acoso escolar (6.º), economía (6.º), Litoral, Chaco y Estado Plurinacional (5.º), y el debate sobre la colonia (2.º de secundaria).
 
 ### 🖨️ Cómo hacer las hojas imprimibles
 
