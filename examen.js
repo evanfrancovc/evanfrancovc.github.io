@@ -14,9 +14,9 @@ try{sb=window.supabase.createClient("https://oizeqtqtycwjdfsuqzom.supabase.co","
 async function servidor(body){
  const {data,error}=await sb.functions.invoke("examen",{body});
  if(!error)return data;
- let mensaje="No se pudo conectar. Revisa el internet e inténtalo otra vez.";
+ let mensaje="No se pudo conectar. Revisa el internet e inténtalo otra vez.";const estado=error.context&&error.context.status;
  try{mensaje=(await error.context.json()).error||mensaje}catch(e){}
- throw new Error(mensaje);
+ throw Object.assign(new Error(mensaje),{estado});
 }
 // Dibuja la figura de un ejercicio (igual que en el curso de Matemáticas; el formato está en su geometria.js).
 function dibujar(f){
@@ -44,20 +44,27 @@ async function inicio(){
   if(error)throw new Error("No se pudo conectar. Revisa el internet e inténtalo otra vez.");
   if(!data.session)return pintar(p("Para rendir un examen, primero entra con tu cuenta."),el("p",{},enlace("/","Ir a la página principal")));
   usuario=data.session.user.id;
-  const [d,certs]=await Promise.all([servidor({accion:"lista"}),
-   sb.from("certificados").select("codigo,titulo,apodo,nota,total,emitido,alumno_id").order("emitido",{ascending:false})]);
+  const [d,certs,hechos]=await Promise.all([servidor({accion:"lista"}),
+   sb.from("certificados").select("codigo,titulo,apodo,nota,total,emitido,alumno_id").order("emitido",{ascending:false}),
+   sb.from("intentos").select("examen,curso,nivel,inicio,vence,entregado,nota,total,aprobado").eq("alumno_id",usuario).order("inicio",{ascending:false})]);
   if(certs.error)throw new Error("No se pudo cargar. Revisa el internet e inténtalo otra vez.");
   if(!d.examenes.length)return pintar(p("Tu cuenta todavía no puede rendir exámenes. El papá debe decir que eres alumno."));
   const lista=d.examenes.slice().sort((a,b)=>(b.curso===pedido)-(a.curso===pedido));
   const mios=d.adulto?certs.data:certs.data.filter(c=>c.alumno_id===usuario);
+  // Si los intentos no cargan, se puede rendir igual.
+  const intentos=hechos.data||[],idDe=i=>i.examen||i.curso+"-"+i.nivel,tituloDe=i=>(lista.find(x=>x.id===idDe(i))||{titulo:idDe(i)}).titulo;
+  const abierto=x=>intentos.some(i=>idDe(i)===x.id&&!i.entregado&&Date.parse(i.vence)>Date.now());
+  const usados=x=>intentos.filter(i=>idDe(i)===x.id&&Date.parse(i.inicio)>Date.now()-864e5).length;
+  const como=i=>i.entregado?`${i.nota} de ${i.total} · ${i.aprobado?"✅ aprobado":"no aprobado"}`:Date.parse(i.vence)+60000>Date.now()?"⏱️ en curso":"⌛ se acabó el tiempo sin entregar, quedó sin nota";
   pintar(
    ...(d.adulto?[p("Revisa los exámenes antes de que tus hijos los rindan. No se guarda nada.")]
     :[el("div",{className:"card"},p("Puedes usar papel y lápiz. No uses calculadora, apuntes ni ayuda."),p("El tiempo corre desde que empiezas, aunque cierres la página."))]),
    ...lista.map(x=>el("div",{className:"card"},el("b",{textContent:x.titulo}),
     p(`${x.preguntas} preguntas · ${x.minutos} minutos · apruebas con ${x.minimo} · ${x.porDia} intentos en 24 horas`,"tip"),
     ...(d.adulto?[btn("👀 Ver un ejemplo",()=>muestra(x,false)),...(x.curso==="matematicas"?[]:[btn("📋 Ver todas las preguntas",()=>muestra(x,true),"sec")])]
-     :[btn("▶️ Empezar o continuar",()=>empezar(x))]))),
-   el("h2",{textContent:d.adulto?"Certificados":"Mis certificados"}),...(mios.length?mios.map(certificado):[p("Todavía no hay certificados.","tip")]));
+     :[...(usados(x)?[p(`Usaste ${usados(x)} de ${x.porDia} intentos en las últimas 24 horas.`,"tip")]:[]),abierto(x)?btn("▶️ Continuar mi examen",()=>empezar(x)):btn("Ver y empezar",()=>antes(x))]))),
+   el("h2",{textContent:d.adulto?"Certificados":"Mis certificados"}),...(mios.length?mios.map(certificado):[p("Todavía no hay certificados. Se gana uno al aprobar un examen de esta página.","tip")]),
+   ...(intentos.length?[el("h2",{textContent:"Mis intentos"}),el("ul",{},...intentos.map(i=>el("li",{textContent:`${new Date(i.inicio).toLocaleDateString("es-BO")} · ${tituloDe(i)}: ${como(i)}`})))]:[]));
  }catch(e){pintar(p(e.message),btn("Reintentar",inicio))}
 }
 async function muestra(x,todas){
@@ -68,6 +75,13 @@ async function muestra(x,todas){
    el("ol",{},...d.preguntas.map(q=>el("li",{},`${q.t} → `,el("b",{textContent:q.respuesta}),...(q.fig?[dibujar(q.fig)]:[]),...(q.falsas?[el("div",{className:"tip",textContent:`${q.tema?q.tema+" · ":""}falsas: ${q.falsas.join(" / ")}`})]:[])))),
    ...(todas?[]:[btn("Otro ejemplo",()=>muestra(x,false))]),btn("Volver",inicio,"sec"));
  }catch(e){pintar(p(e.message),btn("Volver",inicio,"sec"))}
+}
+// Antes de gastar un intento, dice qué va a pasar.
+function antes(x){
+ pintar(el("div",{className:"card"},el("h2",{textContent:x.titulo}),p(`Son ${x.preguntas} preguntas y apruebas con ${x.minimo} aciertos.`),
+  p(`Al empezar corren ${x.minutos} minutos seguidos, aunque cierres la página.`),
+  p('Al terminar, toca "Entregar". Si sales y se acaba el tiempo, el examen queda sin nota y cuenta como intento.'),
+  btn("▶️ Empezar ahora",()=>empezar(x)),btn("Todavía no",inicio,"sec")));
 }
 async function empezar(x){
  pintar(p("Preparando tu examen…","tip"));
@@ -96,7 +110,15 @@ async function empezar(x){
    const r=await servidor({accion:"entregar",intento:d.intento,respuestas:d.preguntas.map((_,i)=>vacia(dadas[i])?null:dadas[i])});
    clearInterval(reloj);try{localStorage.removeItem(clave)}catch(e){}
    resultado(r);
-  }catch(e){enviando=false;entregar.disabled=false;aviso.textContent=e.message+" Tus respuestas siguen aquí."}
+  }catch(e){
+   // 409: ya estaba entregado. 410: pasó la hora límite. Repetir no sirve.
+   if(e.estado===409||e.estado===410){
+    clearInterval(reloj);try{localStorage.removeItem(clave)}catch(_){}
+    return pintar(p(e.estado===409?'Este examen ya estaba entregado. Mira tu nota en "Mis intentos".':"Se acabó el tiempo y el examen no llegó a entregarse. Quedó sin nota y cuenta como un intento."),btn("Volver",inicio));
+   }
+   // El servidor acepta la entrega hasta un minuto después de la hora: se vuelve a probar solo, si sigue en el examen.
+   if(porTiempo&&Date.now()<fin+70000)setTimeout(()=>{if(entregar.isConnected)enviar(true)},5000);
+   enviando=false;entregar.disabled=false;aviso.textContent=e.message+" Tus respuestas siguen aquí."}
  };
  const entregar=btn("✅ Entregar",()=>enviar(false));
  pintar(el("h2",{textContent:d.titulo}),tiempo,...(d.preguntas.some(q=>!q.ops)?[p("Puedes escribir −5, 3/4 o 0,75. No uses separador de miles. Resuelve con los números del dibujo, no midiéndolo.","tip")]:[]),

@@ -169,8 +169,8 @@ function resumen(filas){
  const caja=el("div",{}),fecha=f=>new Date(f).toLocaleDateString("es-BO"),niv=Object.values(NIVELES),sin=[];
  const curso=(titulo,f,corto,...dentro)=>({cuando:f.updated_at,nodo:el("details",{},el("summary",{textContent:`${titulo}: ${corto} · ${fecha(f.updated_at)}`}),...dentro)});
  const activos=[],en=filas.find(f=>f.course==="ingles");
- if(en){const d=en.data||{},n=o=>Object.keys(o||{}).length;
-  activos.push(curso("🇬🇧 Inglés",en,`⭐ ${cuantas(d.xp||0,"punto","puntos")}`,p(`${cuantas(Object.values(d.box||{}).filter(c=>c[0]>=3).length,"palabra aprendida","palabras aprendidas")} y ${cuantas(n(d.learned),"acertada","acertadas")} · ${cuantas(Object.entries(d.best||{}).filter(([k,v])=>k.startsWith("tema:")&&v>=5).length,"tema","temas")} de frases · niveles aprobados ${n(d.passed)}/3 · bloques Top 400 ${d.tpass||0}/8 · gramática ${Object.values(d.gram||{}).filter(g=>g.passed).length}/3 · prueba final ${d.final&&d.final.passed?"✅":"pendiente"}`,"soft")));
+ if(en){const d=en.data||{},n=o=>Object.keys(o||{}).length,caja=f=>Object.values(d.box||{}).filter(c=>f(c[0])).length;
+  activos.push(curso("🇬🇧 Inglés",en,`⭐ ${cuantas(d.xp||0,"punto","puntos")}`,p(`Palabras: ${cuantas(caja(c=>c>=3),"aprendida","aprendidas")} · ${caja(c=>c===2)} en camino · ${cuantas(n(d.learned),"acertada","acertadas")} alguna vez`),p("Aprendida: la recordó en tres días distintos. En camino: le falta recordarla un día más.","soft"),p(`Dentro del juego: ${cuantas(Object.entries(d.best||{}).filter(([k,v])=>k.startsWith("tema:")&&v>=5).length,"tema","temas")} de frases · niveles aprobados ${n(d.passed)}/3 · bloques Top 400 ${d.tpass||0}/8 · gramática ${Object.values(d.gram||{}).filter(g=>g.passed).length}/3 · prueba final ${d.final&&d.final.passed?"✅":"pendiente"}`,"soft")));
  }else sin.push("🇬🇧 Inglés");
  Object.entries(RONDAS).forEach(([id,[titulo,temas]])=>{
   const f=filas.find(x=>x.course===id),d=f&&f.data||{},rondas=d.rondas||[],leidas=Object.keys(d.leidas||{}).length;
@@ -183,26 +183,31 @@ function resumen(filas){
  return caja;
 }
 
-// Exámenes y certificados de un hijo. Los corrige y guarda el servidor: aquí solo se leen.
+// Exámenes y certificados de un alumno. Los corrige y guarda el servidor: aquí solo se leen.
 function examenes(id,ex){
  const caja=el("div",{},el("h4",{textContent:"🎓 Exámenes y certificados"}));
  if(!ex){caja.append(p("No se pudieron cargar. Recarga la página para intentarlo otra vez.","soft"));return caja}
  const fecha=f=>new Date(f).toLocaleDateString("es-BO");
  const materias={matematicas:"Matemáticas",ingles:"Inglés",lenguaje:"Lenguaje",sociales:"Sociales",naturales:"Naturales",fisica:"Física",quimica:"Química"};
+ // En Inglés el nivel del examen es básico, intermedio o avanzado, no el curso escolar.
+ const cual=i=>i.curso==="ingles"&&i.examen?"Inglés, nivel "+["básico","intermedio","avanzado"][i.examen.slice(-1)-1]:["ingles","fisica","quimica"].includes(i.curso)?materias[i.curso]:`${materias[i.curso]||i.curso}, ${NIVELES[i.nivel]||i.nivel}`;
+ caja.append(p("El certificado se gana al aprobar un examen de la página 🎓 Exámenes. Los puntos, las rondas y los exámenes dentro de los juegos no cuentan para el certificado.","soft"));
  const certs=ex.certificados.filter(c=>c.alumno_id===id),intentos=ex.intentos.filter(i=>i.alumno_id===id);
  if(!certs.length)caja.append(p(intentos.length?"Todavía no tiene certificados.":"Todavía no ha rendido exámenes.","soft"));
  certs.forEach(c=>caja.append(el("div",{className:"cert"},el("b",{textContent:"🏅 "+c.titulo}),p(`${c.apodo||"Nombre pendiente"} · ${c.nota} de ${c.total} · ${fecha(c.emitido)}`),p("Código: "+c.codigo),el("a",{href:"certificado.html?codigo="+encodeURIComponent(c.codigo),textContent:"🖨️ Ver e imprimir"}))));
  // El servidor acepta la entrega hasta un minuto después de la hora límite.
- const como=i=>i.entregado?`${i.nota} de ${i.total} · ${i.aprobado?"✅ aprobado":"no aprobado"}`:Date.now()>Date.parse(i.vence)+60000?"sin entregar":"⏱️ en curso";
- if(intentos.length)caja.append(el("details",{},el("summary",{textContent:`Ver todos los exámenes (${intentos.length})`}),
-  el("ul",{},...intentos.map(i=>el("li",{className:"soft",textContent:`${fecha(i.inicio)} · ${materias[i.curso]||i.curso}, ${NIVELES[i.nivel]||i.nivel}: ${como(i)}`})))));
+ const como=i=>i.entregado?`${i.nota} de ${i.total} · ${i.aprobado?"✅ aprobado":"no aprobado"}`:Date.now()>Date.parse(i.vence)+60000?"⌛ se acabó el tiempo sin entregar, quedó sin nota":"⏱️ en curso";
+ const linea=i=>`${fecha(i.inicio)} · ${cual(i)}: ${como(i)}`;
+ if(intentos.length)caja.append(p("Último examen: "+linea(intentos[0])));
+ if(intentos.length>1)caja.append(el("details",{},el("summary",{textContent:`Ver todos los exámenes (${intentos.length})`}),
+  el("ul",{},...intentos.map(i=>el("li",{className:"soft",textContent:linea(i)})))));
  return caja;
 }
 // Devuelve null si algo falla, para que el resto de la página siga funcionando.
 async function leerExamenes(ids){
  try{
   const [i,c]=await Promise.all([
-   sb.from("intentos").select("alumno_id,curso,nivel,inicio,vence,entregado,nota,total,aprobado").in("alumno_id",ids).order("inicio",{ascending:false}),
+   sb.from("intentos").select("alumno_id,examen,curso,nivel,inicio,vence,entregado,nota,total,aprobado").in("alumno_id",ids).order("inicio",{ascending:false}),
    sb.from("certificados").select("alumno_id,codigo,titulo,apodo,nota,total,emitido").in("alumno_id",ids).order("emitido",{ascending:false})]);
   return i.error||c.error?null:{intentos:i.data,certificados:c.data};
  }catch(e){return null}
@@ -302,7 +307,7 @@ async function inicio(aviso){
   if(!mia)partes.push(el("div",{className:"card"},p("Tu cuenta todavía no tiene tipo. El administrador debe decir si eres padre o alumno.")));
   if(mia&&mia.rol==="padre")partes.push(zonaPadres(user.id,c.data,apodos,a.data,await leerExamenes(ids),planes));
   if(mia&&mia.es_admin)partes.push(zonaAdmin(user.id,c.data,apodos));
-  if(!mia||mia.rol!=="padre")partes.push(el("h2",{textContent:"Mi avance"}),el("div",{className:"card"},resumen(a.data.filter(x=>x.user_id===user.id))));
+  if(!mia||mia.rol!=="padre")partes.push(el("h2",{textContent:"Mi avance"}),el("div",{className:"card"},resumen(a.data.filter(x=>x.user_id===user.id)),...(mia&&mia.rol==="alumno"?[examenes(user.id,await leerExamenes([user.id]))]:[])));
   app.replaceChildren(...partes);
  }catch(e){
   app.replaceChildren(el("h1",{textContent:"📚 Mis cursos"}),p("No pude cargar tu cuenta. Revisa tu internet."),btn("Reintentar",()=>inicio()),btn("🚪 Salir",salir,"sec"),p("Si tienes un plan del día, lo verás cuando vuelva la conexión.","soft"),cursos());
