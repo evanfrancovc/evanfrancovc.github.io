@@ -26,3 +26,18 @@ function practicoEseDia(filas,id,fecha){
  // Inglés no guarda la fecha de cada ronda: se usa la última vez que guardó.
  return id==="ingles"?es(f.updated_at):(d.rondas||[]).some(r=>es(r.f))||Object.values(d.leidas||{}).some(es);
 }
+
+// ----- Plan del día -----
+// Un plan propio para un alumno, revisado antes por el papá. Vive en la tabla "planes": nunca se escribe en este archivo.
+// {nota, materias:[{curso, tema, alcance, meta, minutos, hora, logro:{tema, bien, nivel}}]}
+//  hora: opcional, por ejemplo "16:00 a 16:30".   logro: opcional, la ronda que cumple la meta (los mismos nombres del avance).
+const fechaPlan=f=>f.toLocaleDateString("en-CA");
+const planDe=(planes,alumno,fecha)=>{const f=(planes||[]).find(x=>x.alumno_id===alumno&&x.dia===fechaPlan(fecha));return f&&f.plan&&Array.isArray(f.plan.materias)&&f.plan.materias.length?f.plan:null};
+const cursoDe=id=>{const c=CURSOS_PROFESOR.find(x=>x[0]===id);return c?{id,href:c[1],nombre:c[2]}:null};
+// "lograda", "practicada" o "pendiente", según lo que el alumno hizo ese día.
+function estadoMateria(m,filas,fecha){
+ const l=m.logro,f=(filas||[]).find(x=>x.course===m.curso);
+ const hoy=r=>numeroDeDia(new Date(r.f))===numeroDeDia(fecha);
+ if(l&&f&&((f.data||{}).rondas||[]).some(r=>hoy(r)&&r.tema===l.tema&&r.bien>=l.bien&&(l.nivel==null||r.nivel===l.nivel)))return"lograda";
+ return practicoEseDia(filas,m.curso,fecha)?"practicada":"pendiente";
+}

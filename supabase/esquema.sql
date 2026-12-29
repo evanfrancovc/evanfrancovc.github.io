@@ -157,6 +157,21 @@ grant execute on function public.empezar_examen(uuid, text, text, text, int, int
 -- La función anterior, sin p_examen, se quitó cuando ya nadie la usaba.
 drop function public.empezar_examen(uuid, text, text, int, int, jsonb, jsonb);
 
+-- 3e. Plan de estudio del día, 29 de diciembre de 2026, con aprobación del papá.
+-- El navegador solo lee: cada alumno el suyo y el papá los de sus hijos. Se escribe desde el servidor.
+create table public.planes (
+  alumno_id uuid not null references auth.users(id) on delete cascade,
+  dia date not null,
+  plan jsonb not null check (coalesce(jsonb_typeof(plan->'materias') = 'array', false) and pg_column_size(plan) < 20000),
+  creado timestamptz not null default now(),
+  primary key (alumno_id, dia)
+);
+alter table public.planes enable row level security;
+revoke all on public.planes from public, anon, authenticated;
+grant select on public.planes to authenticated;
+grant select, insert, update, delete on public.planes to service_role;
+create policy "ver mi plan o el de mis hijos" on public.planes for select to authenticated using (alumno_id = (select auth.uid()) or privado.es_hijo(alumno_id));
+
 -- 4. Lo que existe y no se crea arriba
 -- * Función public.rls_auto_enable() y aviso automático (event trigger) "ensure_rls":
 --   encienden RLS en cada tabla nueva de public. Nadie puede llamarla
