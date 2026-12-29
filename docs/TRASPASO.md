@@ -6,6 +6,7 @@ Actualizado el 28 de diciembre de 2026, por la tarde. Empieza por `CLAUDE.md`, s
 
 - Página principal con entrada única, y zonas de padres y administración. La zona de padres muestra primero los cursos con actividad.
 - Cuentas: el padre es también administrador; sus dos hijos están unidos como alumnos (6.º de primaria y 1.º de secundaria). El registro de usuarios nuevos está apagado.
+- Profesor virtual (`profesor.js`): cada día indica un curso y una tarea, y repite la rueda cada 9 días. Sale de la fecha, no guarda datos. La zona de padres dice si el hijo ya practicó el curso del día.
 - Nueve cursos: Inglés, Matemáticas, Caligrafía, Lenguaje, Ciencias Sociales, Ciencias Naturales, Física, Química y Teclado.
 - 21 exámenes con certificado en `examen.html`, y el certificado para imprimir en `certificado.html`. El nombre del certificado lo escribe solo el papá.
 - Página de privacidad en `privacidad.html`, enlazada desde la página principal y desde la entrada de Inglés.

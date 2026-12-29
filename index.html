@@ -31,12 +31,20 @@ footer{max-width:680px;margin:0 auto}
 footer a,.priv{display:inline-block;padding:12px 0;color:#5b45e0}
 .aprende{margin-top:12px}
 .aprende a{display:inline-block;padding:10px 0}
+.profe{border-color:#5b45e0;background:#faf9ff}
+.profe .dice{display:flex;gap:14px;align-items:flex-start}
+.profe .cara{font-size:52px;line-height:1}
+.profe h2{margin:0 0 4px}
+.profe p{margin:4px 0}
+.profe .ir{display:block;background:#5b45e0;color:#fff;text-align:center;text-decoration:none;font-weight:700;padding:12px;border-radius:10px;margin-top:12px}
+.profe a:focus-visible,.profe summary:focus-visible{outline:3px solid #221d3f;outline-offset:2px}
 </style>
 </head>
 <body>
 <main id="app"><p>Cargando…</p></main>
 <footer><a href="/privacidad.html">🔒 Privacidad: qué datos guardamos</a></footer>
 <script src="supabase.js"></script>
+<script src="profesor.js"></script>
 <script>
 // La clave "publicable" es pública a propósito: protegen las reglas de la base de datos.
 const SUPA={url:"https://oizeqtqtycwjdfsuqzom.supabase.co",key:"sb_publishable_xFpOggjuQgqyo9Zgh63Nnw_ZYV11I-s"};
@@ -54,9 +62,25 @@ const estado=()=>{const s=p("","soft");s.setAttribute("role","status");return s}
 const APRENDE=[["repositorio-y-commit","📦 Repositorio, commit y publicar"],["pedir-a-claude","💬 Pedirle algo a Claude y revisar su respuesta"],["tipos-de-cuenta","🔑 Cuentas y permisos"],["sesion-y-localstorage","🎟️ Sesión, contraseña y localStorage"],["tablas-y-rls","🗂️ Qué es una tabla y qué hace RLS"],["examen-en-el-servidor","🎓 Por qué el servidor corrige el examen"],["archivos-en-windows","📁 Carpetas, archivos y extensiones en Windows"]];
 const aprende=()=>el("details",{className:"card aprende"},el("summary",{textContent:"💡 Aprende cómo funciona"}),p("Páginas de 5 minutos sobre las herramientas de este proyecto.","soft"),
  el("ul",{},...APRENDE.map(([f,t])=>el("li",{},el("a",{href:`aprende/${f}.html`,textContent:t})))));
-function cursos(){
+// Tarjeta del profesor virtual. El curso de cada día se decide en profesor.js.
+function profesor(filas){
+ const hoy=new Date(),c=cursoDelDia(hoy),largo=f=>f.toLocaleDateString("es",{weekday:"long",day:"numeric",month:"long"});
+ const otros=[1,2,3,4,5,6].map(n=>new Date(hoy.getFullYear(),hoy.getMonth(),hoy.getDate()+n));
+ const caja=el("section",{className:"card profe"},
+  el("div",{className:"dice"},el("span",{className:"cara",textContent:"🦉",ariaHidden:"true"}),
+   el("div",{},p(`Profe Búho · ${largo(hoy)}`,"soft"),el("h2",{textContent:"Hoy te toca "+c.nombre}),p(c.tarea),
+    p(practicoEseDia(filas,c.id,hoy)?"✅ Ya practicaste hoy. ¡Buen trabajo! Mañana toca otro curso.":"Con 15 o 20 minutos está bien.","soft"))),
+  el("a",{href:c.href,className:"ir",textContent:"Ir a "+c.nombre}),
+  el("details",{},el("summary",{textContent:"📅 Los próximos días"}),el("ul",{},...otros.map(f=>el("li",{textContent:`${largo(f)}: ${cursoDelDia(f).nombre}`})))));
+ // Si la página queda abierta hasta el día siguiente, al volver a mirarla cambia el curso.
+ clearInterval(relojProfe);
+ relojProfe=setInterval(()=>{if(numeroDeDia(new Date())!==numeroDeDia(hoy))caja.replaceWith(profesor(filas))},60000);
+ return caja;
+}
+let relojProfe=0;
+function cursos(filas){
  const c=(href,titulo,desc)=>el(href?"a":"div",href?{href,className:"curso"}:{className:"curso pronto"},el("b",{textContent:titulo}),el("span",{textContent:desc}));
- return el("div",{},el("div",{className:"cursos"},
+ return el("div",{},profesor(filas),el("div",{className:"cursos"},
   c("/curso_de_ingles/","🇬🇧 Inglés","Juegos, exámenes y repaso de palabras."),
   c("/curso_de_matematicas/","🔢 Matemáticas","Ejercicios en pantalla y hojas para imprimir."),
   c("/curso_de_fisica/","🔭 Física","Lecciones con dibujos, ejercicios y hojas. Para todos los niveles."),
@@ -165,12 +189,14 @@ function zonaPadres(yo,cuentas,apodos,avances,ex){
  const niv=Object.entries(NIVELES);
  const caja=el("section",{},el("h2",{textContent:"👨‍👩‍👧 Mis hijos"}),p("Los resultados los anota el juego: sirven para acompañar, no son certificados.","soft"));
  if(!hijos.length)caja.append(p("Todavía no hay alumnos. Créalos abajo.","soft"));
+ const hoy=new Date(),toca=cursoDelDia(hoy);
  hijos.forEach(h=>{
   const [ln,niveles]=opciones("Curso",niv,h.nivel||"6p");
   const [lm,nombre]=campo("Nombre para el certificado",{type:"text",maxLength:60,autocomplete:"off",value:h.nombre_certificado||""});
   const pendiente=ex&&ex.certificados.some(c=>c.alumno_id===h.id&&!c.apodo);
   const [lc,clave]=campo("Contraseña nueva",{type:"password",autocomplete:"new-password"});
   caja.append(el("div",{className:"card"},el("h3",{textContent:apodos.get(h.id)||"Alumno"}),p((h.usuario?`Usuario: ${h.usuario} · `:"Entra con su correo · ")+(NIVELES[h.nivel]||"curso sin elegir"),"soft"),
+   p(`🦉 Hoy le toca ${toca.nombre}: `+(toca.id==="caligrafia"?"es en papel, pídele su hoja.":practicoEseDia(avances.filter(a=>a.user_id===h.id),toca.id,hoy)?"✅ ya practicó.":"todavía no hay práctica guardada.")),
    resumen(avances.filter(a=>a.user_id===h.id)),examenes(h.id,ex),
    el("details",{open:!!pendiente},el("summary",{textContent:"🏅 Nombre para el certificado: "+(h.nombre_certificado||"sin escribir")}),
     p((pendiente?"Hay un certificado esperando este nombre. ":"")+"Solo tú puedes escribirlo o cambiarlo. Lo ven tu hijo, tú y el administrador. Si lo corriges, cambia también en sus certificados.","soft"),
@@ -232,7 +258,7 @@ async function inicio(aviso){
   const a=await sb.from("progress").select("user_id,course,data,updated_at").in("user_id",ids);if(a.error)throw a.error;
   const tipo=!mia?"sin tipo todavía":[mia.es_admin?"Administrador":"",mia.rol==="padre"?"Padre o madre":mia.rol==="alumno"?"Alumno · "+(NIVELES[mia.nivel]||""):""].filter(Boolean).join(" · ");
   const partes=[el("div",{className:"top"},el("div",{},el("b",{textContent:"👤 "+(apodos.get(user.id)||nick)}),el("div",{className:"soft",textContent:tipo})),btn("🚪 Salir",salir,"sec")),
-   el("h1",{textContent:"📚 Mis cursos"}),...(aviso?[p(aviso)]:[]),cursos()];
+   el("h1",{textContent:"📚 Mis cursos"}),...(aviso?[p(aviso)]:[]),cursos(a.data.filter(x=>x.user_id===user.id))];
   if(!mia)partes.push(el("div",{className:"card"},p("Tu cuenta todavía no tiene tipo. El administrador debe decir si eres padre o alumno.")));
   if(mia&&mia.rol==="padre")partes.push(zonaPadres(user.id,c.data,apodos,a.data,await leerExamenes(ids)));
   if(mia&&mia.es_admin)partes.push(zonaAdmin(user.id,c.data,apodos));

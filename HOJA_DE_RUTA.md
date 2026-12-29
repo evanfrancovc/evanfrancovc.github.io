@@ -1,6 +1,6 @@
 # 🗺️ Hoja de ruta de la escuela de cursos
 
-Actualizada el 28 de diciembre de 2026. "👨" significa que lo hace o lo decide el papá.
+Actualizada el 29 de diciembre de 2026. "👨" significa que lo hace o lo decide el papá.
 
 **Para seguir donde quedamos:** lee [docs/TRASPASO.md](docs/TRASPASO.md).
 
@@ -31,6 +31,7 @@ Actualizada el 28 de diciembre de 2026. "👨" significa que lo hace o lo decide
 | D6 | Lenguaje, según el plan de Bolivia y ampliado con el de Argentina | 🟡 Publicado y probado con un servidor simulado. Falta que un adulto lea las preguntas, explicaciones y lecturas |
 | D7 | Ciencias Sociales: 43 lecciones, de 5.º de primaria a 2.º de secundaria | 🟡 Hecho y probado con un servidor simulado. Falta que un adulto revise las lecciones y preguntas, y probarlo de verdad |
 | D9 | Teclado: 25 lecciones y el juego "Cielo de palabras", en español latinoamericano e inglés US International | 🟡 Hecho y probado con un servidor simulado. Falta que un alumno lo use con su teclado y su cuenta |
+| P1 | Profesor virtual: el Profe Búho indica un curso diferente cada día en la página principal | 🟡 Hecho y probado con un servidor simulado. Falta que un alumno lo siga varios días con su cuenta |
 
 ## 2. 👨 Decisiones que faltan
 
