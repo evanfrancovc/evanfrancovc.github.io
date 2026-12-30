@@ -33,6 +33,7 @@ Actualizada el 30 de diciembre de 2026. "👨" significa que lo hace o lo decide
 | D9 | Teclado: 25 lecciones y el juego "Cielo de palabras", en español latinoamericano e inglés US International | 🟡 Hecho y probado con un servidor simulado. Falta que un alumno lo use con su teclado y su cuenta |
 | D10 | Inglés desde cero (`curso_de_ingles_v2`): una sola ruta, cuatro pasos diarios y prueba de ubicación. Primeras 20 lecciones | 🟡 Hecho y probado con un servidor simulado. Falta la prueba de cuatro semanas con alumnos, antes de escribir más lecciones |
 | D11 | Computación (`curso_de_computacion`): Etapa 0 desde cero, con 30 lecciones y 10 prácticas, y ruta de 2027 hacia los objetivos de CompTIA A+ V15 | 🟡 Etapa 0 hecha y probada con un servidor simulado. Falta que un alumno la use y escribir la Etapa 1 antes del 15 de marzo de 2027 |
+| D12 | Manual de usuario en cada uno de los 11 cursos (`manual.html`). Reemplaza a "Aprende cómo funciona" en la página principal | 🟡 Hecho y probado. Falta que un alumno y un adulto lo lean y digan qué no se entiende |
 | P1 | Profesor virtual: el Profe Búho indica un curso diferente cada día en la página principal | 🟡 Hecho y probado con un servidor simulado. Falta que un alumno lo siga varios días con su cuenta |
 | P2 | Plan del día por alumno: materia, alcance, meta y tiempo. Lo publica una tarea programada de Claude, de lunes a sábado a las 6:00 de Bolivia | 🟡 La página está probada con una familia inventada. Falta ver varios días de planes automáticos y que los alumnos los sigan |
 

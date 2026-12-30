@@ -30,6 +30,7 @@ Proyecto educativo familiar y gratuito: una página principal y varios cursos we
 - Tablas: `profiles`, `progress` (una fila por usuario y curso) y `cuentas` (tipo: administrador, padre o alumno). La función del servidor `cuentas` crea alumnos y cambia tipos y contraseñas; las reglas impiden que el navegador escriba en `cuentas`.
 - La sesión se abre en la página principal y los cursos la reutilizan. Los alumnos tienen su propio usuario, sin correo. "Salir" usa `signOut({scope:"local"})`.
 - Certificados: el nombre lo escribe solo el papá (`cuentas.nombre_certificado`) y la función de la base `empezar_examen` controla el límite diario. Tablas `intentos`, `certificados` (el navegador solo lee), `claves_examen` y `banco_examen` (solo el servidor). Las preguntas de `banco_examen` no se copian en GitHub. La función `examen` crea, corrige y certifica; todos los cursos menos Caligrafía, Teclado y Computación tienen examen en `examen.html`. La identidad de género no entra en ningún examen. `docs/DISENO_CUENTAS.md` explica cómo funciona hoy y guarda la propuesta antigua.
+- Cada curso tiene `manual.html`, el manual para alumnos y papás, enlazado arriba en su pantalla de inicio. Su estilo es `comun/v1/manual.css`. Si cambias un botón, una pantalla o una regla de un curso o de los exámenes, corrige también el manual. Un curso nuevo lleva el suyo.
 
 ## Antes de empezar
 
@@ -65,7 +66,7 @@ Mientras avanza el proyecto, crea materiales cortos para aprender a usar Claude,
 - **Cuándo:** la primera vez que el estudiante usa una herramienta o idea que volverá a necesitar, cuando algo lo confundió dos veces, o cuando lo pide. Máximo **uno por fase**. No detengas un arreglo urgente por esto.
 - **Cuándo no:** si ya existe uno (actualízalo) o si basta una frase en el chat.
 - **Cómo:** una página HTML que funcione sola, de 5 minutos o menos. Lleva una idea, un ejemplo de este proyecto, algo para probar sin riesgo y 3 preguntas con respuesta. Sirve para celular y para imprimir.
-- **Dónde:** `aprende/<tema>.html` en este repositorio, y anótalo en `aprende/README.md`.
+- **Dónde:** `aprende/<tema>.html` en este repositorio, y anótalo en `aprende/README.md`. La página principal ya no los muestra (decisión del 30 de diciembre de 2026).
 - **Prohibido:** datos personales, claves, capturas de cuentas reales o prácticas sobre la base de datos real.
 - Si explica botones o menús, comprueba la documentación oficial y pon la fecha.
 

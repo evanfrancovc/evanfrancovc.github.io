@@ -29,8 +29,6 @@ h4{margin:14px 0 4px}
 .cert p{margin:2px 0;overflow-wrap:anywhere}
 footer{max-width:680px;margin:0 auto}
 footer a,.priv{display:inline-block;padding:12px 0;color:#5b45e0}
-.aprende{margin-top:12px}
-.aprende a{display:inline-block;padding:10px 0}
 .profe{border-color:#5b45e0;background:#faf9ff}
 .profe .dice{display:flex;gap:14px;align-items:flex-start}
 .profe .cara{font-size:52px;line-height:1}
@@ -63,9 +61,6 @@ function campo(etiqueta,props){const i=el("input",props||{});i.setAttribute("ari
 function opciones(etiqueta,lista,valor){const s=el("select",{});s.setAttribute("aria-label",etiqueta);lista.forEach(([v,t])=>s.add(new Option(t,v)));if(valor!=null)s.value=valor;return[el("label",{textContent:etiqueta}),s]}
 const estado=()=>{const s=p("","soft");s.setAttribute("role","status");return s};
 
-const APRENDE=[["repositorio-y-commit","📦 Repositorio, commit y publicar"],["pedir-a-claude","💬 Pedirle algo a Claude y revisar su respuesta"],["tipos-de-cuenta","🔑 Cuentas y permisos"],["sesion-y-localstorage","🎟️ Sesión, contraseña y localStorage"],["tablas-y-rls","🗂️ Qué es una tabla y qué hace RLS"],["examen-en-el-servidor","🎓 Por qué el servidor corrige el examen"],["archivos-en-windows","📁 Carpetas, archivos y extensiones en Windows"]];
-const aprende=()=>el("details",{className:"card aprende"},el("summary",{textContent:"💡 Aprende cómo funciona"}),p("Páginas de 5 minutos sobre las herramientas de este proyecto.","soft"),
- el("ul",{},...APRENDE.map(([f,t])=>el("li",{},el("a",{href:`aprende/${f}.html`,textContent:t})))));
 // Tarjeta del profesor virtual. El curso de cada día se decide en profesor.js.
 function profesor(filas,yo,planes){
  const plan=planDe(planes,yo,new Date());
@@ -117,7 +112,7 @@ function cursos(filas,yo,planes){
   c("/curso_de_sociales/","🌎 Ciencias Sociales","Mapa de Bolivia, historia, convivencia y hojas."),
   c("/curso_de_teclado/","⌨️ Teclado","Escribe con los diez dedos: lecciones y un juego, en español e inglés."),
   c("/curso_de_ingles/","🎮 Juego de Inglés","El curso anterior: juegos, exámenes y repaso de palabras."),
-  c("/examen.html","🎓 Exámenes","Exámenes con certificado. Necesitas tu cuenta.")),aprende());
+  c("/examen.html","🎓 Exámenes","Exámenes con certificado. Necesitas tu cuenta.")));
 }
 // Llama a la función del servidor y devuelve el mensaje de error, o "" si salió bien.
 async function pedir(body){
