@@ -186,6 +186,40 @@ grant select on public.planes to authenticated;
 grant select, insert, update, delete on public.planes to service_role;
 create policy "ver mi plan o el de mis hijos" on public.planes for select to authenticated using (alumno_id = (select auth.uid()) or privado.es_hijo(alumno_id));
 
+-- 3f. Avisos de tareas en papel, 30 de diciembre de 2026, con aprobación del papá.
+-- El alumno avisa que terminó su hoja y solo su papá o mamá la aprueba o pide repetirla. Para otro curso en papel, amplía el check de "curso".
+create table public.entregas (
+  alumno_id uuid not null references auth.users(id) on delete cascade,
+  dia date not null,
+  curso text not null check (curso in ('caligrafia')),
+  estado text not null default 'por_revisar' check (estado in ('por_revisar','aprobada','repetir')),
+  avisado timestamptz not null default now(),
+  revisado timestamptz,
+  primary key (alumno_id, dia, curso)
+);
+alter table public.entregas enable row level security;
+revoke all on public.entregas from public, anon, authenticated;
+-- El navegador solo puede escribir estas columnas; las horas las pone la base de datos.
+grant select, insert (alumno_id, dia, curso), update (estado) on public.entregas to authenticated;
+grant select, insert, update, delete on public.entregas to service_role;
+create policy "ver mis entregas o las de mis hijos" on public.entregas for select to authenticated using (alumno_id = (select auth.uid()) or privado.es_hijo(alumno_id));
+-- El día es el de Bolivia, con un día de margen por la hora del dispositivo.
+create policy "el alumno avisa" on public.entregas for insert to authenticated with check (
+  alumno_id = (select auth.uid()) and estado = 'por_revisar'
+  and exists (select 1 from public.cuentas c where c.id = (select auth.uid()) and c.rol = 'alumno')
+  and dia between (now() at time zone 'America/La_Paz')::date - 1 and (now() at time zone 'America/La_Paz')::date + 1);
+create policy "el alumno avisa que la repitio" on public.entregas for update to authenticated
+  using (alumno_id = (select auth.uid()) and estado = 'repetir') with check (alumno_id = (select auth.uid()) and estado = 'por_revisar');
+create policy "el papa revisa" on public.entregas for update to authenticated
+  using (privado.es_hijo(alumno_id) and estado = 'por_revisar') with check (privado.es_hijo(alumno_id) and estado in ('aprobada','repetir'));
+create function privado.fechar_entrega() returns trigger language plpgsql set search_path = '' as $f$
+begin
+  if new.estado = 'por_revisar' then new.avisado := now(); new.revisado := null; else new.revisado := now(); end if;
+  return new;
+end $f$;
+revoke all on function privado.fechar_entrega() from public, anon, authenticated;
+create trigger fechar_entrega before insert or update on public.entregas for each row execute function privado.fechar_entrega();
+
 -- 4. Lo que existe y no se crea arriba
 -- * Función public.rls_auto_enable() y aviso automático (event trigger) "ensure_rls":
 --   encienden RLS en cada tabla nueva de public. Nadie puede llamarla
