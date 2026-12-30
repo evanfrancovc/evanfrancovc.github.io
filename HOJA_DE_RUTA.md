@@ -36,6 +36,7 @@ Actualizada el 30 de diciembre de 2026. "👨" significa que lo hace o lo decide
 | D12 | Manual de usuario en cada uno de los 11 cursos (`manual.html`). Reemplaza a "Aprende cómo funciona" en la página principal | 🟡 Hecho y probado. Falta que un alumno y un adulto lo lean y digan qué no se entiende |
 | P1 | Profesor virtual: el Profe Búho indica un curso diferente cada día en la página principal | 🟡 Hecho y probado con un servidor simulado. Falta que un alumno lo siga varios días con su cuenta |
 | P2 | Plan del día por alumno: materia, alcance, meta y tiempo. Lo publica una tarea programada de Claude, de lunes a sábado a las 6:00 de Bolivia | 🟡 La página está probada con una familia inventada. Falta ver varios días de planes automáticos y que los alumnos los sigan |
+| P3 | Cuándo está completada una tarea: criterios a la vista en el plan, y las tareas en papel las aprueba el papá | 🟡 Hecho y probado con un servidor simulado y una familia inventada. Falta que un alumno avise y su papá apruebe con sus cuentas |
 
 ## 2. 👨 Decisiones que faltan
 

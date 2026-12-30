@@ -43,6 +43,9 @@ function practicoEseDia(filas,id,fecha){
 const fechaPlan=f=>f.toLocaleDateString("en-CA");
 const planDe=(planes,alumno,fecha)=>{const f=(planes||[]).find(x=>x.alumno_id===alumno&&x.dia===fechaPlan(fecha));return f&&f.plan&&Array.isArray(f.plan.materias)&&f.plan.materias.length?f.plan:null};
 const cursoDe=id=>{const c=[...CURSOS_PROFESOR,...FUERA_DE_RUEDA].find(x=>x[0]===id);return c?{id,href:c[1],nombre:c[2]}:null};
+// Tareas en papel: la computadora no puede verlas. El alumno avisa y su papá o mamá las aprueba. Los avisos viven en la tabla "entregas".
+const esPapel=id=>id==="caligrafia";
+const entregaDe=(entregas,alumno,curso,dia)=>(entregas||[]).find(e=>e.alumno_id===alumno&&e.curso===curso&&e.dia===dia);
 // "lograda", "practicada" o "pendiente", según lo que el alumno hizo ese día.
 function estadoMateria(m,filas,fecha){
  const l=m.logro,f=(filas||[]).find(x=>x.course===m.curso);

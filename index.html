@@ -38,6 +38,7 @@ footer a,.priv{display:inline-block;padding:12px 0;color:#5b45e0}
 .plan{list-style:none;padding:0;margin:12px 0 0}
 .plan li{border-top:2px solid #dad5f5;padding:12px 0}
 .plan h3{margin:0}
+.revisar{border-top:2px solid #dad5f5;padding:12px 0}.revisar:last-child{padding-bottom:0}
 .plan li:last-child{padding-bottom:0}
 .profe a:focus-visible,.profe summary:focus-visible{outline:3px solid #221d3f;outline-offset:2px}
 </style>
@@ -62,18 +63,59 @@ function opciones(etiqueta,lista,valor){const s=el("select",{});s.setAttribute("
 const estado=()=>{const s=p("","soft");s.setAttribute("role","status");return s};
 
 // Tarjeta del profesor virtual. El curso de cada día se decide en profesor.js.
-function profesor(filas,yo,planes){
+function profesor(filas,yo,planes,entregas){
  const plan=planDe(planes,yo,new Date());
- const caja=plan?tarjetaPlan(plan,filas):tarjetaRueda(filas),hoy=numeroDeDia(new Date());
+ const caja=plan?tarjetaPlan(plan,filas,yo,entregas):tarjetaRueda(filas,yo,entregas),hoy=numeroDeDia(new Date());
  // Si la página queda abierta hasta el día siguiente, la tarjeta cambia sola.
  clearInterval(relojProfe);
- relojProfe=setInterval(()=>{if(numeroDeDia(new Date())!==hoy)caja.replaceWith(profesor(filas,yo,planes))},60000);
+ relojProfe=setInterval(()=>{if(numeroDeDia(new Date())!==hoy)caja.replaceWith(profesor(filas,yo,planes,entregas))},60000);
  return caja;
 }
-const ESTADO_PLAN={lograda:"✅ Meta lograda",practicada:"🟡 Ya practicaste hoy",pendiente:"⬜ Pendiente"};
+// Lo que ve el alumno de cada tarea. Con "logro", se completa sola al llegar a la meta; sin "logro", la computadora solo sabe si practicó.
+const textoEstado=(m,estado)=>estado==="lograda"?"✅ Completada: llegaste a la meta."
+ :m.logro?(estado==="practicada"?"🟡 Ya practicaste, pero falta la meta. ":"⬜ Pendiente. ")+"Se completa sola cuando llegas a la meta en pantalla."
+ :estado==="practicada"?"✅ Ya practicaste hoy.":"⬜ Pendiente. Se marca sola cuando practicas en pantalla.";
+const REGLAS_PLAN=["✅ Se completa sola cuando haces en pantalla, hoy mismo, lo que pide la 🎯 meta.","🟡 Leer la lección es el primer paso, pero no alcanza: falta la práctica en pantalla.","📄 Las hojas para imprimir son práctica extra. En Caligrafía la hoja sí es la tarea: se completa cuando tu papá o mamá la aprueba.","🎓 Los exámenes con certificado son de todo el curso. No son parte de la tarea del día."];
 const minutosDe=plan=>plan.materias.reduce((t,m)=>t+(+m.minutos||0),0);
+// Guarda en la tabla "entregas" y vuelve a cargar la página. Si falla, lo dice y deja reintentar.
+function botonesEntrega(...lista){
+ const s=estado();
+ const botones=lista.map(([texto,aviso,guardar,clase])=>btn(texto,async()=>{
+  botones.forEach(b=>b.disabled=true);s.textContent="Guardando…";
+  let mal=true;try{mal=!!(await guardar()).error}catch(e){}
+  if(mal){botones.forEach(b=>b.disabled=false);s.textContent="No se pudo guardar. Revisa tu internet e inténtalo otra vez."}else await inicio(aviso);
+ },clase));
+ return[...botones,s];
+}
+const cambiarEntrega=(e,estado)=>sb.from("entregas").update({estado}).eq("alumno_id",e.alumno_id).eq("dia",e.dia).eq("curso",e.curso);
+const repetida=e=>["📄 Ya la repetí","✅ Listo. Muéstrale tu hoja nueva a tu papá o mamá.",()=>cambiarEntrega(e,"por_revisar")];
+// Una tarea en papel, vista por el alumno. "entregas" solo llega si entró un alumno y se pudo leer.
+function tareaPapel(curso,yo,entregas){
+ if(!entregas)return[p("📄 Es en papel: muéstrale tu hoja a un adulto.","soft")];
+ const dia=fechaPlan(new Date()),e=entregaDe(entregas,yo,curso,dia);
+ if(!e)return[p("⬜ Pendiente. Es en papel: termina tu hoja, avisa aquí y muéstrasela a tu papá o mamá.","soft"),...botonesEntrega(["📄 Ya hice mi hoja","✅ Aviso guardado. Muéstrale tu hoja a tu papá o mamá.",()=>sb.from("entregas").insert({alumno_id:yo,dia,curso}),"sec"])];
+ if(e.estado==="repetir")return[p("🔁 Tu papá o mamá pide que la repitas. Pregúntale qué mejorar.","soft"),...botonesEntrega([...repetida(e),"sec"])];
+ return[p(e.estado==="aprobada"?"✅ Completada: tu papá o mamá la aprobó.":"⏳ Ya avisaste. Falta que tu papá o mamá vea tu hoja y la apruebe.","soft")];
+}
+const fechaLarga=dia=>new Date(dia+"T12:00").toLocaleDateString("es",{weekday:"long",day:"numeric",month:"long"});
+// Hojas de días anteriores que el papá pidió repetir.
+function porRepetir(yo,entregas){
+ return(entregas||[]).filter(e=>e.alumno_id===yo&&e.estado==="repetir"&&e.dia!==fechaPlan(new Date())&&cursoDe(e.curso)).map(e=>
+  el("section",{className:"card"},el("b",{textContent:"🔁 Hoja para repetir"}),p(`${cursoDe(e.curso).nombre}, ${fechaLarga(e.dia)}. Pregúntale a tu papá o mamá qué mejorar.`),...botonesEntrega([...repetida(e),"sec"])));
+}
+// Lo primero que ve el papá: las hojas que sus hijos avisaron y él todavía no revisó.
+function porRevisar(yo,cuentas,apodos,entregas,planes){
+ const lista=(entregas||[]).filter(e=>e.estado==="por_revisar"&&cursoDe(e.curso)&&cuentas.some(c=>c.id===e.alumno_id&&c.padre_id===yo));
+ if(!lista.length)return[];
+ return[el("section",{className:"card profe"},el("h2",{textContent:`🔔 ${cuantas(lista.length,"tarea por revisar","tareas por revisar")}`}),p("Pide la hoja, mírala y responde. Hasta entonces no aparece como completada.","soft"),
+  ...lista.map(e=>{
+   const f=planes.find(x=>x.alumno_id===e.alumno_id&&x.dia===e.dia),m=f&&f.plan&&(f.plan.materias||[]).find(x=>x.curso===e.curso);
+   return el("div",{className:"revisar"},el("h3",{textContent:`${apodos.get(e.alumno_id)||"Alumno"} · ${cursoDe(e.curso).nombre}`}),p(fechaLarga(e.dia),"soft"),...(m?[p(`${m.tema}. Meta: ${m.meta}`)]:[]),
+    ...botonesEntrega(["✅ Aprobar","✅ Tarea aprobada.",()=>cambiarEntrega(e,"aprobada")],["🔁 Pedir que la repita","🔁 Listo. Tu hijo verá que tiene que repetirla.",()=>cambiarEntrega(e,"repetir"),"sec"]));
+  }))];
+}
 // El plan del día de este alumno: materia, tiempo, alcance y meta.
-function tarjetaPlan(plan,filas){
+function tarjetaPlan(plan,filas,yo,entregas){
  const hoy=new Date(),dato=(t,v)=>el("p",{},el("b",{textContent:t+": "}),v);
  return el("section",{className:"card profe"},
   el("div",{className:"dice"},el("span",{className:"cara",textContent:"🦉",ariaHidden:"true"}),
@@ -83,24 +125,26 @@ function tarjetaPlan(plan,filas){
    const c=cursoDe(m.curso);if(!c)return"";
    return el("li",{},el("h3",{textContent:`${i+1}. ${c.nombre}: ${m.tema}`}),
     dato("⏱️ Tiempo",m.hora?`${m.hora} (${m.minutos} minutos)`:`${m.minutos} minutos`),dato("📚 Qué estudiar",m.alcance),dato("🎯 Meta",m.meta),
-    ...(c.id==="caligrafia"?[p("📄 Es en papel: muéstrale tu hoja a un adulto.","soft")]:[p(ESTADO_PLAN[estadoMateria(m,filas,hoy)],"soft")]),
-    el("a",{href:c.href,className:"ir",textContent:"Ir a "+c.nombre}))})));
+    ...(esPapel(c.id)?tareaPapel(c.id,yo,entregas):[p(textoEstado(m,estadoMateria(m,filas,hoy)),"soft")]),
+    el("a",{href:c.href,className:"ir",textContent:"Ir a "+c.nombre}))})),
+  el("details",{},el("summary",{textContent:"❓ ¿Cuándo está completada una tarea?"}),el("ul",{},...REGLAS_PLAN.map(t=>el("li",{textContent:t})))));
 }
-function tarjetaRueda(filas){
+function tarjetaRueda(filas,yo,entregas){
  const hoy=new Date(),c=cursoDelDia(hoy),largo=f=>f.toLocaleDateString("es",{weekday:"long",day:"numeric",month:"long"});
  const otros=[1,2,3,4,5,6].map(n=>new Date(hoy.getFullYear(),hoy.getMonth(),hoy.getDate()+n));
  return el("section",{className:"card profe"},
   el("div",{className:"dice"},el("span",{className:"cara",textContent:"🦉",ariaHidden:"true"}),
    el("div",{},p(`Profe Búho · ${largo(hoy)}`,"soft"),el("h2",{textContent:"Hoy te toca "+c.nombre}),p(c.tarea),
+    ...(esPapel(c.id)?tareaPapel(c.id,yo,entregas):[]),
     p(practicoEseDia(filas,c.id,hoy)?"✅ Ya practicaste hoy. ¡Buen trabajo! Mañana toca otro curso.":"Con 15 o 20 minutos está bien.","soft"))),
   el("a",{href:c.href,className:"ir",textContent:"Ir a "+c.nombre}),
   ...fijosDe(hoy).flatMap(({curso:[id,href,nombre],frase})=>[p(frase(hoy)+" "+(practicoEseDia(filas,id,hoy)?"✅ Hoy ya practicaste.":"Si tienes ganas, puedes seguir más.")),el("a",{href,className:"ir",textContent:"Ir a "+nombre})]),
   el("details",{},el("summary",{textContent:"📅 Los próximos días"}),el("ul",{},...otros.map(f=>el("li",{textContent:`${largo(f)}: ${cursoDelDia(f).nombre}`})))));
 }
 let relojProfe=0;
-function cursos(filas,yo,planes){
+function cursos(filas,yo,planes,entregas){
  const c=(href,titulo,desc)=>el(href?"a":"div",href?{href,className:"curso"}:{className:"curso pronto"},el("b",{textContent:titulo}),el("span",{textContent:desc}));
- return el("div",{},profesor(filas,yo,planes),el("div",{className:"cursos"},
+ return el("div",{},...porRepetir(yo,entregas),profesor(filas,yo,planes,entregas),el("div",{className:"cursos"},
   c("/curso_de_ingles_v2/","🇬🇧 Inglés desde cero","Una lección corta cada día: palabras, cuentos y hablar."),
   c("/curso_de_computacion/","💻 Computación","Desde cero hasta los temas de CompTIA A+: lecciones y prácticas."),
   c("/curso_de_matematicas/","🔢 Matemáticas","Ejercicios en pantalla y hojas para imprimir."),
@@ -112,7 +156,7 @@ function cursos(filas,yo,planes){
   c("/curso_de_sociales/","🌎 Ciencias Sociales","Mapa de Bolivia, historia, convivencia y hojas."),
   c("/curso_de_teclado/","⌨️ Teclado","Escribe con los diez dedos: lecciones y un juego, en español e inglés."),
   c("/curso_de_ingles/","🎮 Juego de Inglés","El curso anterior: juegos, exámenes y repaso de palabras."),
-  c("/examen.html","🎓 Exámenes","Exámenes con certificado. Necesitas tu cuenta.")));
+  c("/examen.html","🎓 Exámenes","Exámenes finales de cada curso, con certificado. Necesitas tu cuenta.")));
 }
 // Llama a la función del servidor y devuelve el mensaje de error, o "" si salió bien.
 async function pedir(body){
@@ -219,22 +263,29 @@ async function leerExamenes(ids){
  }catch(e){return null}
 }
 
-// Los planes de hoy en adelante. Sin tabla o sin internet devuelve una lista vacía y Búho usa su rueda.
+// Los planes del último mes en adelante: los pasados dicen qué hoja era. Sin tabla o sin internet devuelve una lista vacía y Búho usa su rueda.
 async function leerPlanes(ids){
- try{const r=await sb.from("planes").select("alumno_id,dia,plan").in("alumno_id",ids).gte("dia",fechaPlan(new Date()));return r.error?[]:r.data}catch(e){return[]}
+ try{const r=await sb.from("planes").select("alumno_id,dia,plan").in("alumno_id",ids).gte("dia",hace30());return r.error?[]:r.data}catch(e){return[]}
 }
+const hace30=()=>{const d=new Date();d.setDate(d.getDate()-30);return fechaPlan(d)};
+// Avisos de tareas en papel del último mes. Devuelve null si algo falla: la página sigue como si no hubiera avisos.
+async function leerEntregas(ids){
+ try{const r=await sb.from("entregas").select("alumno_id,dia,curso,estado").in("alumno_id",ids).gte("dia",hace30()).order("dia");return r.error?null:r.data}catch(e){return null}
+}
+// Cómo ve el papá una tarea en papel.
+function papelDeHijo(e){return e?{por_revisar:"⏳ dice que terminó: falta que la revises",aprobada:"✅ aprobada por ti",repetir:"🔁 le pediste repetirla"}[e.estado]:"⬜ es en papel y todavía no avisó"}
 // Lo que el papá ve del día de un hijo: su plan o, si no tiene, el curso de la rueda.
-function diaDeHijo(plan,filas,hoy,toca){
- if(!plan)return el("div",{},p(`🦉 Hoy le toca ${toca.nombre}: `+(toca.id==="caligrafia"?"es en papel, pídele su hoja.":practicoEseDia(filas,toca.id,hoy)?"✅ ya practicó.":"todavía no hay práctica guardada.")),...fijosDe(hoy).map(({curso:[id,,nombre]})=>p(`${nombre}: `+(practicoEseDia(filas,id,hoy)?"✅ ya practicó.":"todavía no hay práctica guardada."))));
+function diaDeHijo(plan,filas,hoy,toca,papel){
+ if(!plan)return el("div",{},p(`🦉 Hoy le toca ${toca.nombre}: `+(esPapel(toca.id)?papel(toca.id)+".":practicoEseDia(filas,toca.id,hoy)?"✅ ya practicó.":"todavía no hay práctica guardada.")),...fijosDe(hoy).map(({curso:[id,,nombre]})=>p(`${nombre}: `+(practicoEseDia(filas,id,hoy)?"✅ ya practicó.":"todavía no hay práctica guardada."))));
  const estados={lograda:"✅ meta lograda",practicada:"🟡 practicó, pero falta la meta",pendiente:"⬜ pendiente"};
  return el("div",{},el("h4",{textContent:`🦉 Plan de hoy (${minutosDe(plan)} minutos)`}),el("ul",{},...plan.materias.map(m=>{
   const c=cursoDe(m.curso);if(!c)return"";
   // Sin "logro", la computadora solo sabe si practicó.
-  const e=estadoMateria(m,filas,hoy),t=c.id==="caligrafia"?"📄 es en papel, pídele su hoja":e==="practicada"&&!m.logro?"✅ practicó":estados[e];
+  const e=estadoMateria(m,filas,hoy),t=esPapel(c.id)?papel(c.id):e==="practicada"&&!m.logro?"✅ practicó":estados[e];
   return el("li",{textContent:`${c.nombre}, ${m.tema} · ${m.hora||m.minutos+" min"} · Meta: ${m.meta} · ${t}`})})));
 }
 
-function zonaPadres(yo,cuentas,apodos,avances,ex,planes){
+function zonaPadres(yo,cuentas,apodos,avances,ex,planes,entregas){
  const hijos=cuentas.filter(c=>c.padre_id===yo);
  const niv=Object.entries(NIVELES);
  const caja=el("section",{},el("h2",{textContent:"👨‍👩‍👧 Mis hijos"}),p("Los resultados los anota el juego: sirven para acompañar, no son certificados.","soft"));
@@ -246,7 +297,7 @@ function zonaPadres(yo,cuentas,apodos,avances,ex,planes){
   const pendiente=ex&&ex.certificados.some(c=>c.alumno_id===h.id&&!c.apodo);
   const [lc,clave]=campo("Contraseña nueva",{type:"password",autocomplete:"new-password"});
   caja.append(el("div",{className:"card"},el("h3",{textContent:apodos.get(h.id)||"Alumno"}),p((h.usuario?`Usuario: ${h.usuario} · `:"Entra con su correo · ")+(NIVELES[h.nivel]||"curso sin elegir"),"soft"),
-   diaDeHijo(planDe(planes,h.id,hoy),avances.filter(a=>a.user_id===h.id),hoy,toca),
+   diaDeHijo(planDe(planes,h.id,hoy),avances.filter(a=>a.user_id===h.id),hoy,toca,curso=>entregas?papelDeHijo(entregaDe(entregas,h.id,curso,fechaPlan(hoy))):"📄 es en papel, pídele su hoja"),
    resumen(avances.filter(a=>a.user_id===h.id)),examenes(h.id,ex),
    el("details",{open:!!pendiente},el("summary",{textContent:"🏅 Nombre para el certificado: "+(h.nombre_certificado||"sin escribir")}),
     p((pendiente?"Hay un certificado esperando este nombre. ":"")+"Solo tú puedes escribirlo o cambiarlo. Lo ven tu hijo, tú y el administrador. Si lo corriges, cambia también en sus certificados.","soft"),
@@ -306,12 +357,12 @@ async function inicio(aviso){
   if(!apodos.has(user.id)){const r=await sb.from("profiles").insert({id:user.id,nickname:nick});if(!r.error)apodos.set(user.id,nick)}
   const ids=[user.id,...c.data.filter(x=>x.padre_id===user.id).map(x=>x.id)];
   const a=await sb.from("progress").select("user_id,course,data,updated_at").in("user_id",ids);if(a.error)throw a.error;
-  const planes=await leerPlanes(ids);
+  const [planes,entregas]=await Promise.all([leerPlanes(ids),leerEntregas(ids)]),alumno=mia&&mia.rol==="alumno";
   const tipo=!mia?"sin tipo todavía":[mia.es_admin?"Administrador":"",mia.rol==="padre"?"Padre o madre":mia.rol==="alumno"?"Alumno · "+(NIVELES[mia.nivel]||""):""].filter(Boolean).join(" · ");
   const partes=[el("div",{className:"top"},el("div",{},el("b",{textContent:"👤 "+(apodos.get(user.id)||nick)}),el("div",{className:"soft",textContent:tipo})),btn("🚪 Salir",salir,"sec")),
-   el("h1",{textContent:"📚 Mis cursos"}),...(aviso?[p(aviso)]:[]),cursos(a.data.filter(x=>x.user_id===user.id),user.id,planes)];
+   el("h1",{textContent:"📚 Mis cursos"}),...(aviso?[p(aviso)]:[]),...(mia&&mia.rol==="padre"?porRevisar(user.id,c.data,apodos,entregas,planes):[]),cursos(a.data.filter(x=>x.user_id===user.id),user.id,planes,alumno?entregas:null)];
   if(!mia)partes.push(el("div",{className:"card"},p("Tu cuenta todavía no tiene tipo. El administrador debe decir si eres padre o alumno.")));
-  if(mia&&mia.rol==="padre")partes.push(zonaPadres(user.id,c.data,apodos,a.data,await leerExamenes(ids),planes));
+  if(mia&&mia.rol==="padre")partes.push(zonaPadres(user.id,c.data,apodos,a.data,await leerExamenes(ids),planes,entregas));
   if(mia&&mia.es_admin)partes.push(zonaAdmin(user.id,c.data,apodos));
   if(!mia||mia.rol!=="padre")partes.push(el("h2",{textContent:"Mi avance"}),el("div",{className:"card"},resumen(a.data.filter(x=>x.user_id===user.id)),...(mia&&mia.rol==="alumno"?[examenes(user.id,await leerExamenes([user.id]))]:[])));
   app.replaceChildren(...partes);
