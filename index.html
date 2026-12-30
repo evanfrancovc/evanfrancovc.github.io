@@ -99,7 +99,7 @@ function tarjetaRueda(filas){
    el("div",{},p(`Profe Búho · ${largo(hoy)}`,"soft"),el("h2",{textContent:"Hoy te toca "+c.nombre}),p(c.tarea),
     p(practicoEseDia(filas,c.id,hoy)?"✅ Ya practicaste hoy. ¡Buen trabajo! Mañana toca otro curso.":"Con 15 o 20 minutos está bien.","soft"))),
   el("a",{href:c.href,className:"ir",textContent:"Ir a "+c.nombre}),
-  ...(tocaDiario(hoy)?[p("Y como todos los días, unos 20 minutos de inglés. "+(practicoEseDia(filas,CURSO_DIARIO[0],hoy)?"✅ Hoy ya practicaste.":"Si tienes ganas, puedes seguir más.")),el("a",{href:CURSO_DIARIO[1],className:"ir",textContent:"Ir a "+CURSO_DIARIO[2]})]:[]),
+  ...fijosDe(hoy).flatMap(({curso:[id,href,nombre],frase})=>[p(frase(hoy)+" "+(practicoEseDia(filas,id,hoy)?"✅ Hoy ya practicaste.":"Si tienes ganas, puedes seguir más.")),el("a",{href,className:"ir",textContent:"Ir a "+nombre})]),
   el("details",{},el("summary",{textContent:"📅 Los próximos días"}),el("ul",{},...otros.map(f=>el("li",{textContent:`${largo(f)}: ${cursoDelDia(f).nombre}`})))));
 }
 let relojProfe=0;
@@ -107,6 +107,7 @@ function cursos(filas,yo,planes){
  const c=(href,titulo,desc)=>el(href?"a":"div",href?{href,className:"curso"}:{className:"curso pronto"},el("b",{textContent:titulo}),el("span",{textContent:desc}));
  return el("div",{},profesor(filas,yo,planes),el("div",{className:"cursos"},
   c("/curso_de_ingles_v2/","🇬🇧 Inglés desde cero","Una lección corta cada día: palabras, cuentos y hablar."),
+  c("/curso_de_computacion/","💻 Computación","Desde cero hasta los temas de CompTIA A+: lecciones y prácticas."),
   c("/curso_de_matematicas/","🔢 Matemáticas","Ejercicios en pantalla y hojas para imprimir."),
   c("/curso_de_fisica/","🔭 Física","Lecciones con dibujos, ejercicios y hojas. Para todos los niveles."),
   c("/curso_de_quimica/","🧪 Química","Lecciones desde cero, tabla periódica, experimentos y hojas."),
@@ -178,6 +179,10 @@ function resumen(filas){
  if(en){const d=en.data||{},n=o=>Object.keys(o||{}).length,caja=f=>Object.values(d.box||{}).filter(c=>f(c[0])).length;
   activos.push(curso("🎮 Juego de Inglés",en,`⭐ ${cuantas(d.xp||0,"punto","puntos")}`,p(`Palabras: ${cuantas(caja(c=>c>=3),"aprendida","aprendidas")} · ${caja(c=>c===2)} en camino · ${cuantas(n(d.learned),"acertada","acertadas")} alguna vez`),p("Aprendida: la recordó en tres días distintos. En camino: le falta recordarla un día más.","soft"),p(`Dentro del juego: ${cuantas(Object.entries(d.best||{}).filter(([k,v])=>k.startsWith("tema:")&&v>=5).length,"tema","temas")} de frases · niveles aprobados ${n(d.passed)}/3 · bloques Top 400 ${d.tpass||0}/8 · gramática ${Object.values(d.gram||{}).filter(g=>g.passed).length}/3 · prueba final ${d.final&&d.final.passed?"✅":"pendiente"}`,"soft")));
  }else sin.push("🎮 Juego de Inglés");
+ const pc=filas.find(f=>f.course==="computacion");
+ if(pc){const d=pc.data||{},h=Object.keys(d.leidas||{}),lec=h.filter(k=>k[0]==="c").length,pra=h.filter(k=>k[0]==="p").length,pr=(d.rondas||[]).filter(r=>r.tema==="etapa0").pop(),rs=(d.rondas||[]).filter(r=>r.tema!=="etapa0").slice(-5).reverse();
+  activos.push(curso("💻 Computación",pc,`${cuantas(lec,"lección","lecciones")} y ${cuantas(pra,"práctica","prácticas")}`,p(`Etapa 0, base cero: ${lec} de 30 lecciones y ${pra} de 10 prácticas.`),p("Prueba de la etapa: "+(pr?`${pr.bien} de ${pr.total} el ${fecha(pr.f)}. La meta es 16.`:"todavía no la hizo.")),el("ul",{},...rs.map(r=>el("li",{className:"soft",textContent:`${fecha(r.f)} · Lección ${r.tema.slice(1)}: ${r.bien}/${r.total}`}))),p("Las prácticas las marca el alumno: pídele que te muestre lo que hizo.","soft")));
+ }else sin.push("💻 Computación");
  Object.entries(RONDAS).forEach(([id,[titulo,temas]])=>{
   const f=filas.find(x=>x.course===id),d=f&&f.data||{},rondas=d.rondas||[],leidas=Object.keys(d.leidas||{}).length;
   if(!rondas.length&&!leidas){sin.push(titulo);return}
@@ -225,7 +230,7 @@ async function leerPlanes(ids){
 }
 // Lo que el papá ve del día de un hijo: su plan o, si no tiene, el curso de la rueda.
 function diaDeHijo(plan,filas,hoy,toca){
- if(!plan)return el("div",{},p(`🦉 Hoy le toca ${toca.nombre}: `+(toca.id==="caligrafia"?"es en papel, pídele su hoja.":practicoEseDia(filas,toca.id,hoy)?"✅ ya practicó.":"todavía no hay práctica guardada.")),...(tocaDiario(hoy)?[p("🇬🇧 Inglés de cada día: "+(practicoEseDia(filas,CURSO_DIARIO[0],hoy)?"✅ ya practicó.":"todavía no hay práctica guardada."))]:[]));
+ if(!plan)return el("div",{},p(`🦉 Hoy le toca ${toca.nombre}: `+(toca.id==="caligrafia"?"es en papel, pídele su hoja.":practicoEseDia(filas,toca.id,hoy)?"✅ ya practicó.":"todavía no hay práctica guardada.")),...fijosDe(hoy).map(({curso:[id,,nombre]})=>p(`${nombre}: `+(practicoEseDia(filas,id,hoy)?"✅ ya practicó.":"todavía no hay práctica guardada."))));
  const estados={lograda:"✅ meta lograda",practicada:"🟡 practicó, pero falta la meta",pendiente:"⬜ pendiente"};
  return el("div",{},el("h4",{textContent:`🦉 Plan de hoy (${minutosDe(plan)} minutos)`}),el("ul",{},...plan.materias.map(m=>{
   const c=cursoDe(m.curso);if(!c)return"";

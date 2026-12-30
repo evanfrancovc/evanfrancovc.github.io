@@ -1,6 +1,6 @@
 // Profesor virtual: indica un curso diferente cada día.
 // El curso sale de la fecha: todos ven el mismo, no necesita internet y no guarda ningún dato.
-// Inglés desde cero toca todos los días menos el domingo (CURSO_DIARIO), aparte de la rueda.
+// Inglés desde cero y Computación tocan días fijos (CURSOS_FIJOS), aparte de la rueda.
 // CURSOS_PROFESOR es la rueda: un curso por día y, al terminar, vuelve a empezar. En cada vuelta cambia la tarea.
 // [id del avance, enlace, nombre, tareas]
 const CURSOS_PROFESOR=[
@@ -13,10 +13,14 @@ const CURSOS_PROFESOR=[
  ["caligrafia","/curso_de_caligrafia/","✍️ Caligrafía",["Elige tu curso, imprime la hoja que te propone y complétala.","Mira cómo se traza una letra que te cueste y practícala en papel.","Copia un texto corto con tu mejor letra y muéstraselo a un adulto."]],
  ["naturales","/curso_de_naturales/","🌱 Ciencias Naturales",["Lee una lección nueva y responde sus preguntas.","Explora un dibujo y juega a ordenar los pasos.","Haz el repaso, o una lección si no hay nada que repasar. Después lee el experimento de tu curso con un adulto."]]
 ];
-const CURSO_DIARIO=["ingles_v2","/curso_de_ingles_v2/","🇬🇧 Inglés desde cero"];
+// Días: 0 es domingo y 6 es sábado. "frase" es lo que se le dice al alumno.
+const CURSOS_FIJOS=[
+ {curso:["ingles_v2","/curso_de_ingles_v2/","🇬🇧 Inglés desde cero"],dias:[1,2,3,4,5,6],frase:()=>"Y como todos los días, unos 20 minutos de inglés."},
+ {curso:["computacion","/curso_de_computacion/","💻 Computación"],dias:[1,3,5,6],frase:f=>f.getDay()===6?"Hoy es sábado: toca la práctica de Computación, unos 45 minutos con un adulto cerca.":"Hoy también toca Computación, unos 25 minutos."}
+];
 // El juego antiguo ya no está en la rueda, pero un plan del día todavía puede pedirlo.
-const FUERA_DE_RUEDA=[CURSO_DIARIO,["ingles","/curso_de_ingles/","🇬🇧 Juego de Inglés"]];
-const tocaDiario=fecha=>fecha.getDay()!==0;
+const FUERA_DE_RUEDA=[...CURSOS_FIJOS.map(x=>x.curso),["ingles","/curso_de_ingles/","🇬🇧 Juego de Inglés"]];
+const fijosDe=fecha=>CURSOS_FIJOS.filter(x=>x.dias.includes(fecha.getDay()));
 // Número de día según el calendario de este dispositivo, no la hora universal.
 const numeroDeDia=f=>Date.UTC(f.getFullYear(),f.getMonth(),f.getDate())/864e5;
 function cursoDelDia(fecha){
@@ -27,8 +31,9 @@ function cursoDelDia(fecha){
 function practicoEseDia(filas,id,fecha){
  const f=(filas||[]).find(x=>x.course===id);if(!f)return false;
  const es=t=>!!t&&numeroDeDia(new Date(t))===numeroDeDia(fecha),d=f.data||{};
+ // En estos dos cursos, responder un repaso también cuenta como practicar.
  // Inglés no guarda la fecha de cada ronda: se usa la última vez que guardó.
- return id==="ingles"?es(f.updated_at):(d.rondas||[]).some(r=>es(r.f))||id==="ingles_v2"&&Object.values(d.box||{}).some(c=>es(c[2]))||Object.values(d.leidas||{}).some(es);
+ return id==="ingles"?es(f.updated_at):(d.rondas||[]).some(r=>es(r.f))||(id==="ingles_v2"||id==="computacion")&&Object.values(d.box||{}).some(c=>es(c[2]))||Object.values(d.leidas||{}).some(es);
 }
 
 // ----- Plan del día -----

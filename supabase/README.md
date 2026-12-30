@@ -30,6 +30,7 @@ Cambios aplicados a la base de datos, en orden:
 14. `quitar_empezar_examen_anterior`
 15. `permitir_curso_de_teclado` (guarda antes la copia `respaldo.progress_antes_teclado`)
 16. `planes_de_estudio` (tabla `planes`; el navegador solo lee)
+17. `permitir_curso_de_computacion` (guarda antes la copia `respaldo.progress_antes_computacion`; se borra a más tardar el 29 de enero de 2027, con permiso del papá)
 
 Un plan del día lo agrega una tarea programada de Claude, de lunes a sábado, sin esperar aprobación (decisión del papá). Los planes **no se copian aquí**: son datos de un alumno.
 
