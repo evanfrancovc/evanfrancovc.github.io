@@ -83,6 +83,13 @@ revoke all on respaldo.progress_antes_teclado from public, anon, authenticated;
 alter table public.progress drop constraint progress_course_check;
 alter table public.progress add constraint progress_course_check check (course in ('ingles','matematicas','lenguaje','caligrafia','sociales','naturales','fisica','quimica','teclado'));
 
+-- 3b-3. Curso de Inglés desde cero, 30 de diciembre de 2026, con aprobación del papá.
+create table respaldo.progress_antes_ingles_v2 as table public.progress;
+alter table respaldo.progress_antes_ingles_v2 enable row level security;
+revoke all on respaldo.progress_antes_ingles_v2 from public, anon, authenticated;
+alter table public.progress drop constraint progress_course_check;
+alter table public.progress add constraint progress_course_check check (course in ('ingles','matematicas','lenguaje','caligrafia','sociales','naturales','fisica','quimica','teclado','ingles_v2'));
+
 -- 3c. Nombre del certificado, permisos y límite de exámenes, 28 de diciembre de 2026.
 -- El papá fija el nombre del certificado. Nadie lo escribe desde el navegador: "cuentas" es de solo lectura.
 alter table public.cuentas add column nombre_certificado text check (char_length(nombre_certificado) between 2 and 60);
