@@ -2,7 +2,7 @@
 
 Páginas cortas para entender las herramientas del proyecto. Las reglas para crearlas están en [CLAUDE.md](../CLAUDE.md).
 
-Se abren desde la página principal, en "💡 Aprende cómo funciona". Si creas uno nuevo, agrégalo aquí y en la lista `APRENDE` de `index.html`.
+Desde el 30 de diciembre de 2026 la página principal ya no las muestra (decisión del 👨): ahora está el curso de Computación, y cada curso tiene su manual (`manual.html`). Las páginas siguen aquí y se abren con los enlaces de esta lista. Si creas una nueva, agrégala aquí.
 
 | Material | Fase | Creado |
 |---|---|---|

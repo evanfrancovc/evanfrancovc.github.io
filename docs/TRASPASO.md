@@ -29,7 +29,8 @@ Hasta ahora casi todo se probó con alumnos inventados y un servidor simulado. L
 | Código del servidor y registro de la base de datos | `supabase/` en este repositorio |
 | Proyecto de Supabase | `oizeqtqtycwjdfsuqzom` (plan gratuito; se pausa tras una semana sin uso) |
 | Cursos | Un repositorio por curso: `curso_de_...` |
-| Para aprender | `aprende/` |
+| Manual de cada curso | `manual.html` en su repositorio, con el estilo de `comun/v1/manual.css` |
+| Para aprender | `aprende/`, sin enlace en la página principal desde el 30 de diciembre de 2026 |
 
 ## Cosas que conviene saber
 
