@@ -1,9 +1,9 @@
 // Profesor virtual: indica un curso diferente cada día.
 // El curso sale de la fecha: todos ven el mismo, no necesita internet y no guarda ningún dato.
+// Inglés desde cero toca todos los días menos el domingo (CURSO_DIARIO), aparte de la rueda.
 // CURSOS_PROFESOR es la rueda: un curso por día y, al terminar, vuelve a empezar. En cada vuelta cambia la tarea.
 // [id del avance, enlace, nombre, tareas]
 const CURSOS_PROFESOR=[
- ["ingles","/curso_de_ingles/","🇬🇧 Inglés",["Haz el repaso de palabras y después una ronda de juego.","Elige un tema de frases, lee su lección y ordena sus 6 frases.","Lee una lección de gramática y practícala."]],
  ["matematicas","/curso_de_matematicas/","🔢 Matemáticas",["Elige un tema nuevo, lee su lección y haz una ronda.","Vuelve al tema que más te costó e intenta superar tu récord.","Haz una ronda con todo mezclado y revisa en qué fallaste."]],
  ["lenguaje","/curso_de_lenguaje/","📖 Lenguaje",["Lee la lección de tildes y haz una ronda.","Lee una lectura y responde sus preguntas.","Elige un tema nuevo, lee su lección y practica."]],
  ["fisica","/curso_de_fisica/","🔭 Física",["Lee una lección nueva y haz su práctica.","Elige una lección con ejemplos resueltos y pide otro parecido.","Haz el repaso o una ronda con todo mezclado."]],
@@ -13,6 +13,10 @@ const CURSOS_PROFESOR=[
  ["caligrafia","/curso_de_caligrafia/","✍️ Caligrafía",["Elige tu curso, imprime la hoja que te propone y complétala.","Mira cómo se traza una letra que te cueste y practícala en papel.","Copia un texto corto con tu mejor letra y muéstraselo a un adulto."]],
  ["naturales","/curso_de_naturales/","🌱 Ciencias Naturales",["Lee una lección nueva y responde sus preguntas.","Explora un dibujo y juega a ordenar los pasos.","Haz el repaso, o una lección si no hay nada que repasar. Después lee el experimento de tu curso con un adulto."]]
 ];
+const CURSO_DIARIO=["ingles_v2","/curso_de_ingles_v2/","🇬🇧 Inglés desde cero"];
+// El juego antiguo ya no está en la rueda, pero un plan del día todavía puede pedirlo.
+const FUERA_DE_RUEDA=[CURSO_DIARIO,["ingles","/curso_de_ingles/","🇬🇧 Juego de Inglés"]];
+const tocaDiario=fecha=>fecha.getDay()!==0;
 // Número de día según el calendario de este dispositivo, no la hora universal.
 const numeroDeDia=f=>Date.UTC(f.getFullYear(),f.getMonth(),f.getDate())/864e5;
 function cursoDelDia(fecha){
@@ -24,7 +28,7 @@ function practicoEseDia(filas,id,fecha){
  const f=(filas||[]).find(x=>x.course===id);if(!f)return false;
  const es=t=>!!t&&numeroDeDia(new Date(t))===numeroDeDia(fecha),d=f.data||{};
  // Inglés no guarda la fecha de cada ronda: se usa la última vez que guardó.
- return id==="ingles"?es(f.updated_at):(d.rondas||[]).some(r=>es(r.f))||Object.values(d.leidas||{}).some(es);
+ return id==="ingles"?es(f.updated_at):(d.rondas||[]).some(r=>es(r.f))||id==="ingles_v2"&&Object.values(d.box||{}).some(c=>es(c[2]))||Object.values(d.leidas||{}).some(es);
 }
 
 // ----- Plan del día -----
@@ -33,7 +37,7 @@ function practicoEseDia(filas,id,fecha){
 //  hora: opcional, por ejemplo "16:00 a 16:30".   logro: opcional, la ronda que cumple la meta (los mismos nombres del avance).
 const fechaPlan=f=>f.toLocaleDateString("en-CA");
 const planDe=(planes,alumno,fecha)=>{const f=(planes||[]).find(x=>x.alumno_id===alumno&&x.dia===fechaPlan(fecha));return f&&f.plan&&Array.isArray(f.plan.materias)&&f.plan.materias.length?f.plan:null};
-const cursoDe=id=>{const c=CURSOS_PROFESOR.find(x=>x[0]===id);return c?{id,href:c[1],nombre:c[2]}:null};
+const cursoDe=id=>{const c=[...CURSOS_PROFESOR,...FUERA_DE_RUEDA].find(x=>x[0]===id);return c?{id,href:c[1],nombre:c[2]}:null};
 // "lograda", "practicada" o "pendiente", según lo que el alumno hizo ese día.
 function estadoMateria(m,filas,fecha){
  const l=m.logro,f=(filas||[]).find(x=>x.course===m.curso);
