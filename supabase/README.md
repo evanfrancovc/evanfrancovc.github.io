@@ -31,7 +31,7 @@ Cambios aplicados a la base de datos, en orden:
 15. `permitir_curso_de_teclado` (guarda antes la copia `respaldo.progress_antes_teclado`)
 16. `planes_de_estudio` (tabla `planes`; el navegador solo lee)
 
-Un plan del día se agrega desde el servidor, cuando el papá lo aprueba. Los planes **no se copian aquí**: son datos de un alumno.
+Un plan del día lo agrega una tarea programada de Claude, de lunes a sábado, sin esperar aprobación (decisión del papá). Los planes **no se copian aquí**: son datos de un alumno.
 
 Las preguntas de `banco_examen` **no se copian aquí**, porque este repositorio es público. Una pregunta mala no se cambia: se pone `activa = false` y se agrega otra.
 
