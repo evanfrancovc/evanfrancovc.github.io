@@ -10,6 +10,7 @@ Proyecto educativo familiar y gratuito: una página principal y varios cursos we
 |---|---|---|
 | `<usuario>.github.io` (este) | Página principal, reglas, `HOJA_DE_RUTA.md` y copia del servidor (`supabase/`) | Supabase |
 | `curso_de_ingles_v2` | Inglés desde cero: una ruta sin curso escolar, una lección al día | Supabase (`ingles_v2`) y `localStorage` (`ingles2:`) |
+| `curso_de_computacion` | Computación desde cero hacia CompTIA A+: un nivel para todos, hoja de ruta de 2027 | Supabase (`computacion`) y `localStorage` (`computacion:`) |
 | `curso_de_ingles` | Juego de inglés anterior | Supabase y `localStorage` |
 | `curso_de_caligrafia` | Hojas para imprimir | Ninguno |
 | `curso_de_matematicas` | Pantalla y hojas | Supabase y `localStorage` |
@@ -21,14 +22,14 @@ Proyecto educativo familiar y gratuito: una página principal y varios cursos we
 | `curso_de_teclado` | Lecciones y juego de mecanografía, español e inglés (un nivel para todos) | Supabase y `localStorage` |
 
 - Son páginas de HTML, CSS y JavaScript simples: sin instalar paquetes y sin paso de compilación. Mantenlo así.
-- Todos los cursos comparten origen, o sea la misma cajita `localStorage`. Usa nombres con prefijo: `mate:`, `aventura-en:`, `ingles2:`, `lenguaje:`, `sociales:`, `fisica:`, `quimica:`, `naturales:`, `teclado:`, `escuela:`.
-- `comun/v1/avance.js` guarda el avance de Matemáticas, Lenguaje, Sociales, Naturales, Física, Química, Teclado e Inglés desde cero. Si lo cambias, prueba los ocho; si el cambio puede romper alguno, va en `comun/v2/`. El juego de inglés anterior tiene su propio código.
-- `profesor.js` elige el curso de cada día para la página principal. Si agregas un curso, agrégalo también en `CURSOS_PROFESOR`: cambia el curso que toca cada día, avísalo. Inglés desde cero no está en la rueda: toca de lunes a sábado (`CURSO_DIARIO`).
+- Todos los cursos comparten origen, o sea la misma cajita `localStorage`. Usa nombres con prefijo: `mate:`, `aventura-en:`, `ingles2:`, `computacion:`, `lenguaje:`, `sociales:`, `fisica:`, `quimica:`, `naturales:`, `teclado:`, `escuela:`.
+- `comun/v1/avance.js` guarda el avance de Matemáticas, Lenguaje, Sociales, Naturales, Física, Química, Teclado, Inglés desde cero y Computación. Si lo cambias, prueba los nueve; si el cambio puede romper alguno, va en `comun/v2/`. El juego de inglés anterior tiene su propio código.
+- `profesor.js` elige el curso de cada día para la página principal. Si agregas un curso, agrégalo también en `CURSOS_PROFESOR`: cambia el curso que toca cada día, avísalo. Dos cursos no están en la rueda y tocan días fijos (`CURSOS_FIJOS`): Inglés desde cero, de lunes a sábado, y Computación, lunes, miércoles, viernes y sábado.
 - El plan del día de un alumno vive en la tabla `planes` (el navegador solo lee). Lo prepara y publica una tarea programada de Claude, de lunes a sábado a las 6:00 de Bolivia, sin esperar aprobación (decisión del 👨, 29 de diciembre de 2026). Nunca se copia en GitHub. Si un alumno no tiene plan ese día, ve la rueda de `profesor.js`.
 - Niveles para todos los cursos: 5.º y 6.º de primaria, 1.º y 2.º de secundaria (`5p`, `6p`, `1s`, `2s`). La prioridad es 6.º de primaria y 1.º de secundaria.
 - Tablas: `profiles`, `progress` (una fila por usuario y curso) y `cuentas` (tipo: administrador, padre o alumno). La función del servidor `cuentas` crea alumnos y cambia tipos y contraseñas; las reglas impiden que el navegador escriba en `cuentas`.
 - La sesión se abre en la página principal y los cursos la reutilizan. Los alumnos tienen su propio usuario, sin correo. "Salir" usa `signOut({scope:"local"})`.
-- Certificados: el nombre lo escribe solo el papá (`cuentas.nombre_certificado`) y la función de la base `empezar_examen` controla el límite diario. Tablas `intentos`, `certificados` (el navegador solo lee), `claves_examen` y `banco_examen` (solo el servidor). Las preguntas de `banco_examen` no se copian en GitHub. La función `examen` crea, corrige y certifica; todos los cursos menos Caligrafía y Teclado tienen examen en `examen.html`. La identidad de género no entra en ningún examen. `docs/DISENO_CUENTAS.md` explica cómo funciona hoy y guarda la propuesta antigua.
+- Certificados: el nombre lo escribe solo el papá (`cuentas.nombre_certificado`) y la función de la base `empezar_examen` controla el límite diario. Tablas `intentos`, `certificados` (el navegador solo lee), `claves_examen` y `banco_examen` (solo el servidor). Las preguntas de `banco_examen` no se copian en GitHub. La función `examen` crea, corrige y certifica; todos los cursos menos Caligrafía, Teclado y Computación tienen examen en `examen.html`. La identidad de género no entra en ningún examen. `docs/DISENO_CUENTAS.md` explica cómo funciona hoy y guarda la propuesta antigua.
 
 ## Antes de empezar
 

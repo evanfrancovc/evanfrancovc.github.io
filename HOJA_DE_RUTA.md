@@ -32,6 +32,7 @@ Actualizada el 30 de diciembre de 2026. "👨" significa que lo hace o lo decide
 | D7 | Ciencias Sociales: 43 lecciones, de 5.º de primaria a 2.º de secundaria | 🟡 Hecho y probado con un servidor simulado. Falta que un adulto revise las lecciones y preguntas, y probarlo de verdad |
 | D9 | Teclado: 25 lecciones y el juego "Cielo de palabras", en español latinoamericano e inglés US International | 🟡 Hecho y probado con un servidor simulado. Falta que un alumno lo use con su teclado y su cuenta |
 | D10 | Inglés desde cero (`curso_de_ingles_v2`): una sola ruta, cuatro pasos diarios y prueba de ubicación. Primeras 20 lecciones | 🟡 Hecho y probado con un servidor simulado. Falta la prueba de cuatro semanas con alumnos, antes de escribir más lecciones |
+| D11 | Computación (`curso_de_computacion`): Etapa 0 desde cero, con 30 lecciones y 10 prácticas, y ruta de 2027 hacia los objetivos de CompTIA A+ V15 | 🟡 Etapa 0 hecha y probada con un servidor simulado. Falta que un alumno la use y escribir la Etapa 1 antes del 15 de marzo de 2027 |
 | P1 | Profesor virtual: el Profe Búho indica un curso diferente cada día en la página principal | 🟡 Hecho y probado con un servidor simulado. Falta que un alumno lo siga varios días con su cuenta |
 | P2 | Plan del día por alumno: materia, alcance, meta y tiempo. Lo publica una tarea programada de Claude, de lunes a sábado a las 6:00 de Bolivia | 🟡 La página está probada con una familia inventada. Falta ver varios días de planes automáticos y que los alumnos los sigan |
 
@@ -215,6 +216,17 @@ Un solo camino para todos los cursos: 12 lecciones para el teclado español lati
 - El juego se inspira en ZType, con nombre, dibujos, sonidos y código propios.
 - Si la computadora está puesta en otro teclado, el curso lo nota y puede simular el elegido.
 - 👨 **Por probar:** las tildes, la ñ y el apóstrofo con el teclado de la casa.
+
+### 💻 Computación: `curso_de_computacion`
+
+Un solo camino para todos, sin importar el curso del colegio. Meta del 👨: llegar a fines de 2027 a los objetivos de [CompTIA A+ V15](https://www.comptia.org/en/certifications/a/core-1-and-2-v15/) (exámenes 220-1201 y 220-1202). Ritmo elegido por el 👨: cuatro días por semana, unas dos horas. Es una sugerencia: nada se bloquea.
+
+- **Etapa 0, base cero (semanas 1 a 10, desde el 4 de enero):** lista. Se apoya en los objetivos de CompTIA Tech+, el examen para principiantes.
+- **Etapa 1, Core 1 (semanas 11 a 29):** por escribir.
+- **Etapa 2, Core 2 (semanas 30 a 49):** por escribir.
+- **Cierre (semanas 50 y 51):** simulacros y proyecto final.
+
+`ruta.js`, en ese repositorio, reparte los 63 objetivos oficiales por semana. 👨 El examen oficial es otra decisión: cuesta dinero, no se da en español y un menor necesita permiso de su padre.
 
 ### 🖨️ Cómo hacer las hojas imprimibles
 
