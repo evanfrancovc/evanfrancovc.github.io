@@ -32,7 +32,7 @@ function practicoEseDia(filas,id,fecha){
 }
 
 // ----- Plan del día -----
-// Un plan propio para un alumno, revisado antes por el papá. Vive en la tabla "planes": nunca se escribe en este archivo.
+// Un plan propio para un alumno. Lo publica una tarea programada y el papá puede cambiarlo. Vive en la tabla "planes": nunca se escribe en este archivo.
 // {nota, materias:[{curso, tema, alcance, meta, minutos, hora, logro:{tema, bien, nivel}}]}
 //  hora: opcional, por ejemplo "16:00 a 16:30".   logro: opcional, la ronda que cumple la meta (los mismos nombres del avance).
 const fechaPlan=f=>f.toLocaleDateString("en-CA");

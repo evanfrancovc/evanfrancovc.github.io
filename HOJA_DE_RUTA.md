@@ -33,7 +33,7 @@ Actualizada el 30 de diciembre de 2026. "👨" significa que lo hace o lo decide
 | D9 | Teclado: 25 lecciones y el juego "Cielo de palabras", en español latinoamericano e inglés US International | 🟡 Hecho y probado con un servidor simulado. Falta que un alumno lo use con su teclado y su cuenta |
 | D10 | Inglés desde cero (`curso_de_ingles_v2`): una sola ruta, cuatro pasos diarios y prueba de ubicación. Primeras 20 lecciones | 🟡 Hecho y probado con un servidor simulado. Falta la prueba de cuatro semanas con alumnos, antes de escribir más lecciones |
 | P1 | Profesor virtual: el Profe Búho indica un curso diferente cada día en la página principal | 🟡 Hecho y probado con un servidor simulado. Falta que un alumno lo siga varios días con su cuenta |
-| P2 | Plan del día por alumno: materia, alcance, meta y tiempo, aprobado por el papá | 🟡 Hecho y probado con una familia inventada. Falta que los alumnos sigan un plan de verdad |
+| P2 | Plan del día por alumno: materia, alcance, meta y tiempo. Lo publica una tarea programada de Claude, de lunes a sábado a las 6:00 de Bolivia | 🟡 La página está probada con una familia inventada. Falta ver varios días de planes automáticos y que los alumnos los sigan |
 
 ## 2. 👨 Decisiones que faltan
 
